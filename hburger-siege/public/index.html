@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>H Burger Siege — Annemasse</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ======================= HUD ======================= -->
+<div id="hud" class="hidden">
+  <canvas id="minimap" width="220" height="220"></canvas>
+  <div id="hud-top">
+    <div class="score atk"><b id="sc-atk">0</b><small>ATQ</small></div>
+    <div id="timer-box"><div id="timer">0:00</div><div id="phase-label">PRÉPARATION</div></div>
+    <div class="score def"><b id="sc-def">0</b><small>DÉF</small></div>
+  </div>
+  <div id="objective"></div>
+  <div id="killfeed"></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+  <div id="hitmark"></div>
+  <div id="dmg-ring"></div>
+  <div id="vignette"></div>
+  <div id="flashout"></div>
+  <div id="markers"></div>
+  <div id="toast"></div>
+  <div id="useprog"><div><span id="useprog-label">PLANTATION</span><i id="useprog-bar"></i></div></div>
+  <div id="prep-hint"></div>
+  <div id="drone-ui"><span>◉ DRONE</span><small>Z/Q/S/D + souris • Espace monter • Ctrl descendre • Clic : marquer • X : quitter le drone</small></div>
+  <div id="spec-ui"></div>
+  <div id="hud-bl">
+    <div id="op-name">—</div>
+    <div id="hp-wrap"><i id="hp-bar"></i><b id="hp-txt">100</b></div>
+  </div>
+  <div id="hud-br">
+    <div id="wep-name">—</div>
+    <div id="ammo"><b id="ammo-mag">0</b><span>/</span><em id="ammo-res">0</em></div>
+    <div id="gadgets">
+      <div class="gad"><kbd>E</kbd><span id="gad-ico">·</span><b id="gad-n">0</b></div>
+      <div class="gad"><kbd>G</kbd><span>✦</span><b id="gad-fl">0</b></div>
+      <div class="gad"><kbd>T</kbd><span>☁</span><b id="gad-sm">0</b></div>
+    </div>
+  </div>
+  <div id="scoreboard" class="hidden"></div>
+  <div id="fps"></div>
+</div>
+
+<!-- ======================= Écrans ======================= -->
+<div id="screen-connect" class="screen">
+  <div class="panel title-panel">
+    <div class="logo"><span>H</span> BURGER <em>SIEGE</em></div>
+    <p class="sub">FPS tactique 3D · Attaque / Défense · quartier du H Burger, Annemasse</p>
+    <label>Ton pseudo<input id="in-name" maxlength="16" placeholder="Pseudo" autocomplete="off"></label>
+    <button id="btn-join" class="big">JOUER</button>
+    <div id="conn-status"></div>
+    <div class="row small"><button id="btn-settings-0" class="ghost">⚙ Réglages</button><button id="btn-help-0" class="ghost">? Commandes</button></div>
+    <p class="legal">Carte reconstituée avec des données © les contributeurs d’OpenStreetMap (ODbL). Reconstitution inspirée, pas une copie exacte.</p>
+  </div>
+</div>
+
+<div id="screen-lobby" class="screen hidden">
+  <div class="lobby-grid">
+    <div class="panel">
+      <h2>Équipes</h2>
+      <div class="teams">
+        <div class="team atk"><h3>ATTAQUANTS <small>(bombe)</small></h3><div id="tm-atk"></div><button id="btn-team-atk" class="ghost">Rejoindre</button></div>
+        <div class="team def"><h3>DÉFENSEURS <small>(désamorçage)</small></h3><div id="tm-def"></div><button id="btn-team-def" class="ghost">Rejoindre</button></div>
+      </div>
+      <div id="match-cfg">
+        <div class="cfg-row"><span>Mode</span><div class="seg" id="seg-mode"><button data-v="1v1">1 contre 1</button><button data-v="3v3">3 contre 3</button></div></div>
+        <div class="cfg-row"><span>Bots</span><div class="seg" id="seg-bots"><button data-v="1">Complètent les équipes</button><button data-v="0">Sans bots</button></div></div>
+        <div class="cfg-row"><span>Manches</span><div class="seg" id="seg-rounds"><button data-v="3">3</button><button data-v="5">5</button><button data-v="7">7</button></div></div>
+        <div class="cfg-row"><span>Bots</span><div class="seg" id="seg-diff"><button data-v="easy">Facile</button><button data-v="normal">Normal</button><button data-v="hard">Difficile</button></div></div>
+      </div>
+      <button id="btn-start" class="big">LANCER LA PARTIE</button>
+      <div id="lobby-note" class="note"></div>
+    </div>
+    <div class="panel">
+      <h2>Opérateur & arme</h2>
+      <div id="ops"></div>
+      <div id="weps"></div>
+      <div class="row small"><button id="btn-settings-1" class="ghost">⚙ Réglages</button><button id="btn-help-1" class="ghost">? Commandes</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-banner" class="banner hidden"><div id="banner-title"></div><div id="banner-sub"></div></div>
+
+<div id="screen-match" class="screen hidden"><div class="panel" id="match-panel"></div></div>
+
+<div id="screen-loadout" class="screen hidden"><div class="panel"><h2>Changer d'opérateur (préparation)</h2><div id="ops2"></div><div id="weps2"></div><button id="btn-loadout-close" class="big">OK</button></div></div>
+
+<div id="screen-settings" class="screen hidden">
+  <div class="panel">
+    <h2>Réglages</h2>
+    <div class="cfg-row"><span>Sensibilité</span><input type="range" id="set-sens" min="0.2" max="3" step="0.05"><b id="v-sens"></b></div>
+    <div class="cfg-row"><span>Sensibilité visée (ADS)</span><input type="range" id="set-ads" min="0.3" max="1.5" step="0.05"><b id="v-ads"></b></div>
+    <div class="cfg-row"><span>Champ de vision</span><input type="range" id="set-fov" min="60" max="100" step="1"><b id="v-fov"></b></div>
+    <div class="cfg-row"><span>Aide à la visée</span><div class="seg" id="set-aim"><button data-v="none">Aucune</button><button data-v="low">Faible</button><button data-v="high">Forte</button></div></div>
+    <div class="cfg-row"><span>Qualité graphique</span><div class="seg" id="set-quality"><button data-v="auto">Auto</button><button data-v="low">Bas</button><button data-v="med">Moyen</button><button data-v="high">Élevé</button></div></div>
+    <div class="cfg-row"><span>Volume</span><input type="range" id="set-vol" min="0" max="1" step="0.05"><b id="v-vol"></b></div>
+    <div class="cfg-row"><span>Afficher les FPS</span><div class="seg" id="set-fps"><button data-v="0">Non</button><button data-v="1">Oui</button></div></div>
+    <p class="note">Le changement de qualité s'applique après rechargement de la page.</p>
+    <button id="btn-settings-close" class="big">Fermer</button>
+  </div>
+</div>
+
+<div id="screen-help" class="screen hidden">
+  <div class="panel">
+    <h2>Commandes</h2>
+    <table class="keys">
+      <tr><td><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> ou WASD / flèches</td><td>Se déplacer</td></tr>
+      <tr><td>Souris</td><td>Viser · <b>clic gauche</b> tirer · <b>clic droit</b> viser à l'épaule</td></tr>
+      <tr><td><kbd>Espace</kbd> / <kbd>Ctrl</kbd> ou <kbd>C</kbd></td><td>Sauter (fenêtres !) / s'accroupir</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Recharger</td></tr>
+      <tr><td><kbd>1</kbd> <kbd>2</kbd> / molette</td><td>Arme principale / pistolet</td></tr>
+      <tr><td><kbd>E</kbd> (ou <kbd>A</kbd> sur AZERTY)</td><td>Pouvoir de l'opérateur (brèche, sonar, bouclier, renfort, mine, soin)</td></tr>
+      <tr><td><kbd>G</kbd> / <kbd>T</kbd></td><td>Lancer flash / fumigène</td></tr>
+      <tr><td><kbd>F</kbd> (maintenir)</td><td>Planter / désamorcer · ouvrir/fermer une porte</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Défenseurs, préparation : barricader la fenêtre/porte proche</td></tr>
+      <tr><td><kbd>V</kbd></td><td>Coup de crosse (détruit aussi les barricades)</td></tr>
+      <tr><td><kbd>X</kbd></td><td>Attaquants, préparation : drone ⇄ corps · clic : marquer un ennemi</td></tr>
+      <tr><td><kbd>O</kbd></td><td>Préparation : changer d'opérateur/arme</td></tr>
+      <tr><td><kbd>Tab</kbd></td><td>Tableau des scores</td></tr>
+      <tr><td><kbd>Échap</kbd></td><td>Menu / réglages</td></tr>
+    </table>
+    <p class="note">Mobile : joystick gauche = déplacement, glisser à droite = viser, boutons à l'écran pour le reste.</p>
+    <button id="btn-help-close" class="big">Fermer</button>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden"><div class="panel"><h2>Pause</h2>
+  <button id="btn-resume" class="big">Reprendre</button><button id="btn-pause-settings" class="ghost">⚙ Réglages</button><button id="btn-pause-help" class="ghost">? Commandes</button><button id="btn-leave-match" class="ghost" id="btn-leave">Retour au salon (hôte)</button></div></div>
+
+<div id="click-to-play" class="hidden">Clique pour reprendre le contrôle de la souris</div>
+
+<!-- ======================= Contrôles tactiles ======================= -->
+<div id="touch" class="hidden">
+  <div id="joy"><i id="joy-knob"></i></div>
+  <div id="look-zone"></div>
+  <button class="tb" id="tb-fire">🔫</button>
+  <button class="tb" id="tb-ads">◎</button>
+  <button class="tb" id="tb-jump">⤒</button>
+  <button class="tb" id="tb-crouch">⤓</button>
+  <button class="tb" id="tb-reload">↻</button>
+  <button class="tb" id="tb-gad">E</button>
+  <button class="tb" id="tb-use">F</button>
+  <button class="tb" id="tb-flash">✦</button>
+  <button class="tb" id="tb-smoke">☁</button>
+  <button class="tb" id="tb-bar">B</button>
+  <button class="tb" id="tb-wep">⇄</button>
+  <button class="tb" id="tb-menu">☰</button>
+</div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

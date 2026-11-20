@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Arena</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="scores"></div>
+  <div id="feed"></div>
+  <div id="tools">
+    <span id="ping">-- ms</span>
+    <button id="botAdd" title="Ajouter un bot">+ Bot</button>
+    <button id="botDel" title="Retirer un bot">− Bot</button>
+    <button id="mute" title="Son (M)">🔊</button>
+  </div>
+  <div id="modeTxt"></div>
+  <div id="hint3d" class="hidden">La caméra suit le canon : bouge la souris vers un côté pour tourner · WASD bouger · molette = zoom</div>
+  <div id="touchBtns">
+    <button id="ultBtn">ULTI</button>
+    <button id="modeBtn" class="hidden">2D/3D</button>
+    <button id="nukeBtn" class="hidden">ZONE</button>
+  </div>
+  <div id="bars">
+    <div id="hpwrap"><div id="hp"></div><span id="hptxt">100</span></div>
+    <div id="ultwrap"><div id="ultfill"></div><span id="ulttxt">ULTI 0%</span></div>
+    <div id="rapid" class="hidden">⚡ TIR RAPIDE</div>
+  </div>
+  <div id="limit"></div>
+</div>
+
+<div id="death" class="overlay hidden"><h2>Éliminé</h2><p id="deathTxt"></p></div>
+<div id="over" class="overlay hidden"><h1 id="winTxt"></h1><p id="overTxt"></p></div>
+
+<div id="menu" class="overlay">
+  <div class="card">
+    <h1>NEON <span>ARENA</span></h1>
+    <p class="sub">Arène multijoueur en réseau local</p>
+    <input id="name" maxlength="16" placeholder="Ton pseudo" autocomplete="off">
+    <button id="play">JOUER</button>
+    <div id="msg"></div>
+    <ul class="help">
+      <li><b>Déplacer</b> ZQSD / WASD / flèches</li>
+      <li><b>Viser</b> souris &nbsp; <b>Tirer</b> clic / espace</li>
+      <li><b>Mobile</b> joystick gauche = bouger, droit = viser + tirer</li>
+      <li><b>Ulti</b> touche B (se charge avec le temps et les éliminations)</li>
+      <li>Ramasse 💚 soin et ⚡ tir rapide · premier à <span id="kl">15</span> éliminations gagne</li>
+    </ul>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

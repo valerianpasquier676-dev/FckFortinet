@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Annecy Drive</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ============ MENU / SHOWROOM ============ -->
+<div id="menu" class="screen">
+  <header class="brand">
+    <div class="logo">ANNECY<span>DRIVE</span></div>
+    <div class="tag">Annecy-le-Vieux ⇄ Annecy · conduite multijoueur en réseau local</div>
+  </header>
+  <aside id="carlist" class="panel"><h2>Choisis ta voiture</h2><div id="cars"></div>
+    <div class="hint">← → pour changer · glisse la souris pour tourner autour · molette pour zoomer</div>
+  </aside>
+  <aside id="spec" class="panel">
+    <div id="spec-name"></div><div id="spec-sub"></div>
+    <div id="bars"></div>
+    <canvas id="curve" width="340" height="150"></canvas>
+    <table id="spec-table"></table>
+  </aside>
+  <footer id="menu-bottom">
+    <label class="field">Pseudo <input id="name" maxlength="16" placeholder="Pilote" autocomplete="off"></label>
+    <button id="go" disabled>Chargement de la carte…</button>
+    <div id="loadbar"><div id="loadfill"></div><span id="loadtxt">Initialisation…</span></div>
+    <div id="srv" class="srvinfo"></div>
+  </footer>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" hidden>
+  <canvas id="mini" width="440" height="440"></canvas>
+  <div id="place"><b id="town">Annecy-le-Vieux</b><span id="street"></span></div>
+  <canvas id="speedo" width="720" height="360"></canvas>
+  <div id="racebar" hidden></div>
+  <div id="notice"></div>
+  <div id="countdown"></div>
+  <div id="drift" hidden><div id="drift-score">0</div><div id="drift-mult"></div></div>
+  <div id="warn" hidden></div>
+  <div id="chat"><div id="chatlog"></div><input id="chatinput" maxlength="200" placeholder="Message…" autocomplete="off" hidden></div>
+  <div id="players" hidden></div>
+  <div id="help">
+    <b>Z/↑</b> accélérer · <b>S/↓</b> frein/marche arrière · <b>Q D/←→</b> tourner · <b>Espace</b> frein à main · <b>H</b> klaxon · <b>L</b> phares ·
+    <b>C</b> caméra · <b>R</b> remise sur route · <b>M</b> carte · <b>Entrée</b> chat · <b>Tab</b> joueurs · <b>Échap</b> menu · <b>E/F</b> rapports (G : manuel)
+  </div>
+  <div id="fps"></div>
+  <div id="touch" hidden>
+    <div class="tb" id="t-left">◀</div><div class="tb" id="t-right">▶</div>
+    <div class="tb" id="t-brake">FREIN</div><div class="tb" id="t-gas">GAZ</div><div class="tb" id="t-hb">⛔</div>
+  </div>
+</div>
+
+<div id="bigmap" hidden><canvas id="bigmapcv"></canvas><div class="bm-help">Clic : se téléporter · M ou Échap : fermer</div></div>
+
+<!-- ============ PANNEAU (Échap) ============ -->
+<div id="panel" class="screen" hidden>
+  <div class="win">
+    <nav id="tabs">
+      <button data-tab="courses" class="on">🏁 Courses</button><button data-tab="lieux">📍 Lieux</button><button data-tab="reglages">⚙ Réglages</button><button data-tab="records">🏆 Records</button><button data-tab="aide">❓ Aide</button>
+    </nav>
+    <section id="tab-courses" class="tab"></section>
+    <section id="tab-lieux" class="tab" hidden></section>
+    <section id="tab-reglages" class="tab" hidden></section>
+    <section id="tab-records" class="tab" hidden></section>
+    <section id="tab-aide" class="tab" hidden></section>
+    <div class="win-foot"><button id="btn-resume">▶ Reprendre</button><button id="btn-changecar">🚗 Changer de voiture</button></div>
+  </div>
+</div>
+
+<div id="fatal" hidden></div>
+<script src="physics.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Partie lancée : 5 faux joueurs + 10 bots, 150s réelles
+  t=0s tick=0 vivants=15/15 tick(moy/récent/pire)=0.948/0.948/3.57ms mem=52Mo 
+  t=15s tick=458 vivants=15/15 tick(moy/récent/pire)=0.741/0.585/23.14ms mem=58Mo 
+  t=31s tick=1059 vivants=15/15 tick(moy/récent/pire)=0.594/0.44/23.14ms mem=57Mo 
+Reconnexion de Fake2 : pid 2 -> 2 OK, snap reçu: true
+  t=46s tick=1664 vivants=14/15 tick(moy/récent/pire)=0.544/0.738/23.14ms mem=61Mo 
+Spectateur tardif : pid=0 phase=play snap=true
+  t=60s tick=2281 vivants=13/15 tick(moy/récent/pire)=0.575/0.667/23.14ms mem=63Mo 
+  t=76s tick=2882 vivants=11/15 tick(moy/récent/pire)=0.607/0.951/23.14ms mem=65Mo 
+Cohérence des mises à jour incrémentielles : ÉCHEC : 12162 cases différentes
+  t=90s tick=3490 vivants=9/15 tick(moy/récent/pire)=0.638/0.76/23.14ms mem=65Mo 
+  t=106s tick=4093 vivants=9/15 tick(moy/récent/pire)=0.66/0.648/23.14ms mem=66Mo 
+  t=121s tick=4696 vivants=8/15 tick(moy/récent/pire)=0.654/0.611/23.14ms mem=68Mo 
+  t=137s tick=5299 vivants=8/15 tick(moy/récent/pire)=0.649/0.695/23.14ms mem=69Mo 
+Statut final : {"phase":"play","clients":6,"tick":5853,"players":15,"alive":7,"tickAvgMs":0.629,"tickRecentMs":0.284,"tickWorstMs":23.14,"stats":{"attacks":272,"boats":175,"nukes":50,"built":171,"sunk":148,"trains":507,"trades":19,"intercepts":23},"over":null,"mem":76}
+Messages reçus (joueur 1) : {"hello":1,"lobby":8,"start":2,"snap":2,"me":1365,"u":5964,"phase":1,"err":94,"pm":106}
+Événements vus : {"phase":1,"log":119,"req":100,"ally":12,"rails":148,"sa":171,"land":128,"so":328,"buff:blitz":30,"sc":82,"ml:atom":11,"sam":32,"int":23,"shot":522,"sink:boat":43,"ml:mirv":8,"ml:warhead":63,"sep":7,"x:warhead":54,"zone":72,"ml:shell":60,"x:shell":50,"sink:trade":68,"ml:napalm":11,"x:napalm":5,"sd":17,"unally":15,"elim":8,"ml:hydrogen":12,"x:hydrogen":4,"sink:war":43,"sink:train":1,"x:atom":4,"ml:neutron":6,"x:neutron":3,"ml:emp":2,"x:emp":1,"blk":21}
+Débit moyen par client : 32153 o/s
+Réponses d'erreur (normales, validations du serveur) : {"Il faut être allié":51,"Il faut un port opérationnel":93,"Il faut un silo à missiles":68,"Pas allié":25,"Cible hors de portée (45 cases d'une de vos structures)":15,"Le dôme se pose sur votre territoire":35,"Déjà alliés":4,"Aucun silo prêt (en construction / rechargement / EMP)":16,"Trop près d'une autre structure":27,"Un port doit être sur une côte (grande mer)":16,"Allié : rompez l'alliance d'
+Dérive de performance : 0.585ms -> 0.695ms (mémoire 58 -> 69 Mo)

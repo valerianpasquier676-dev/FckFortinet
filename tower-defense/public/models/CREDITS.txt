@@ -1,0 +1,11 @@
+Modeles 3D / 3D models used by Forteresse (tower defense)
+
+KayKit - Character Pack : Adventurers 1.0 and Skeletons 1.0 (characters + weapons, chars/ and skelweapons/)
+KayKit - Medieval Hexagon Pack 1.0 (buildings, props, trees, rocks, hex/)
+  by Kay Lousberg (www.kaylousberg.com) - License CC0 1.0 (public domain)
+  https://github.com/KayKit-Game-Assets
+
+Horse.glb (horse/) - three.js example model (originally by mirada). License NOT verified here:
+  likely requires attribution (CC-BY); replace it before any public distribution.
+
+Character files were slimmed down (unused animations removed) with glTF-Transform.

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie des ennemis — visages 3D</title>
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #07070a; color: #ddd; font-family: 'Courier New', monospace; overflow: hidden; }
+  canvas { display: block; }
+  #bar { position: fixed; top: 0; left: 0; right: 0; padding: 12px 18px; display: flex; gap: 14px; align-items: center; background: linear-gradient(#000c, #0000); pointer-events: none; }
+  #bar h1 { font-size: 16px; letter-spacing: 3px; margin: 0; color: #ff4444; }
+  #bar span { color: #888; font-size: 12px; }
+  #names { position: fixed; bottom: 14px; left: 0; right: 0; display: flex; justify-content: space-around; pointer-events: none; padding: 0 10px; }
+  .n { text-align: center; font-size: 12px; max-width: 16vw; }
+  .n b { display: block; font-size: 15px; letter-spacing: 2px; }
+  a { color: #8cf; pointer-events: auto; }
+</style>
+</head>
+<body>
+<div id="bar"><h1>GALERIE DES ENNEMIS</h1><span>glisse pour tourner · molette = zoom · <a href="/">retour au jeu</a></span></div>
+<div id="names"></div>
+<script type="module">
+import * as THREE from 'three';
+import { buildFace } from '/js/faces.js';
+import { ENEMIES, ENEMY_ORDER } from '/js/shared.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07070a);
+scene.fog = new THREE.FogExp2(0x07070a, 0.03);
+const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+cam.position.set(0, 0.2, 20);
+scene.add(new THREE.AmbientLight(0x6a6f88, 1.1));
+const key = new THREE.DirectionalLight(0xfff0dd, 2.2); key.position.set(3, 4, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0x4466ff, 1.4); rim.position.set(-5, 2, -4); scene.add(rim);
+
+const heads = [];
+const spacing = 4.1;
+const names = document.getElementById('names');
+for (let i = 0; i < ENEMY_ORDER.length; i++) {
+  const def = ENEMIES[ENEMY_ORDER[i]];
+  const { group, height } = await buildFace('/assets/faces/' + def.img, { height: 3.2 });
+  group.position.x = (i - (ENEMY_ORDER.length - 1) / 2) * spacing;
+  group.userData.s = height;
+  scene.add(group); heads.push(group);
+  const d = document.createElement('div'); d.className = 'n';
+  d.innerHTML = `<b style="color:${def.color}">${def.name}</b>${def.tag}`; names.appendChild(d);
+}
+const fitZ = () => Math.min(40, Math.max(12, (spacing * (ENEMY_ORDER.length + 0.4)) / (2 * Math.tan(THREE.MathUtils.degToRad(20)) * (innerWidth / Math.max(1, innerHeight)))));
+let drag = false, rot = 0, auto = true, zoom = null, last = 0;
+addEventListener('pointerdown', () => { drag = true; auto = false; });
+addEventListener('pointerup', () => drag = false);
+addEventListener('pointermove', (e) => { if (drag) rot += e.movementX * 0.01; });
+addEventListener('wheel', (e) => { zoom = Math.max(6, Math.min(40, (zoom ?? fitZ()) + e.deltaY * 0.01)); });
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+window.__dbg = { cam, heads, scene, renderer, zoom: () => zoom ?? fitZ() };
+const q = new URLSearchParams(location.search);
+if (q.has('angle')) { rot = +q.get('angle'); auto = false; }
+(function loop(t) {
+  requestAnimationFrame(loop);
+  const dt = (t - last) / 1000; last = t;
+  if (auto) rot += dt * 0.6;
+  heads.forEach((h, i) => { h.rotation.y = Math.sin(rot + i * 0.7) * 0.9 + (drag ? 0 : 0); h.position.y = Math.sin(t / 700 + i) * 0.08; });
+  cam.position.z += ((zoom ?? fitZ()) - cam.position.z) * 0.1;
+  renderer.render(scene, cam);
+})(0);
+</script>
+</body>
+</html>

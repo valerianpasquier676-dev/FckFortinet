@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Front Arena</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <span id="tTime" title="Temps de jeu">⏱ 0:00</span>
+    <span id="tShare" title="Part des terres">🗺 0 %</span>
+    <span id="tAlive" title="Joueurs en vie">👥 0</span>
+    <span id="tPing" title="Latence">-- ms</span>
+    <button id="bBoard" title="Classement (Tab)">🏆</button>
+    <button id="bMute" title="Son (M)">🔊</button>
+    <button id="bHelp" title="Aide (H)">?</button>
+  </div>
+
+  <div id="board"><div class="hd">Classement</div><div id="rows"></div></div>
+  <div id="log"></div>
+  <div id="attacks"></div>
+  <div id="banner" class="hidden"></div>
+  <div id="alertBar" class="hidden"></div>
+  <canvas id="mini" width="220" height="132"></canvas>
+
+  <div id="dock">
+    <div id="drawer" class="hidden"></div>
+    <div id="panel">
+      <div class="statrow">
+        <div class="stat"><span class="ic">👥</span><b id="sPop">0</b><small id="sMax">/ 0</small></div>
+        <div class="stat gold"><span class="ic">🪙</span><b id="sGold">0</b><small id="sInc">+0/s</small></div>
+        <div class="stat"><span class="ic">🛡</span><b id="sTroops">0</b><small>soldats</small></div>
+        <div class="stat"><span class="ic">⚒</span><b id="sWork">0</b><small>ouvriers</small></div>
+      </div>
+      <div class="compo"><div id="cT"></div><div id="cW"></div></div>
+      <div class="sl"><label>Soldats / ouvriers <b id="vRatio">55 %</b> soldats</label><input id="rRatio" type="range" min="0" max="100" value="55"></div>
+      <div class="sl"><label>Envoi d'attaque <b id="vPct">40 %</b> des soldats</label><input id="rPct" type="range" min="1" max="100" value="40"></div>
+      <div class="btns">
+        <button id="bBuild">🏗 Construire <kbd>B</kbd></button>
+        <button id="bWeap">💣 Armes <kbd>X</kbd></button>
+        <button id="bHome" title="Centrer sur mon territoire (Espace)">🎯</button>
+      </div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+  <div id="hint" class="hidden"></div>
+</div>
+
+<div id="ctx" class="hidden"></div>
+<div id="pcard" class="hidden"></div>
+
+<div id="over" class="overlay hidden">
+  <div class="card wide">
+    <h1 id="winTxt"></h1>
+    <p id="winSub"></p>
+    <table id="rank"></table>
+    <div class="row">
+      <button id="bSpec">Continuer à regarder</button>
+      <button id="bNew" class="primary hidden">Nouvelle partie</button>
+    </div>
+  </div>
+</div>
+
+<div id="help" class="overlay hidden">
+  <div class="card wide">
+    <h2>Commandes</h2>
+    <ul class="help">
+      <li><b>Clic</b> sur une case ennemie ou neutre : attaque avec le pourcentage choisi · <b>clic droit / appui long</b> : menu (bateau, construire, armes, diplomatie)</li>
+      <li><b>Glisser</b> = déplacer la carte · <b>molette / pincer</b> = zoom · <b>ZQSD / flèches</b> = déplacer · <b>Espace</b> = recentrer</li>
+      <li><b>B</b> constructions · <b>X</b> armes · chiffres = choisir · <b>Échap</b> annuler · <b>[ ]</b> pourcentage d'attaque · <b>Tab</b> classement · <b>M</b> son</li>
+      <li><b>Curseur soldats/ouvriers</b> : plus de soldats = attaques plus fortes ; plus d'ouvriers = plus d'or.</li>
+      <li><b>Bateau</b> : clic sur une côte ennemie/neutre hors de portée terrestre (ou menu « bateau »).</li>
+      <li><b>Missiles</b> : il faut un silo ; les SAM ennemis peuvent les intercepter. Dôme et SAM te protègent.</li>
+    </ul>
+    <div class="row"><button id="bHelpOk" class="primary">Compris</button></div>
+  </div>
+</div>
+
+<div id="menu" class="overlay">
+  <div class="card lobby">
+    <h1>FRONT <span>ARENA</span></h1>
+    <p class="sub">Stratégie multijoueur en réseau local · inspiré d'OpenFront</p>
+    <div id="joinBox">
+      <input id="name" maxlength="16" placeholder="Ton pseudo" autocomplete="off">
+      <div id="swatches"></div>
+      <button id="play" class="primary">REJOINDRE</button>
+    </div>
+    <div id="lobbyBox" class="hidden">
+      <div class="cols">
+        <div>
+          <h3>Joueurs</h3>
+          <ul id="plist"></ul>
+        </div>
+        <div id="cfg">
+          <h3>Partie <small id="hostNote"></small></h3>
+          <label>Taille de la carte <select id="cSize"></select></label>
+          <label>Style de terrain <select id="cStyle"></select></label>
+          <label>Bots IA <b id="vBots">8</b><input id="cBots" type="range" min="0" max="24" value="8"></label>
+          <label>Tribus (petits bots passifs à conquérir) <select id="cTribes"></select></label>
+          <label>Difficulté des bots <select id="cDiff"><option value="0">Facile</option><option value="1">Normal</option><option value="2">Difficile</option><option value="3">Impitoyable</option></select></label>
+          <label>Durée max <select id="cLimit"><option value="0">Illimitée</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+          <label>Graine <input id="cSeed" placeholder="aléatoire" inputmode="numeric"></label>
+        </div>
+      </div>
+      <button id="bStart" class="primary">LANCER LA PARTIE</button>
+    </div>
+    <div id="msg"></div>
+    <p class="fine">Victoire : 70 % des terres, dernier survivant, ou plus grand territoire à la fin du temps.</p>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="client.js"></script>
+</body>
+</html>

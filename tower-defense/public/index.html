@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Forteresse — Tower Defense coop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%B0%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="shared.js"></script>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="vignette"></div><div id="dmg"></div>
+
+<!-- ============ Accueil ============ -->
+<div id="menu" class="screen">
+  <div class="panel title-panel">
+    <div class="crest">🏰</div>
+    <h1>FORTERESSE</h1>
+    <p class="sub">Tower defense coopératif en 3D — jusqu'à 8 défenseurs sur le réseau local</p>
+    <label>Ton pseudo<input id="name" maxlength="14" placeholder="Chevalier" autocomplete="off"></label>
+    <label>Qualité graphique
+      <select id="quality"><option value="low">Bas (mobile / vieux PC)</option><option value="medium">Moyen</option><option value="high">Élevé (ombres, bloom, MSAA)</option></select>
+    </label>
+    <button id="join" class="big">ENTRER DANS LA FORTERESSE</button>
+    <div id="msg" class="msg"></div>
+    <div id="best" class="best"></div>
+    <details class="help"><summary>Commandes</summary>
+      <table>
+        <tr><td><b>Z Q S D</b> / <b>W A S D</b> / flèches</td><td>se déplacer</td></tr>
+        <tr><td>Souris</td><td>viser · <b>clic gauche</b> attaquer (maintenir = tir continu)</td></tr>
+        <tr><td><b>1 2 3 4 5</b></td><td>Archer · Escrimeur · Cavalier · Artilleur · Baliste</td></tr>
+        <tr><td><b>Espace</b></td><td>sauter (monte les escaliers, saute du rempart, enjambe le parapet)</td></tr>
+        <tr><td><b>V</b> (ou la touche Q / A)</td><td>capacité spéciale du rôle</td></tr>
+        <tr><td><b>R</b></td><td>utiliser : prendre / quitter une catapulte ou baliste du rempart, verrouiller une porte</td></tr>
+        <tr><td><b>F G H</b></td><td>invoquer Soldat · Archer · Chevalier</td></tr>
+        <tr><td><b>E</b> (maintenir)</td><td>réparer murs / donjon à proximité</td></tr>
+        <tr><td><b>X</b> · <b>T</b></td><td>Pluie de feu (ultime) · Bénédiction (soin)</td></tr>
+        <tr><td><b>C</b> · molette</td><td>caméra 3ᵉ personne / vue de dessus · zoom</td></tr>
+        <tr><td><b>B</b> · <b>Tab</b> · <b>M</b> · <b>N</b></td><td>boutique · scores · son · duels (défier un joueur)</td></tr>
+      </table>
+    </details>
+  </div>
+</div>
+
+<!-- ============ Salon ============ -->
+<div id="lobby" class="screen hidden">
+  <div class="panel lobby-panel">
+    <h2>Salon de la forteresse</h2>
+    <div id="lobbyList" class="plist"></div>
+    <div class="row"><span>Difficulté</span><select id="diff"></select><span id="diffRO" class="hidden"></span></div>
+    <div id="lobbyHint" class="hint"></div>
+    <div id="saveBox" class="hidden"><div id="saveInfo"></div><button id="resume" class="big">💾 REPRENDRE LA PARTIE SAUVEGARDÉE</button></div>
+    <button id="start" class="big hidden">LANCER UNE NOUVELLE PARTIE</button>
+    <div id="wait" class="hint hidden">En attente de l'hôte…</div>
+    <div class="hint small" id="share"></div>
+    <div id="lobbyBest" class="best"></div>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="ui" class="hidden">
+  <div id="wavebox">
+    <div id="waveNum">VAGUE 1</div>
+    <div id="waveSub">—</div>
+    <div id="waveScore">Score 0</div>
+  </div>
+  <div id="keepbox">
+    <div class="lbl">DONJON</div>
+    <div class="bar keep"><i id="keepFill"></i><span id="keepTxt"></span></div>
+  </div>
+  <div id="rightbox">
+    <canvas id="mini" width="200" height="200"></canvas>
+    <div id="tools">
+      <span id="fps">-- fps</span><span id="ping">-- ms</span>
+      <button id="btnCam" title="Caméra (C)">📷</button><button id="btnShop" title="Boutique (B)">🛒</button><button id="btnDuel" title="Duel (N)">⚔</button><button id="btnMute" title="Son (M)">🔊</button>
+      <select id="qsel" title="Qualité"><option value="low">Bas</option><option value="medium">Moyen</option><option value="high">Élevé</option></select>
+    </div>
+    <div id="feed"></div>
+  </div>
+  <div id="center"></div>
+  <div id="toast"></div>
+  <div id="prep" class="hidden"><div id="prepTxt"></div><button id="btnReady">Prêt !</button></div>
+  <div id="bottom">
+    <div id="me">
+      <div class="bar hp"><i id="hpFill"></i><span id="hpTxt"></span></div>
+      <div class="stats"><span id="gold">💰 0</span><span id="pop">👥 0/20</span><span id="kills">☠ 0</span></div>
+    </div>
+    <div id="roles"></div>
+    <div id="spells">
+      <button id="btnSp" class="spell"><b>V</b><span id="spName">Spécial</span><i class="cd"></i></button>
+      <button id="btnUlt" class="spell ult"><b>X</b><span>Pluie de feu</span><i class="charge"></i></button>
+      <button id="btnHeal" class="spell"><b>T</b><span>Bénédiction · 100💰</span><i class="cd"></i></button>
+    </div>
+    <div id="summons"></div>
+  </div>
+  <div id="score" class="hidden"></div>
+  <div id="aimhint" class="hidden"></div>
+  <div id="samybox" class="hidden"><b>✨ SUPER SAMI activé !</b><br><kbd>J</kbd> voler (<kbd>Espace</kbd> / <kbd>Maj</kbd>)<br><kbd>K</kbd> yeux laser (maintenir)<br><kbd>O</kbd> ×2 : se faire exploser</div>
+  <div id="duelBar" class="hidden"></div>
+  <div id="invite" class="hidden"><div id="inviteTxt"></div><div class="row2"><button id="invYes">⚔ Accepter (Entrée)</button><button id="invNo">Refuser (Retour)</button></div></div>
+  <div id="cheatbox" class="hidden"><b>⚡ MODE TRICHE — toi seul</b><br><kbd>J</kbd> voler (<kbd>Espace</kbd> monter · <kbd>Maj</kbd> descendre)<br><kbd>K</kbd> kaméhaméha (vise avec la souris)<br><kbd>L</kbd> Super Saiyan : cheveux blonds, ×8 PV, ×6 dégâts, ×1,7 vitesse<br><kbd>P</kbd> donner / retirer <b>Super Sami</b> à tous (vol, yeux laser, explosion) · toi : <kbd>Y</kbd> laser, <kbd>O</kbd>×2 explosion</div>
+  <div id="pauseHint" class="hidden">Clique dans la fenêtre pour viser à la souris (Échap pour libérer le curseur)</div>
+</div>
+
+<!-- ============ Duels ============ -->
+<div id="duel" class="hidden">
+  <div class="panel duel-panel">
+    <div class="shop-head"><h2>⚔ Duels</h2><button id="duelClose" class="x">✕</button></div>
+    <div class="hint small" style="text-align:left">Défie un autre joueur : s'il accepte, vous pouvez vous battre l'un contre l'autre <b>sur place</b> (aucune téléportation) avec toutes vos armes. Le premier à tomber perd. Les autres joueurs ne sont pas concernés.</div>
+    <div id="duelList"></div>
+  </div>
+</div>
+
+<!-- ============ Boutique ============ -->
+<div id="shop" class="hidden">
+  <div class="panel shop-panel">
+    <div class="shop-head"><h2>Forge & intendance</h2><span id="shopGold">💰 0</span><button id="shopClose" class="x">✕</button></div>
+    <div id="shopGrid"></div>
+    <div class="hint small">Les améliorations « équipe » profitent à tous les joueurs. L'or se gagne en tuant : les coups de grâce rapportent plus.</div>
+  </div>
+</div>
+
+<!-- ============ Fin de partie ============ -->
+<div id="over" class="screen hidden">
+  <div class="panel over-panel">
+    <h1>LA FORTERESSE EST TOMBÉE</h1>
+    <div id="overSum"></div>
+    <div id="overStats"></div>
+    <button id="overBack" class="big hidden">Retour au salon</button>
+    <div class="hint" id="overHint">Retour au salon automatique dans quelques secondes…</div>
+  </div>
+</div>
+
+<!-- ============ Commandes tactiles ============ -->
+<div id="touch" class="hidden">
+  <div id="joyL" class="joy"><div class="knob"></div></div>
+  <div id="lookPad"></div>
+  <button id="tAtk" class="tbtn atk">⚔</button>
+  <button id="tSp" class="tbtn sp">✦</button>
+  <button id="tRole" class="tbtn role">⟳</button>
+  <button id="tUlt" class="tbtn ult2">☄</button>
+  <button id="tRep" class="tbtn rep">🔧</button>
+  <div id="tSum"><button data-k="0">🛡</button><button data-k="1">🏹</button><button data-k="2">🐴</button></div>
+  <button id="tJump" class="tbtn jump">⤒</button>
+  <button id="tUse" class="tbtn use">✋</button>
+  <button id="tShop" class="tbtn shop">🛒</button>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

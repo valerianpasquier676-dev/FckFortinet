@@ -1,0 +1,9 @@
+{
+  "name": "escape-protocol",
+  "version": "1.0.0",
+  "description": "Escape Protocol - labyrinthe coop d'horreur (serveur reconstitue)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "selfsigned": "^2.4.1", "ws": "^8.18.0" }
+}

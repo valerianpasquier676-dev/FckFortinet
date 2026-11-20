@@ -1,0 +1,2611 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-22T11:45:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 26691491,
+  "lat": 45.9191358,
+  "lon": 6.1420652,
+  "tags": {
+    "addr:postcode": "74940",
+    "name": "Annecy-le-Vieux",
+    "place": "suburb",
+    "population": "19968",
+    "source:population": "INSEE 2013",
+    "wikidata": "Q565982"
+  }
+},
+{
+  "type": "node",
+  "id": 26691718,
+  "lat": 45.9079102,
+  "lon": 6.1065380,
+  "tags": {
+    "addr:postcode": "74960",
+    "name": "Cran-Gevrier",
+    "place": "suburb",
+    "population": "17227",
+    "source:population": "INSEE 2013",
+    "wikidata": "Q642409"
+  }
+},
+{
+  "type": "node",
+  "id": 26694936,
+  "lat": 45.8818383,
+  "lon": 6.1785220,
+  "tags": {
+    "name": "Veyrier-du-Lac",
+    "place": "village",
+    "population": "2297",
+    "population:date": "2021",
+    "postal_code": "74290",
+    "ref:FR:SIREN": "217402999",
+    "source:population": "INSEE 2024"
+  }
+},
+{
+  "type": "node",
+  "id": 271395926,
+  "lat": 45.8983121,
+  "lon": 6.1227271,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "12",
+    "addr:postcode": "74000",
+    "addr:street": "Rue de la Gare",
+    "brand": "Ibis",
+    "brand:wikidata": "Q920166",
+    "brand:wikipedia": "fr:Ibis (chaîne d'hôtels)",
+    "email": "H0538@accor.com",
+    "internet_access": "wlan",
+    "name": "Ibis",
+    "phone": "+33 4 50 45 43 21",
+    "rooms": "85",
+    "tourism": "hotel",
+    "website": "https://all.accor.com/hotel/0538/index.fr.shtml"
+  }
+},
+{
+  "type": "node",
+  "id": 339082161,
+  "lat": 45.9055784,
+  "lon": 6.1510362,
+  "tags": {
+    "check_date": "2025-09-02",
+    "club": "sport",
+    "email": "csavaviron@yahoo.fr",
+    "leisure": "sports_centre",
+    "name": "CSAV Aviron",
+    "phone": "+33 4 50 27 77 69",
+    "sport": "rowing",
+    "website": "https://csav-aviron.fr"
+  }
+},
+{
+  "type": "node",
+  "id": 339812151,
+  "lat": 45.9189463,
+  "lon": 6.1317494,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "69",
+    "addr:postcode": "74000",
+    "addr:street": "Avenue de France",
+    "bicycle_parking": "private",
+    "contact:email": "hotel@hotelnovel.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Hôtel La Mama",
+    "parking": "yes",
+    "phone": "+33 4 50 23 75 74",
+    "rooms": "68",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008;local knowledge",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.hotelannecy.fr/"
+  }
+},
+{
+  "type": "node",
+  "id": 353088460,
+  "lat": 45.8840120,
+  "lon": 6.1264780,
+  "tags": {
+    "direction": "270",
+    "ele": "718",
+    "name": "Belvédère de la Jeanne",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 353311409,
+  "lat": 45.8853791,
+  "lon": 6.1276255,
+  "tags": {
+    "direction": "270",
+    "name": "Belvédère du Pas de l'Échelle",
+    "tourism": "viewpoint",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 421959127,
+  "lat": 45.9022044,
+  "lon": 6.1280054,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "1",
+    "addr:postcode": "74000",
+    "addr:street": "Rue Jean Jaurès",
+    "amenity": "theatre",
+    "check_date": "2024-05-26",
+    "name": "Bonlieu Scène Nationale Annecy",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 423246609,
+  "lat": 45.9065979,
+  "lon": 6.1287571,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Gymnase du lycée Berthollet"
+  }
+},
+{
+  "type": "node",
+  "id": 469380892,
+  "lat": 45.8861355,
+  "lon": 6.1323501,
+  "tags": {
+    "name": "La Fontaine aux Oiseaux (Ermitage)",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 498853264,
+  "lat": 45.8952378,
+  "lon": 6.1350886,
+  "tags": {
+    "leisure": "marina",
+    "name": "Port d'Annecy",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008"
+  }
+},
+{
+  "type": "node",
+  "id": 500269680,
+  "lat": 45.9000222,
+  "lon": 6.1158720,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "19",
+    "addr:postcode": "74000",
+    "addr:street": "Avenue du Rhône",
+    "brand": "Moxy",
+    "brand:wikidata": "Q70287020",
+    "email": "reservation@moxy-annecy.com",
+    "name": "Moxy",
+    "opening_hours:checkin": "16:00",
+    "opening_hours:checkout": "12:00",
+    "phone": "+33 450523535",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/GVACX"
+  }
+},
+{
+  "type": "node",
+  "id": 500269695,
+  "lat": 45.9038248,
+  "lon": 6.1176589,
+  "tags": {
+    "name": "Hôtel de Paris",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "stars": "2",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 829506601,
+  "lat": 45.8839663,
+  "lon": 6.1774569,
+  "tags": {
+    "name": "Hôtel Le Mont Baron",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2107164283,
+  "lat": 45.8932699,
+  "lon": 6.1356969,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Gymnase des Marquisats",
+    "wikidata": "Q120309187"
+  }
+},
+{
+  "type": "node",
+  "id": 2536806265,
+  "lat": 45.9001190,
+  "lon": 6.1243679,
+  "tags": {
+    "check_date": "2024-10-05",
+    "email": "info.annecy@privilodges.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Privilodges Apparthotel",
+    "phone": "+33 4 50 88 50 00",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.apparthotel-annecy.com/en/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2671343294,
+  "lat": 45.8907501,
+  "lon": 6.1195697,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "42",
+    "addr:postcode": "74000",
+    "addr:street": "Chemin de la Prairie",
+    "amenity": "university",
+    "education": "university",
+    "name": "IPAC Bachelor Factory",
+    "operator": "EduServices SAS",
+    "operator:type": "private",
+    "ref:UAI": "0741369L",
+    "short_name": "IPAC",
+    "source": "Etablissements d'enseignement supérieur - 09/2017",
+    "website": "https://www.ipac-france.com/ecole-commerce-annecy"
+  }
+},
+{
+  "type": "node",
+  "id": 2935080127,
+  "lat": 45.9012707,
+  "lon": 6.1253649,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "19",
+    "addr:postcode": "74000",
+    "addr:street": "Rue Vaugelas",
+    "name": "Atipik",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2962697131,
+  "lat": 45.9019210,
+  "lon": 6.1248100,
+  "tags": {
+    "amenity": "theatre",
+    "check_date": "2026-08-13",
+    "name": "Théâtre de l'Echange",
+    "ref:FR:SIRET": "49762015300013"
+  }
+},
+{
+  "type": "node",
+  "id": 2962697132,
+  "lat": 45.8991379,
+  "lon": 6.1236205,
+  "tags": {
+    "amenity": "theatre",
+    "capacity": "272",
+    "name": "Salle Pierre Lamy",
+    "phone": "+33 4 50 45 38 68",
+    "website": "https://www.lac-annecy.com/equipement/salle-pierre-lamy-annecy/"
+  }
+},
+{
+  "type": "node",
+  "id": 3309251961,
+  "lat": 45.9028558,
+  "lon": 6.1223744,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "1",
+    "addr:postcode": "74000",
+    "addr:street": "Avenue Berthollet",
+    "brand": "Novotel",
+    "brand:wikidata": "Q420545",
+    "brand:wikipedia": "fr:Novotel",
+    "internet_access": "yes",
+    "name": "Novotel Annecy Centre",
+    "phone": "+33 4 50 33 54 54",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://all.accor.com/hotel/1357/index.fr.shtml",
+    "wheelchair": "yes",
+    "wheelchair:description": "room & restaurant accessible, with private park",
+    "wikidata": "Q111877293"
+  }
+},
+{
+  "type": "node",
+  "id": 3378482059,
+  "lat": 45.8929167,
+  "lon": 6.1265721,
+  "tags": {
+    "name": "Visitation",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3546461468,
+  "lat": 45.9176030,
+  "lon": 6.1445407,
+  "tags": {
+    "addr:city": "Annecy-le-Vieux",
+    "addr:housenumber": "13",
+    "addr:postcode": "74940",
+    "addr:street": "Rue Jean Mermoz",
+    "contact:facebook": "https://www.facebook.com/Le-Clos-des-Sens-705140319532047",
+    "cuisine": "french",
+    "email": "artisanculinaire@closdessens.com",
+    "name": "Le Clos des Sens",
+    "phone": "+33 4 50 23 07 90",
+    "takeaway": "no",
+    "tourism": "hotel",
+    "website": "https://www.closdessens.com",
+    "wikidata": "Q111877297"
+  }
+},
+{
+  "type": "node",
+  "id": 3640440188,
+  "lat": 45.8976558,
+  "lon": 6.1260521,
+  "tags": {
+    "fee": "yes",
+    "name": "Musée d'art contemporain et d'art régional",
+    "opening_hours": "Jun-Sep: Mo-Su 10:30-18:00;Oct-May: We-Mo 10:00-12:00;Oct-May: We-Mo 14:00-17:00",
+    "phone": "+33 4 50 33 87 30",
+    "ref:FR:museofile": "M1052",
+    "source": "Ministère de la Culture - Muséofile - 09/2019",
+    "tourism": "museum",
+    "website": "http://musees.agglo-annecy.fr",
+    "wheelchair": "no",
+    "wikidata": "Q3329590",
+    "wikipedia": "fr:Musée d'Art contemporain et d'Art régional d'Annecy"
+  }
+},
+{
+  "type": "node",
+  "id": 3743783225,
+  "lat": 45.8961282,
+  "lon": 6.1097220,
+  "tags": {
+    "contact:phone": "+33 4 50 69 15 37",
+    "leisure": "sports_centre",
+    "name": "Goshindo Passion",
+    "opening_hours": "Mo-Fr 09:00-19:00",
+    "website": "www.dojo-arts-martiaux.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4139170928,
+  "lat": 45.8965689,
+  "lon": 6.1230883,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "new_apostolic",
+    "name": "Église Neo-apostolique",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 4202114840,
+  "lat": 45.9055108,
+  "lon": 6.1593056,
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Avenue de Chavoires",
+    "name": "Le Bel Abri",
+    "tourism": "hotel",
+    "wikidata": "Q112016614"
+  }
+},
+{
+  "type": "node",
+  "id": 4213832466,
+  "lat": 45.8889405,
+  "lon": 6.1720681,
+  "tags": {
+    "addr:housenumber": "13",
+    "addr:postcode": "74290",
+    "addr:street": "Vieille Route des Pensières",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Yoann Conte",
+    "phone": "+33 4 50 09 97 49",
+    "rooms": "11",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://yoann-conte.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4416171865,
+  "lat": 45.9023176,
+  "lon": 6.1238120,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "11",
+    "addr:postcode": "74000",
+    "addr:street": "Rue Sommeiller",
+    "check_date": "2025-07-14",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Allobroges Park Hotel",
+    "phone": "+33 450 45 03 11",
+    "reservation": "yes",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.allobroges.com/plan/"
+  }
+},
+{
+  "type": "node",
+  "id": 4416258663,
+  "lat": 45.8987640,
+  "lon": 6.1281173,
+  "tags": {
+    "check_date": "2025-05-19",
+    "name": "Hôtel de Savoie",
+    "stars": "2",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4416258676,
+  "lat": 45.8975768,
+  "lon": 6.1248759,
+  "tags": {
+    "check_date": "2025-10-15",
+    "name": "Les Jardins du Château",
+    "phone": "+33 667 919 423",
+    "stars": "2",
+    "tourism": "hotel",
+    "website": "http://www.jardinduchateau.sitew.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4416258677,
+  "lat": 45.8979671,
+  "lon": 6.1277302,
+  "tags": {
+    "name": "Lofts & Lakes",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.loftsandlakes.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4520935189,
+  "lat": 45.9007350,
+  "lon": 6.1273883,
+  "tags": {
+    "check_date": "2024-07-13",
+    "contact:housenumber": "4",
+    "contact:street": "Quai Eustache Chappuis",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Splendid Hôtel",
+    "operator": "Hovitel",
+    "rooms": "47",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4882142426,
+  "lat": 45.8997108,
+  "lon": 6.1169683,
+  "tags": {
+    "addr:housenumber": "14",
+    "addr:street": "Avenue du Rhône",
+    "amenity": "college",
+    "name": "Ifalpes",
+    "phone": "+33450453837",
+    "website": "https://www.ifalpes.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4891589832,
+  "lat": 45.8976377,
+  "lon": 6.1268333,
+  "tags": {
+    "check_date": "2025-12-31",
+    "fee": "yes",
+    "name": "Observatoire régional des lacs alpins",
+    "opening_hours": "Jun-Sep: Mo-Su 10:30-18:00;Oct-May: We-Mo 10:00-12:00;Oct-May: We-Mo 14:00-17:00",
+    "phone": "+33 4 50 33 87 30",
+    "ref:FR:museofile": "M1052",
+    "source": "Ministère de la Culture - Muséofile - 09/2019",
+    "tourism": "museum",
+    "website": "http://musees.agglo-annecy.fr",
+    "wheelchair": "yes",
+    "wikidata": "Q3348487",
+    "wikipedia": "fr:Observatoire régional des lacs alpins"
+  }
+},
+{
+  "type": "node",
+  "id": 4992699856,
+  "lat": 45.8896701,
+  "lon": 6.1368433,
+  "tags": {
+    "email": "info@lestresoms.com",
+    "internet_access": "yes",
+    "name": "Hôtel Les Trésoms Lake & Spa Resort",
+    "operator": "Véronique;Pascal Droux",
+    "phone": "+33 4 50 51 43 84",
+    "ref:FR:SIRET": "41830080200018",
+    "rooms": "52",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.lestresoms.com/",
+    "wheelchair": "yes",
+    "wikidata": "Q111391039"
+  }
+},
+{
+  "type": "node",
+  "id": 5061961433,
+  "lat": 45.9020230,
+  "lon": 6.1207122,
+  "tags": {
+    "alt_name": "Gare d'Annecy",
+    "name": "Annecy",
+    "name:ar": "آنسي",
+    "official_name": "Gare d'Annecy",
+    "operator": "SNCF Gares & Connexions",
+    "operator:wikidata": "Q3098278",
+    "operator:wikipedia": "fr:SNCF Gares & Connexions",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "ACY",
+    "ref:FR:sncf:resarail": "FRNCY",
+    "source": "SNCF - 08/2017",
+    "train": "yes",
+    "uic_ref": "8774600",
+    "wheelchair": "yes",
+    "wikidata": "Q2043382",
+    "wikipedia": "fr:Gare d'Annecy"
+  }
+},
+{
+  "type": "node",
+  "id": 5076006294,
+  "lat": 45.9083187,
+  "lon": 6.1701617,
+  "tags": {
+    "direction": "0-180",
+    "name": "Belvédère du Col du Pré Vernet",
+    "tourism": "viewpoint",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5133075866,
+  "lat": 45.9047399,
+  "lon": 6.1525556,
+  "tags": {
+    "leisure": "marina",
+    "name": "Port d'Annecy-le-Vieux",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 5218483481,
+  "lat": 45.9013928,
+  "lon": 6.1239148,
+  "tags": {
+    "brand": "Mercure",
+    "brand:wikidata": "Q1709809",
+    "brand:wikipedia": "fr:Mercure (hôtels)",
+    "check_date": "2025-08-07",
+    "contact:website": "http://www.mercure.com/fr/hotel-2812-hotel-mercure-annecy-centre/index.shtml",
+    "name": "Mercure - Annecy Centre",
+    "stars": "4",
+    "tourism": "hotel",
+    "wikidata": "Q111391034"
+  }
+},
+{
+  "type": "node",
+  "id": 5218483482,
+  "lat": 45.9013237,
+  "lon": 6.1251647,
+  "tags": {
+    "check_date": "2025-04-23",
+    "check_date:internet_access": "2021-07-25",
+    "contact:phone": "+33450528433",
+    "contact:website": "http://www.atipikhotel.fr/",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Atipik Hotel Alexandra",
+    "rooms": "25",
+    "source": "survey",
+    "stars": "2",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5332029327,
+  "lat": 45.9168695,
+  "lon": 6.1347930,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Gymnase de Novel",
+    "wikidata": "Q120309169"
+  }
+},
+{
+  "type": "node",
+  "id": 5396254488,
+  "lat": 45.9256018,
+  "lon": 6.1136664,
+  "tags": {
+    "addr:city": "Metz-Tessy",
+    "addr:housenumber": "2451",
+    "addr:postcode": "74370",
+    "addr:street": "Route des Sarves",
+    "fee": "no",
+    "fixme": "A placer à l'entrée après survey",
+    "leisure": "sports_centre",
+    "name": "Centre Sportif Marcel Dassault",
+    "sport": "multi;aikido"
+  }
+},
+{
+  "type": "node",
+  "id": 5615088709,
+  "lat": 45.8817833,
+  "lon": 6.1777222,
+  "tags": {
+    "name": "Table d'orientation",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5874312485,
+  "lat": 45.8939300,
+  "lon": 6.1133335,
+  "tags": {
+    "addr:postcode": "74600",
+    "amenity": "college",
+    "name": "École supérieure d'ostéopathie animale d'Annecy",
+    "opening_hours": "Mo-Fr 08:30-17:30",
+    "phone": "+33 4 50 68 71 23",
+    "short_name": "ESOAA",
+    "website": "https://esoaa.eu/"
+  }
+},
+{
+  "type": "node",
+  "id": 6234738057,
+  "lat": 45.9038291,
+  "lon": 6.1200070,
+  "tags": {
+    "name": "Hôtel les Terrasses",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6467938485,
+  "lat": 45.9010480,
+  "lon": 6.1227274,
+  "tags": {
+    "brand": "Campanile",
+    "brand:wikidata": "Q2412064",
+    "brand:wikipedia": "fr:Campanile (chaîne d'hôtels)",
+    "email": "annecy.centre.gare@campanile.fr",
+    "internet_access": "wlan",
+    "name": "Hôtel Campanile Annecy Centre Gare",
+    "rooms": "54",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.campanile.com/fr/hotels/campanile-annecy-centre-gare"
+  }
+},
+{
+  "type": "node",
+  "id": 6505739466,
+  "lat": 45.8980087,
+  "lon": 6.1326870,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:postcode": "74000",
+    "addr:street": "Quai de la Tournette",
+    "name": "Ponton des Aravis",
+    "operator": "Lac d'Annecy Expres",
+    "tourism": "attraction",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6505739470,
+  "lat": 45.8817254,
+  "lon": 6.1742048,
+  "tags": {
+    "addr:city": "Veyrier-du-Lac",
+    "addr:postcode": "74290",
+    "addr:street": "Avenue du Général Doyen",
+    "name": "Ponton de Veyrier",
+    "operator": "Lac d'Annecy Express",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6830378737,
+  "lat": 45.9008339,
+  "lon": 6.1247760,
+  "tags": {
+    "check_date": "2026-09-09",
+    "name": "Hôtel Central",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6837343289,
+  "lat": 45.9003622,
+  "lon": 6.1181256,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "latter_day_saints",
+    "name": "Église de Jésus-Christ des saints des derniers jours",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 6889362132,
+  "lat": 45.9002796,
+  "lon": 6.1203405,
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Avenue d'Aléry",
+    "name": "Hébé",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.hebehotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6904911876,
+  "lat": 45.9211756,
+  "lon": 6.1593564,
+  "tags": {
+    "amenity": "college",
+    "name": "LAPTh"
+  }
+},
+{
+  "type": "node",
+  "id": 6961493945,
+  "lat": 45.9024262,
+  "lon": 6.1260547,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "27",
+    "addr:postcode": "74000",
+    "addr:street": "Rue Sommeiller",
+    "check_date": "2025-09-09",
+    "name": "Hôtel Le Pré Carré",
+    "tourism": "hotel",
+    "website": "https://www.hotel-leprecarre.fr/",
+    "wikidata": "Q111877295"
+  }
+},
+{
+  "type": "node",
+  "id": 7852545022,
+  "lat": 45.8999853,
+  "lon": 6.1165478,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "roman_catholic",
+    "email": "38p.meylan@fsspx.fr",
+    "image": "https://laportelatine.org/wp-content/uploads/2019/10/74-Annecy-001.jpg",
+    "name": "Chapelle Saint-François-de-Sales",
+    "operator": "Society of Saint Pius X",
+    "operator:short": "FSSPX",
+    "operator:wikidata": "Q868160",
+    "phone": "+33 9 53 61 02 96",
+    "religion": "christian",
+    "service_times": "Mo-Fr \"Variable\"; Sa 18:00; Su,PH 09:00",
+    "website": "https://laportelatine.org/lieux/meylan/annecy"
+  }
+},
+{
+  "type": "node",
+  "id": 7857208513,
+  "lat": 45.8785419,
+  "lon": 6.1245877,
+  "tags": {
+    "direction": "W",
+    "name": "Belvédère des Gélinottes",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7899588894,
+  "lat": 45.8982572,
+  "lon": 6.1160578,
+  "tags": {
+    "amenity": "theatre",
+    "check_date": "2025-08-07",
+    "name": "Les Têtes de l'Art café théâtre"
+  }
+},
+{
+  "type": "node",
+  "id": 8456599586,
+  "lat": 45.9204791,
+  "lon": 6.1532450,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "9",
+    "addr:postcode": "74940",
+    "addr:street": "Rue de l'Arc en Ciel",
+    "amenity": "university",
+    "name": "IUT d'Annecy",
+    "operator": "Université Savoie Mont Blanc",
+    "ref:UAI": "0741133E",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "website": "https://www.iut-acy.univ-smb.fr/",
+    "wikidata": "Q3152671"
+  }
+},
+{
+  "type": "node",
+  "id": 8462288537,
+  "lat": 45.9078367,
+  "lon": 6.1066345,
+  "tags": {
+    "amenity": "townhall",
+    "name": "Mairie de Cran-Gevrier",
+    "townhall:type": "Mairie de commune déléguée",
+    "wikidata": "Q117880638"
+  }
+},
+{
+  "type": "node",
+  "id": 8519954375,
+  "lat": 45.9020861,
+  "lon": 6.1228542,
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "temple",
+    "denomination": "protestant",
+    "name": "Temple de l'église réformée de France",
+    "religion": "christian",
+    "survey:date": "2024-08-21",
+    "wikidata": "Q60427982"
+  }
+},
+{
+  "type": "node",
+  "id": 8631711296,
+  "lat": 45.8826297,
+  "lon": 6.1236126,
+  "tags": {
+    "name": "Le Promontoire",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 8665059576,
+  "lat": 45.8752249,
+  "lon": 6.1216728,
+  "tags": {
+    "direction": "W",
+    "name": "Belvédère du Crêt des Bruyères",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 8709416356,
+  "lat": 45.9060288,
+  "lon": 6.1520146,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:postcode": "74940",
+    "addr:street": "Avenue du Petit Port",
+    "internet_access": "yes",
+    "name": "Rivage Hôtel & Spa",
+    "phone": "+33 450510110",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.rivage-hotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8709416606,
+  "lat": 45.9036464,
+  "lon": 6.1446544,
+  "tags": {
+    "check_date": "2025-09-02",
+    "internet_access": "yes",
+    "name": "L'impérial",
+    "stars": "4",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8789697326,
+  "lat": 45.9191413,
+  "lon": 6.1419046,
+  "tags": {
+    "amenity": "townhall",
+    "contact:email": "proximite-annecylevieux@annecy.fr",
+    "contact:phone": "+33 4 50 23 86 00",
+    "contact:website": "http://www.annecy.fr",
+    "name": "Mairie déléguée d'Annecy-le-Vieux",
+    "ref:FR:SIRET": "20006340200016",
+    "source": "Service-Public.fr - 11/2023",
+    "townhall:type": "Mairie de commune déléguée",
+    "wikidata": "Q117880379"
+  }
+},
+{
+  "type": "node",
+  "id": 9044989597,
+  "lat": 45.9325198,
+  "lon": 6.1152931,
+  "tags": {
+    "amenity": "college",
+    "name": "Institut de Formation en Soins Infirmiers",
+    "ref:FR:FINESS": "740010798",
+    "ref:FR:SIRET": "26740002600071",
+    "ref:UAI": "0741331V",
+    "short_name": "IFSI - IFAS",
+    "source": "Etablissements d'enseignement supérieur - 09/2017",
+    "type:FR:FINESS": "300"
+  }
+},
+{
+  "type": "node",
+  "id": 9412768702,
+  "lat": 45.9023848,
+  "lon": 6.1287590,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Feelgood",
+    "sport": "fitness"
+  }
+},
+{
+  "type": "node",
+  "id": 9412786897,
+  "lat": 45.9028289,
+  "lon": 6.1294346,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Sensorell",
+    "wheelchair": "yes",
+    "wikidata": "Q120309079"
+  }
+},
+{
+  "type": "node",
+  "id": 9682229652,
+  "lat": 45.8956696,
+  "lon": 6.1325897,
+  "tags": {
+    "addr:housenumber": "20",
+    "addr:street": "Rue des Marquisats",
+    "name": "Hôtel Le Pélican",
+    "tourism": "hotel",
+    "website": "https://www.hotel-lepelican.fr/"
+  }
+},
+{
+  "type": "node",
+  "id": 9682710228,
+  "lat": 45.9171585,
+  "lon": 6.1559506,
+  "tags": {
+    "historic": "castle",
+    "name": "Château de la Pesse",
+    "wikidata": "Q20971718"
+  }
+},
+{
+  "type": "node",
+  "id": 10147565958,
+  "lat": 45.8971404,
+  "lon": 6.1227971,
+  "tags": {
+    "check_date": "2026-09-10",
+    "name": "Icone",
+    "tourism": "hotel",
+    "website": "https://www.icone-hotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10217013305,
+  "lat": 45.9062386,
+  "lon": 6.1313738,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "25",
+    "addr:postcode": "74000",
+    "addr:street": "Avenue du Parmelan",
+    "changing_table": "yes",
+    "contact:facebook": "https://www.facebook.com/atome.annecy",
+    "contact:instagram": "https://www.instagram.com/atome.annecy/",
+    "email": "infos@atome-annecy.fr",
+    "fee": "yes",
+    "leisure": "sports_centre",
+    "name": "Atome Climbing",
+    "opening_hours": "Mo-Sa 09:00-23:00; Su 09:00-22:00",
+    "phone": "+334 80 48 02 70",
+    "sport": "climbing",
+    "website": "https://www.atome-annecy.fr/"
+  }
+},
+{
+  "type": "node",
+  "id": 10705028592,
+  "lat": 45.9339533,
+  "lon": 6.1100159,
+  "tags": {
+    "name": "Metz",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 11089125494,
+  "lat": 45.8981953,
+  "lon": 6.1274818,
+  "tags": {
+    "addr:housenumber": "13",
+    "addr:street": "Rue Perrière",
+    "check_date": "2026-07-27",
+    "name": "Hôtel du Palais de l'Isle",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11089130399,
+  "lat": 45.9016422,
+  "lon": 6.1229292,
+  "tags": {
+    "check_date": "2025-11-05",
+    "internet_access": "yes",
+    "name": "Hôtel des Alpes",
+    "phone": "+33 4 50 45 04 56",
+    "stars": "2",
+    "tourism": "hotel",
+    "website": "https://www.hotelannecy.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11096911905,
+  "lat": 45.8978244,
+  "lon": 6.1268466,
+  "tags": {
+    "name": "Vue panoramique sur Annecy",
+    "survey:date": "2023-08-07",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11405197993,
+  "lat": 45.8893478,
+  "lon": 6.1062891,
+  "tags": {
+    "addr:city": "Seynod",
+    "addr:street": "Avenue d'Aix les Bains",
+    "name": "Hôtel Mercure Annecy Sud",
+    "phone": "+33450520966",
+    "swimming_pool": "outdoor",
+    "tourism": "hotel",
+    "wikidata": "Q111391028"
+  }
+},
+{
+  "type": "node",
+  "id": 11503828185,
+  "lat": 45.8937672,
+  "lon": 6.1223414,
+  "tags": {
+    "name": "Le Clos Saint-Michel",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11533504237,
+  "lat": 45.8990861,
+  "lon": 6.1145282,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "1",
+    "addr:street": "Place de la Mandallaz",
+    "brand": "Ibis Styles",
+    "brand:wikidata": "Q3147425",
+    "name": "Ibis Styles Annecy Gare Centre",
+    "phone": "+33 450455174",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://all.accor.com/hotel/8722/index.fr.shtml"
+  }
+},
+{
+  "type": "node",
+  "id": 11833403289,
+  "lat": 45.9032729,
+  "lon": 6.1203105,
+  "tags": {
+    "description": "Hôtel familial depuis 4 générations",
+    "email": "lesterrasses@orange.fr",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Les Terrasses",
+    "phone": "+33450570898",
+    "rooms": "20",
+    "tourism": "hotel",
+    "website": "https://www.hotel-les-terrasses-annecy.fr/"
+  }
+},
+{
+  "type": "node",
+  "id": 11841703141,
+  "lat": 45.9058495,
+  "lon": 6.1166838,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Église évangélique de Pentecôte",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 11949581526,
+  "lat": 45.9031721,
+  "lon": 6.1226812,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:postcode": "74000",
+    "brand": "Adagio",
+    "brand:wikidata": "Q2823880",
+    "email": "h6187@adagio-city.com",
+    "name": "Adagio",
+    "phone": "+33 4 50 05 65 00",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.adagio-city.com/fr/hotel-6187-aparthotel-adagio-annecy-centre/index.shtml"
+  }
+},
+{
+  "type": "node",
+  "id": 12157595234,
+  "lat": 45.8985741,
+  "lon": 6.1269826,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:postcode": "74000",
+    "addr:street": "Passage de l'Île",
+    "fee": "yes",
+    "name": "Centre d’Interprétation de l’Architecture et du Patrimoine",
+    "opening_hours": "Jun-Sep 10:30-18:00; Oct-May 10:00-12:00,14:00-17:00; Jan 01,May 01,May 08,Nov 01,Nov 11 off",
+    "short_name": "CIAP",
+    "tourism": "museum",
+    "website": "https://www.savoie-mont-blanc.com/sites-culturels/centre-dinterpretation-de-larchitecture-et-du-patrimoine-ciap-240104/",
+    "wikidata": "Q130240187"
+  }
+},
+{
+  "type": "node",
+  "id": 12384642706,
+  "lat": 45.8926251,
+  "lon": 6.1277587,
+  "tags": {
+    "access": "yes",
+    "historic": "tomb",
+    "name": "Reliquaire de Saint François de Sales",
+    "name:en": "Reliquary of Saint Francis of Sales",
+    "name:es": "Relicario de San Francisco de Sales",
+    "name:pt": "Relicário de São Francisco de Sales",
+    "tomb": "sarcophagus",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 12384642708,
+  "lat": 45.8925081,
+  "lon": 6.1277928,
+  "tags": {
+    "access": "yes",
+    "historic": "tomb",
+    "name": "Reliquaire de sainte Jeanne de Chantal",
+    "name:en": "Reliquary of Saint Jeanne de Chantal",
+    "name:es": "Relicario de Santa Juana de Chantal",
+    "name:pt": "Relicário de Santa Joana de Chantal",
+    "tomb": "sarcophagus",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 12842644619,
+  "lat": 45.9197634,
+  "lon": 6.1230471,
+  "tags": {
+    "amenity": "university",
+    "name": "École BRASSART Annecy",
+    "operator": "BRASSART",
+    "website": "https://www.brassart.fr/campus/ecole-annecy"
+  }
+},
+{
+  "type": "node",
+  "id": 13159859646,
+  "lat": 45.9221860,
+  "lon": 6.1407845,
+  "tags": {
+    "name": "Quintessence",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13467999165,
+  "lat": 45.8907943,
+  "lon": 6.1195484,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "42",
+    "addr:postcode": "74000",
+    "addr:street": "Chemin de la Prairie",
+    "amenity": "university",
+    "education": "university",
+    "email": "annecy@mbway.com",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "MBway Annecy",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "operator": "Eduservices SAS",
+    "operator:type": "private",
+    "phone": "+33 4 50 45 13 91",
+    "website": "https://www.mbway.com/mba-annecy",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13655211994,
+  "lat": 45.8907830,
+  "lon": 6.1194873,
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "42",
+    "addr:postcode": "74000",
+    "addr:street": "Chemin de la Prairie",
+    "amenity": "college",
+    "education": "college",
+    "email": "annecy@winsportschool.com",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "WIN Sport School Annecy",
+    "phone": "+33 4 58 02 02 67",
+    "website": "https://www.win-sport-school.com/ecole-sport-annecy",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13784105959,
+  "lat": 45.9048947,
+  "lon": 6.1199899,
+  "tags": {
+    "name": "La chapelle",
+    "tourism": "hotel",
+    "website": "https://www.lachapelle-annecy.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13815750669,
+  "lat": 45.9102808,
+  "lon": 6.1198893,
+  "tags": {
+    "fee": "no",
+    "name": "espace archéologique: les thermes du boutae",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 14167560047,
+  "lat": 45.9008172,
+  "lon": 6.1246190,
+  "tags": {
+    "addr:housenumber": "6 bis",
+    "addr:street": "Rue Royale",
+    "check_date": "2026-09-09",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "La Cour Du 6",
+    "name:fr": "La Cour Du 6",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+33 4 12 01 74 46",
+    "tourism": "hotel",
+    "website": "https://www.lacourdu6.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14200574401,
+  "lat": 45.8919412,
+  "lon": 6.1367950,
+  "tags": {
+    "addr:housenumber": "58",
+    "addr:postcode": "74000",
+    "addr:street": "Rue des Marquisats",
+    "contact:facebook": "Annecy-Tennis-391836374275062",
+    "contact:instagram": "annecy_tennis",
+    "leisure": "sports_centre",
+    "name": "Annecy Tennis",
+    "website": "https://www.annecytennis.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 24980106,
+  "center": {
+    "lat": 45.8975492,
+    "lon": 6.1261941
+  },
+  "tags": {
+    "building": "yes",
+    "castle_type": "stately",
+    "heritage": "2",
+    "heritage:operator": "mhs",
+    "historic": "castle",
+    "historic:civilization": "medieval",
+    "mhs:inscription_date": "1959-10-12",
+    "name": "Château d'Annecy",
+    "name:ru": "Музей культурного наследия",
+    "name:zh": "安錫堡",
+    "old_name": "Le Château",
+    "ref:mhs": "PA00118343",
+    "source": "cadastre-dgi-fr source : Direction générale des impôts – Cadastre;mise à jour : 2008",
+    "source:heritage": "data.gouv.fr, Ministère de la Culture - 2016",
+    "start_date": "C12",
+    "wikidata": "Q2259452",
+    "wikipedia": "fr:Château d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 25010156,
+  "center": {
+    "lat": 45.9000493,
+    "lon": 6.1253903
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2024-07-08",
+    "denomination": "catholic",
+    "name": "Église Notre-Dame-de-Liesse",
+    "ref:FR:CEF": "74010_02",
+    "religion": "christian",
+    "wheelchair": "no",
+    "wikidata": "Q15925264",
+    "wikipedia": "fr:Église Notre-Dame-de-Liesse d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 25048304,
+  "center": {
+    "lat": 45.8993248,
+    "lon": 6.1278949
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-03-08",
+    "denomination": "catholic",
+    "heritage": "2",
+    "heritage:operator": "mhs",
+    "mhs:inscription_date": "1943-06-10",
+    "name": "Église Saint-Maurice",
+    "ref:FR:CEF": "74010_06",
+    "ref:mhs": "PA00118345",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2008",
+    "source:heritage": "data.gouv.fr:Ministère de la Culture - 04/2015",
+    "start_date": "C15",
+    "wikidata": "Q3583082",
+    "wikipedia": "fr:Église Saint-Maurice d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 25048738,
+  "center": {
+    "lat": 45.8986933,
+    "lon": 6.1283231
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-05-19",
+    "denomination": "catholic",
+    "heritage": "3",
+    "heritage:operator": "mhs",
+    "mhs:inscription_date": "1952-03-27",
+    "name": "Église Saint-François-de-Sales",
+    "ref": "74010_10",
+    "ref:mhs": "PA00118344",
+    "religion": "christian",
+    "source:heritage": "data.gouv.fr, Ministère de la Culture - 2016",
+    "start_date": "C17",
+    "wikidata": "Q3581469",
+    "wikipedia": "fr:Église Saint-François d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 26184736,
+  "center": {
+    "lat": 45.9035887,
+    "lon": 6.1446171
+  },
+  "tags": {
+    "building": "hotel",
+    "castle_type": "palace",
+    "contact:phone": "+33 4 50 09 30 00",
+    "historic": "castle",
+    "name": "L'Impérial",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "website": "https://www.hotel-imperial-palace.com",
+    "wikidata": "Q3149534",
+    "wikipedia": "fr:Impérial Palace"
+  }
+},
+{
+  "type": "way",
+  "id": 27657757,
+  "center": {
+    "lat": 45.9204295,
+    "lon": 6.1217029
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "swimming_pool",
+    "name": "Piscine Jean Régis",
+    "ref:FR:sport_inst": "I740100067",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "sport": "swimming"
+  }
+},
+{
+  "type": "way",
+  "id": 30674060,
+  "center": {
+    "lat": 45.9201755,
+    "lon": 6.1281275
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Gymnase des Teppes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "wikidata": "Q120309053"
+  }
+},
+{
+  "type": "way",
+  "id": 30729971,
+  "center": {
+    "lat": 45.9166719,
+    "lon": 6.1325212
+  },
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "46",
+    "addr:postcode": "74000",
+    "addr:street": "Avenue de France",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Église Saint-Louis de Novel",
+    "ref:FR:CEF": "74010_05",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "source:name": "clochers.org",
+    "wheelchair": "yes",
+    "wikidata": "Q60387414"
+  }
+},
+{
+  "type": "way",
+  "id": 30806681,
+  "center": {
+    "lat": 45.9130081,
+    "lon": 6.1326884
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "gymnase de la plaine",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "wikidata": "Q120309109"
+  }
+},
+{
+  "type": "way",
+  "id": 30827049,
+  "center": {
+    "lat": 45.9182936,
+    "lon": 6.1348136
+  },
+  "tags": {
+    "access": "private",
+    "addr:city": "Annecy",
+    "addr:housenumber": "60",
+    "addr:postcode": "74000",
+    "addr:street": "Avenue de Novel",
+    "building": "office",
+    "castle_type": "manor",
+    "heritage": "3",
+    "heritage:operator": "mhs",
+    "historic": "castle",
+    "mhs:inscription_date": "1975-10-31",
+    "name": "Manoir de Novel",
+    "ref:mhs": "PA00118357",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2021",
+    "wikidata": "Q2970147",
+    "wikipedia": "fr:Château de Novel"
+  }
+},
+{
+  "type": "way",
+  "id": 33281390,
+  "center": {
+    "lat": 45.9180235,
+    "lon": 6.1186418
+  },
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "32",
+    "addr:postcode": "74000",
+    "addr:street": "Boulevard du Fier",
+    "amenity": "theatre",
+    "building": "yes",
+    "name": "L'Arcadium",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "website": "https://arcadium.annecy.fr",
+    "wikidata": "Q61854472"
+  }
+},
+{
+  "type": "way",
+  "id": 33281396,
+  "center": {
+    "lat": 45.9162443,
+    "lon": 6.1166560
+  },
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "26",
+    "addr:postcode": "74000",
+    "addr:street": "Boulevard du Fier",
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Salle Omnisport Jean Chatenoud",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "sport": "multi;handball"
+  }
+},
+{
+  "type": "way",
+  "id": 34420358,
+  "center": {
+    "lat": 45.9120155,
+    "lon": 6.1251955
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "check_date": "2024-05-07",
+    "contact:housenumber": "22",
+    "contact:street": "Rue des Alpins",
+    "name": "Mosquée Emir Abd-El-Kader",
+    "religion": "muslim",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2021",
+    "website": "https://www.annecy-mosquee.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 34420368,
+  "center": {
+    "lat": 45.9122165,
+    "lon": 6.1244943
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "basilica": "minor",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Basilique Saint-Joseph-des-Fins",
+    "ref:FR:CEF": "74010_04",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2021",
+    "source:name": "clochers.org",
+    "wikidata": "Q2887002",
+    "wikipedia": "fr:Basilique Saint-Joseph-des-Fins d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 35208639,
+  "center": {
+    "lat": 45.9182452,
+    "lon": 6.1168030
+  },
+  "tags": {
+    "building": "commercial",
+    "leisure": "sports_centre",
+    "name": "Salles de Tennis",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 35784967,
+  "center": {
+    "lat": 45.9059837,
+    "lon": 6.1430765
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "architect": "Maurice Novarina",
+    "architect:wikidata": "Q3301224",
+    "architect:wikipedia": "fr:Maurice Novarina",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Église Sainte-Bernadette",
+    "ref:FR:CEF": "74010_07",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "wikidata": "Q23992034",
+    "wikimedia_commons": "Category:Église Sainte-Bernadette d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 35784975,
+  "center": {
+    "lat": 45.9055993,
+    "lon": 6.1442389
+  },
+  "tags": {
+    "addr:housenumber": "34",
+    "addr:street": "Avenue d'Albigny",
+    "building": "yes",
+    "contact:email": "hotelcatalpa@gmail.com",
+    "contact:phone": "+33 4 50 23 02 46",
+    "contact:website": "http://www.hotelcatalpa.com",
+    "name": "Hôtel Catalpa",
+    "old_name": "Au faisan doré",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 35830806,
+  "center": {
+    "lat": 45.9071369,
+    "lon": 6.1387061
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Gymnase Parmelan",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008"
+  }
+},
+{
+  "type": "way",
+  "id": 36003757,
+  "center": {
+    "lat": 45.9076049,
+    "lon": 6.1336115
+  },
+  "tags": {
+    "addr:housenumber": "32",
+    "addr:street": "Rue des Soeurs Blanches",
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Les Soeurs Blanches",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008"
+  }
+},
+{
+  "type": "way",
+  "id": 36257356,
+  "center": {
+    "lat": 45.9035758,
+    "lon": 6.1284235
+  },
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Rue de Bonlieu",
+    "building": "yes",
+    "name": "Bonlieu Hôtel",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 37205550,
+  "center": {
+    "lat": 45.8985763,
+    "lon": 6.1270145
+  },
+  "tags": {
+    "addr:housenumber": "3",
+    "addr:street": "Passage de l'Île",
+    "building": "yes",
+    "castle_type": "palace",
+    "heritage": "2",
+    "heritage:operator": "mhs",
+    "historic": "castle",
+    "mhs:inscription_date": "1900-02-16",
+    "name": "Palais de l'Isle",
+    "name:ru": "Островной дворец",
+    "ref:mhs": "PA00118359",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "wikidata": "Q1406850",
+    "wikipedia": "fr:Palais de l'Isle"
+  }
+},
+{
+  "type": "way",
+  "id": 37205553,
+  "center": {
+    "lat": 45.8985463,
+    "lon": 6.1273591
+  },
+  "tags": {
+    "building": "yes",
+    "building:material": "stone",
+    "historic": "castle",
+    "name": "Palais de l'Isle",
+    "name:zh": "阿讷西岛宫Palais de l'Île",
+    "roof:material": "roof_tiles",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "wikidata": "Q1406850",
+    "wikipedia": "fr:Palais de l'Isle"
+  }
+},
+{
+  "type": "way",
+  "id": 37213971,
+  "center": {
+    "lat": 45.9057372,
+    "lon": 6.1228825
+  },
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "9",
+    "addr:postcode": "74000",
+    "addr:street": "Boulevard Decouz",
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Mairie d'Annecy (Accueil de Proximité d'Annecy)",
+    "operator": "Ville d'Annecy",
+    "phone": "+33 450338888",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "townhall:type": "Mairie de commune déléguée",
+    "website": "https://www.annecy.fr/"
+  }
+},
+{
+  "type": "way",
+  "id": 37255837,
+  "center": {
+    "lat": 45.8989493,
+    "lon": 6.1252324
+  },
+  "tags": {
+    "addr:housenumber": "15",
+    "addr:street": "Rue Jean-Jacques Rousseau",
+    "building": "yes",
+    "castle_type": "palace",
+    "heritage": "3",
+    "heritage:operator": "mhs",
+    "historic": "castle",
+    "mhs:inscription_date": "1936-05-05",
+    "name": "Maison Lambert",
+    "ref:mhs": "PA00118356",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "source:heritage": "data.gouv.fr:Ministère de la Culture - 04/2015",
+    "website": "https://www.annecy.fr/48-les-monuments-anneciens.htm",
+    "wikidata": "Q22968653"
+  }
+},
+{
+  "type": "way",
+  "id": 37389941,
+  "center": {
+    "lat": 45.9051068,
+    "lon": 6.1201085
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Chapelle des Capucins",
+    "ref:FR:CEF": "74010_08",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "wikidata": "Q60341125"
+  }
+},
+{
+  "type": "way",
+  "id": 39579987,
+  "center": {
+    "lat": 45.9003008,
+    "lon": 6.1221846
+  },
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Rue des Glières",
+    "brand": "Best Western",
+    "brand:wikidata": "Q830334",
+    "brand:wikipedia": "fr:Best Western",
+    "building": "yes",
+    "name": "Hôtel Carlton",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.bestwestern-carlton.com/fr/"
+  }
+},
+{
+  "type": "way",
+  "id": 40433672,
+  "center": {
+    "lat": 45.8978448,
+    "lon": 6.1249928
+  },
+  "tags": {
+    "addr:housenumber": "16",
+    "addr:street": "Rampe du Château",
+    "building": "hotel",
+    "building:levels": "2",
+    "check_date": "2024-10-30",
+    "name": "Hôtel du Château",
+    "roof:levels": "1",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "stars": "2",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 40950917,
+  "center": {
+    "lat": 45.8934097,
+    "lon": 6.1313254
+  },
+  "tags": {
+    "building": "yes",
+    "castle_type": "manor",
+    "historic": "castle",
+    "name": "Château de Trésum",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "wikidata": "Q2970860",
+    "wikipedia": "fr:Château de Trésum"
+  }
+},
+{
+  "type": "way",
+  "id": 40955582,
+  "center": {
+    "lat": 45.8935802,
+    "lon": 6.1361464
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Base Nautique",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008"
+  }
+},
+{
+  "type": "way",
+  "id": 40959726,
+  "center": {
+    "lat": 45.8920533,
+    "lon": 6.1330753
+  },
+  "tags": {
+    "addr:housenumber": "7",
+    "addr:street": "Chemin du Belvédère",
+    "building": "yes",
+    "name": "Le Belvédère",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 41019548,
+  "center": {
+    "lat": 45.8896469,
+    "lon": 6.1384056
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Hôtel des Marquisats",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 41019744,
+  "center": {
+    "lat": 45.8898009,
+    "lon": 6.1394526
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "catholic",
+    "historic": "church",
+    "name": "Chapelle de Colmyr",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "wikidata": "Q60336885"
+  }
+},
+{
+  "type": "way",
+  "id": 62398857,
+  "center": {
+    "lat": 45.9335820,
+    "lon": 6.1284689
+  },
+  "tags": {
+    "addr:housenumber": "661",
+    "addr:street": "Route de la Roche",
+    "building": "yes",
+    "name": "Café-Hotel du pont de Brogny",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 62491540,
+  "center": {
+    "lat": 45.9226893,
+    "lon": 6.1421392
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "castle",
+    "name": "Château de la Cour",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "wikidata": "Q23013221",
+    "wikipedia": "fr:Château de la Cour (Annecy-le-Vieux)"
+  }
+},
+{
+  "type": "way",
+  "id": 62492339,
+  "center": {
+    "lat": 45.9226176,
+    "lon": 6.1347995
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Gymnase d'Evire",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "sport": "climbing;handball;multi;table_tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 62494213,
+  "center": {
+    "lat": 45.9309549,
+    "lon": 6.1481194
+  },
+  "tags": {
+    "alt_name": "Chapelle Notre-Dame-de-Provins",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2024-06-08",
+    "denomination": "catholic",
+    "name": "Chapelle Notre-Dame-de-Pitié",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "wikidata": "Q29461581",
+    "wikipedia": "fr:Chapelle Notre-Dame-de-Pitié (Annecy-le-Vieux)"
+  }
+},
+{
+  "type": "way",
+  "id": 62494795,
+  "center": {
+    "lat": 45.9195677,
+    "lon": 6.1426216
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Église Saint-Laurent",
+    "ref:FR:CEF": "74011_01",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "source:name": "clochers.org",
+    "wikidata": "Q3582252",
+    "wikipedia": "fr:Église Saint-Laurent d'Annecy-le-Vieux"
+  }
+},
+{
+  "type": "way",
+  "id": 62499135,
+  "center": {
+    "lat": 45.9065355,
+    "lon": 6.1554510
+  },
+  "tags": {
+    "addr:housenumber": "61",
+    "addr:street": "Rue Centrale",
+    "building": "hotel",
+    "building:levels": "3",
+    "check_date": "2024-10-24",
+    "email": "contact@hotel-les-muses.com",
+    "name": "Les Muses",
+    "phone": "+33 4 50 23 29 26",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "tourism": "hotel",
+    "website": "https://www.hotel-les-muses.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 62500356,
+  "center": {
+    "lat": 45.9167948,
+    "lon": 6.1484192
+  },
+  "tags": {
+    "addr:city": "Annecy-le-Vieux",
+    "addr:postcode": "74000",
+    "addr:street": "Rue Jean XXIII",
+    "building": "yes",
+    "contact:website": "http://www.salesienne-omnisports.com",
+    "email": "annecy.salesiennegyl@orange.fr",
+    "leisure": "sports_centre",
+    "name": "Gymnase de la Salésienne Gymnastique",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "sport": "gymnastics"
+  }
+},
+{
+  "type": "way",
+  "id": 62500695,
+  "center": {
+    "lat": 45.9251700,
+    "lon": 6.1403082
+  },
+  "tags": {
+    "alt_name": "Chapelle de Frontenex",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Chapelle de Notre-Dame-de-tous-les-Jours",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "wikidata": "Q60350970"
+  }
+},
+{
+  "type": "way",
+  "id": 62502849,
+  "center": {
+    "lat": 45.9235639,
+    "lon": 6.1218879
+  },
+  "tags": {
+    "addr:housenumber": "7",
+    "addr:street": "Chemin du Génie Militaire",
+    "leisure": "sports_centre",
+    "name": "Formrider Annecy",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "website": "https://www.formrider.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 62649400,
+  "center": {
+    "lat": 45.9076900,
+    "lon": 6.1076930
+  },
+  "tags": {
+    "brand": "Ibis",
+    "brand:wikidata": "Q920166",
+    "brand:wikipedia": "en:Ibis (hotel)",
+    "building": "yes",
+    "check_date": "2025-12-30",
+    "name": "Ibis",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://all.accor.com/hotel/B6I9/index.fr.shtml"
+  }
+},
+{
+  "type": "way",
+  "id": 62649524,
+  "center": {
+    "lat": 45.9077588,
+    "lon": 6.1093272
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Église du Sacré-Coeur de Mosinges",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "website": "https://www.diocese-annecy.fr/diocese/les-paroisses/doyenne-dannecy/paroisse-saint-jean-aux-portes-d-annecy/paroisse/accueil",
+    "wikidata": "Q60384773"
+  }
+},
+{
+  "type": "way",
+  "id": 62655176,
+  "center": {
+    "lat": 45.9011251,
+    "lon": 6.1093906
+  },
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Chemin du Panorama",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "seventh_day_adventist",
+    "name": "Église Adventiste du 7e Jour",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 62655559,
+  "center": {
+    "lat": 45.8949161,
+    "lon": 6.1094593
+  },
+  "tags": {
+    "air_conditioning": "no",
+    "brand": "Première Classe",
+    "brand:wikidata": "Q5964551",
+    "brand:wikipedia": "fr:Première Classe (chaîne d'hôtels)",
+    "building": "hotel",
+    "contact:email": "pcannecysud@aliceadsl.fr",
+    "internet_access": "wlan",
+    "name": "Première Classe Annecy Sud - Cran Gevrier",
+    "opening_hours": "24/7",
+    "rooms": "45",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "tourism": "hotel",
+    "wheelchair": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 62655957,
+  "center": {
+    "lat": 45.8970835,
+    "lon": 6.1147152
+  },
+  "tags": {
+    "alt_name": "Église Saint-Étienne",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2026-03-11",
+    "denomination": "catholic",
+    "name": "Église Saint-Étienne-du-Pont-Neuf",
+    "ref:FR:CEF": "74010_03",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "wikidata": "Q60386524"
+  }
+},
+{
+  "type": "way",
+  "id": 62952995,
+  "center": {
+    "lat": 45.8818459,
+    "lon": 6.1779481
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "civic",
+    "contact:email": "mairie@veyrierdulac.fr",
+    "contact:phone": "+33 4 50 60 10 13",
+    "contact:website": "https://www.veyrier-du-lac.fr/",
+    "name": "Mairie de Veyrier-du-Lac",
+    "opening_hours": "Mo 08:30-12:00; Tu 08:30-12:00,13:30-17:00; We 08:30-12:00; Th 08:30-12:00,13:30-17:00; Fr 08:30-12:00; Sa 08:30-11:30",
+    "ref:FR:SIRET": "21740299900015",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010;Service-Public.fr - 03/2025",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 62953746,
+  "center": {
+    "lat": 45.8847578,
+    "lon": 6.1789791
+  },
+  "tags": {
+    "building": "yes",
+    "heritage": "3",
+    "heritage:operator": "mhs",
+    "historic": "castle",
+    "mhs:inscription_date": "1993-06-22",
+    "name": "Château de Fésigny",
+    "ref:mhs": "PA00125745",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "source:heritage": "data.gouv.fr, Ministère de la Culture - 2016",
+    "wikidata": "Q2969291",
+    "wikipedia": "fr:Château de Fésigny"
+  }
+},
+{
+  "type": "way",
+  "id": 62954051,
+  "center": {
+    "lat": 45.8820076,
+    "lon": 6.1787186
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Église Saint-Maurice",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+    "wikidata": "Q3583134",
+    "wikipedia": "fr:Église Saint-Maurice de Veyrier-du-Lac"
+  }
+},
+{
+  "type": "way",
+  "id": 62954350,
+  "center": {
+    "lat": 45.8815774,
+    "lon": 6.1788074
+  },
+  "tags": {
+    "addr:city": "Veyrier-du-Lac",
+    "addr:housenumber": "12",
+    "addr:postcode": "74290",
+    "addr:street": "Rue de la Tournette",
+    "building": "yes",
+    "name": "Hôtel Restaurant La villa du lac",
+    "source": "dastre. Mise à jour : 2010",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 229390588,
+  "center": {
+    "lat": 45.8933266,
+    "lon": 6.1347662
+  },
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "52bis",
+    "addr:postcode": "74000",
+    "addr:street": "Rue des Marquisats",
+    "amenity": "college",
+    "building": "school",
+    "name": "École Supérieure d'Art Annecy Alpes",
+    "ref:UAI": "0741444T",
+    "short_name": "ESAAA",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "wikidata": "Q111208602"
+  }
+},
+{
+  "type": "way",
+  "id": 236053429,
+  "center": {
+    "lat": 45.8903696,
+    "lon": 6.1079116
+  },
+  "tags": {
+    "addr:housenumber": "16",
+    "addr:street": "Rue du Champ de la Taillée",
+    "brand": "Zenitude",
+    "building": "hotel",
+    "email": "acy0101@zenitude-groupe.com",
+    "internet_access": "wlan",
+    "name": "Comfort Aparthôtel",
+    "phone": "+33 4 50 05 87 00",
+    "tourism": "hotel",
+    "website": "https://www.zenitude-hotel-residences.com/residences/annecy-les-hauts-dannecy/"
+  }
+},
+{
+  "type": "way",
+  "id": 428016960,
+  "center": {
+    "lat": 45.8993009,
+    "lon": 6.1254716
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "cathedral",
+    "check_date": "2026-09-10",
+    "denomination": "catholic",
+    "heritage": "2",
+    "heritage:operator": "mhs",
+    "mhs:inscription_date": "1906-10-30",
+    "name": "Cathédrale Saint-Pierre",
+    "ref:FR:CEF": "74010_01",
+    "ref:mhs": "PA00118342",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre ; mise à jour : 2008",
+    "source:heritage": "data.gouv.fr:Ministère de la Culture - 04/2015",
+    "wikidata": "Q1083336",
+    "wikipedia": "fr:Cathédrale Saint-Pierre d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 440520708,
+  "center": {
+    "lat": 45.9005413,
+    "lon": 6.1284760
+  },
+  "tags": {
+    "alt_name": "Manège Dufaux",
+    "attraction": "carousel",
+    "name": "Manège du Paquier",
+    "tourism": "attraction",
+    "website": "http://manegedupaquier.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 506513326,
+  "center": {
+    "lat": 45.9170397,
+    "lon": 6.1190860
+  },
+  "tags": {
+    "barrier": "fence",
+    "dog": "no",
+    "fence_type": "wire",
+    "leisure": "sports_centre",
+    "name": "Parc des Sports",
+    "wikidata": "Q428115",
+    "wikipedia": "fr:Parc des Sports d'Annecy"
+  }
+},
+{
+  "type": "way",
+  "id": 577079706,
+  "center": {
+    "lat": 45.9108045,
+    "lon": 6.1301223
+  },
+  "tags": {
+    "description": "Accès libre de 10h à 21h. Priorité aux scolaires, clubs et associations",
+    "fee": "no",
+    "leisure": "sports_centre",
+    "name": "Stade du Coteau",
+    "opening_hours": "Mo-Su 10:00-21:00",
+    "operator": "Ville d'Annecy",
+    "operator:type": "public",
+    "sport": "multi"
+  }
+},
+{
+  "type": "way",
+  "id": 746662889,
+  "center": {
+    "lat": 45.8925538,
+    "lon": 6.1230826
+  },
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:housenumber": "24",
+    "addr:postcode": "74000",
+    "addr:street": "Faubourg des Balmettes",
+    "building": "yes",
+    "leisure": "sports_centre",
+    "name": "Gymnase",
+    "sport": "multi"
+  }
+},
+{
+  "type": "way",
+  "id": 1051266586,
+  "center": {
+    "lat": 45.8908496,
+    "lon": 6.1228874
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "UCLY"
+  }
+},
+{
+  "type": "way",
+  "id": 1182488310,
+  "center": {
+    "lat": 45.9049550,
+    "lon": 6.1269171
+  },
+  "tags": {
+    "fee": "yes",
+    "name": "Cité internationale du cinéma d’animation",
+    "tourism": "museum",
+    "website": "https://www.citeanimationannecy.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1363361528,
+  "center": {
+    "lat": 45.8983436,
+    "lon": 6.1184240
+  },
+  "tags": {
+    "brand": "Holiday Inn",
+    "brand:wikidata": "Q2717882",
+    "building": "yes",
+    "building:levels": "7",
+    "description": "hotel Holiday inn en construction",
+    "name": "Holiday Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "relation",
+  "id": 14455046,
+  "center": {
+    "lat": 45.9042194,
+    "lon": 6.1480013
+  },
+  "tags": {
+    "leisure": "beach_resort",
+    "name": "Plage d'Albigny",
+    "name:en": "Albigny beach",
+    "site": "yes",
+    "type": "site",
+    "wikidata": "Q113506276"
+  }
+},
+{
+  "type": "relation",
+  "id": 21373069,
+  "center": {
+    "lat": 45.8925465,
+    "lon": 6.1276263
+  },
+  "tags": {
+    "addr:city": "Annecy",
+    "addr:postcode": "74000",
+    "addr:street": "Avenue de la Visitation",
+    "amenity": "place_of_worship",
+    "architect": "Alfred-Henri Recoura;Henri Adé",
+    "architect:wikidata": "Q2834914;Q3130484",
+    "architect:wikipedia": "fr:Alfred-Henri Recoura;fr:Henri Adé",
+    "basilica": "minor",
+    "building": "church",
+    "building:architecture": "neo-romanesque",
+    "check_date": "2025-12-31",
+    "contact:website": "https://www.diocese-annecy.fr/haute-savoie/basilique-visitation",
+    "denomination": "roman_catholic",
+    "height": "72",
+    "image": "File:Basilique de la Visitation - 207.jpg",
+    "material": "concrete",
+    "name": "Basilique de la Visitation",
+    "name:etymology:wikidata": "Q691810",
+    "name:etymology:wikipedia": "fr:Visitation de la Vierge Marie",
+    "opening_hours": "Mo-Su 07:00-12:00, 14:00-18:00",
+    "pets": "no",
+    "ref": "74010_09",
+    "religion": "christian",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre;mise à jour : 2008",
+    "start_date": "1930",
+    "type": "multipolygon",
+    "wikidata": "Q2887157",
+    "wikimedia_commons": "Category:Basilique de la Visitation",
+    "wikipedia": "fr:Basilique de la Visitation d'Annecy"
+  }
+}
+
+  ]
+}

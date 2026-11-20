@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>car</title>
+<style>html,body{margin:0;background:#888;overflow:hidden}canvas{display:block}#l{position:fixed;left:6px;top:6px;color:#fff;font:12px sans-serif;background:#0008;padding:4px}</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/jsm/" } }</script>
+<script src="physics.js"></script><canvas id="c"></canvas><div id="l"></div>
+<script type="module">
+import * as THREE from 'three';
+import { Sky } from 'three/addons/objects/Sky.js';
+const { buildCar, poseCar } = await import('./cars.js?v=' + Date.now());
+const q = new URLSearchParams(location.search), log = m => document.getElementById('l').textContent += m + ' ';
+window.onerror = (m, s, l) => log('ERR ' + m + ' @' + l);
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); r.setPixelRatio(1); r.setSize(innerWidth, innerHeight);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.9; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const sky = new Sky(); sky.scale.setScalar(4000); const u = sky.material.uniforms; u.turbidity.value = 4; u.rayleigh.value = 1.4; u.sunPosition.value.set(0.5, 0.45, 0.6); scene.add(sky);
+const env = new THREE.Scene(); const s2 = new Sky(); s2.scale.setScalar(4000); Object.assign(s2.material.uniforms.sunPosition.value, u.sunPosition.value); env.add(s2);
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x5a5c60, roughness: 0.85 })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; env.add(gnd.clone());
+for (let i = 0; i < 8; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(12, 10 + i * 3, 12), new THREE.MeshStandardMaterial({ color: [0xd8cbb0, 0xb0b8c0, 0x9a8a7a][i % 3] })); b.position.set(Math.cos(i) * 40, 5, Math.sin(i) * 40); env.add(b); scene.add(b.clone()); }
+const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(env, 0.02).texture;
+scene.add(gnd);
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.6); sun.position.set(6, 6, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sun.shadow.bias = -0.0003; scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x4a4c50, 0.6));
+const P = DrivePhysics, id = q.get('c') || 'polo';
+const t0 = performance.now(); const m = buildCar(P.CARS[id]); log(id + ' ' + Math.round(performance.now() - t0) + 'ms');
+m.root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+scene.add(m.root); poseCar(m, { steer: +(q.get('st') || 0.25) }, { lights: q.get('l') === '1' });
+let tris = 0; m.root.traverse(o => { if (o.isMesh && o.geometry) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); log('tris ' + Math.round(tris));
+const cam = new THREE.PerspectiveCamera(+(q.get('f') || 32), innerWidth / innerHeight, 0.05, 5000);
+const a = +(q.get('a') || 0.7), el = +(q.get('e') || 0.18), d = +(q.get('d') || 8), ty = +(q.get('y') || 0.65), tz = +(q.get('z') || 0), tx = +(q.get('x') || 0);
+cam.position.set(tx + Math.sin(a) * Math.cos(el) * d, ty + Math.sin(el) * d, tz + Math.cos(a) * Math.cos(el) * d); cam.lookAt(tx, ty, tz);
+r.render(scene, cam); window.__r = () => r.render(scene, cam); window.__m = m; window.__scene = scene; window.__cam = cam;
+</script>

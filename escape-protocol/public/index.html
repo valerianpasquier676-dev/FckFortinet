@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Protocol — Labyrinthe coop</title>
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js" } }</script>
+<style>
+  :root { --red:#ff3b3b; --bg:#07070a; --panel:rgba(10,10,14,.88); --line:#2c2c36; --txt:#d8d8e0; --dim:#8a8a98; --gold:#ffd02b; --green:#3dff8a; --cyan:#55eeff; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#000; color:var(--txt); font-family:'Courier New', Courier, monospace; overflow:hidden; user-select:none; }
+  canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .hidden { display:none !important; }
+  #grain { position:fixed; inset:-50%; pointer-events:none; opacity:.07; background-size:160px; animation: grain .5s steps(4) infinite; mix-blend-mode:screen; }
+  @keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-2%)} 100%{transform:translate(0,0)} }
+  #vignette { position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle, transparent 52%, rgba(0,0,0,.92) 135%); }
+  #threat { position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle, transparent 45%, rgba(160,0,0,.75) 140%); opacity:0; transition:opacity .15s; }
+  #dmg { position:fixed; inset:0; pointer-events:none; background:rgba(190,0,0,.55); opacity:0; }
+  #jump { position:fixed; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; background:rgba(120,0,0,.0); opacity:0; }
+  #jump img { height:92vh; filter:contrast(1.3) saturate(1.3) drop-shadow(0 0 40px #f00); }
+  #jump.go { animation: jumpscare .75s ease-out; }
+  @keyframes jumpscare { 0%{opacity:1;transform:scale(.4) rotate(-4deg);background:rgba(140,0,0,.7)} 20%{transform:scale(1.15) rotate(3deg)} 40%{transform:scale(1.0) translate(8px,-6px)} 60%{transform:scale(1.1) translate(-8px,6px)} 100%{opacity:0;transform:scale(1.25);background:rgba(0,0,0,0)} }
+
+  /* ---------- écrans ---------- */
+  .screen { position:fixed; inset:0; display:flex; align-items:flex-start; justify-content:center; padding:20px; overflow:auto; }
+  .card { margin:auto; background:var(--panel); border:1px solid var(--line); box-shadow:0 0 60px #000a, inset 0 0 0 1px #000; padding:28px 32px; max-width:980px; width:100%; backdrop-filter: blur(3px); }
+  h1 { margin:0 0 4px; color:var(--red); letter-spacing:6px; text-transform:uppercase; font-size:30px; text-shadow:0 0 18px #f003; }
+  h2 { margin:0 0 12px; font-size:13px; letter-spacing:3px; color:var(--dim); text-transform:uppercase; font-weight:normal; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:18px; }
+  p { color:#aaa; font-size:13px; line-height:1.5; margin:8px 0; }
+  input[type=text], select { background:#111118; color:#fff; border:1px solid #3a3a48; padding:11px 12px; font:inherit; font-size:15px; width:100%; outline:none; }
+  input[type=text]:focus, select:focus { border-color:var(--red); }
+  button { background:var(--red); color:#000; border:none; padding:13px 22px; font:inherit; font-weight:bold; font-size:15px; cursor:pointer; text-transform:uppercase; letter-spacing:1px; }
+  button:hover:not(:disabled) { background:#fff; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  button.ghost { background:transparent; color:var(--txt); border:1px solid #444; }
+  button.ghost:hover:not(:disabled) { background:#222; color:#fff; }
+  button.ok { background:var(--green); }
+  label.chk { display:flex; gap:10px; align-items:center; font-size:13px; color:#bbb; cursor:pointer; margin:10px 0; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; } .row > * { flex:1; min-width:240px; }
+  .key { display:inline-block; padding:2px 7px; border:1px solid #666; background:#1c1c24; color:#fff; border-radius:3px; font-size:12px; margin:0 1px; }
+  a { color:#8cf; }
+  .note { font-size:12px; color:#c9a; border-left:3px solid #a55; padding:6px 10px; margin:10px 0; background:#200a0a66; }
+  .err { color:#ff7777; font-size:13px; min-height:18px; }
+
+  #roster .pl { display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid var(--line); margin-bottom:6px; background:#0d0d12; }
+  .dot { width:14px; height:14px; border-radius:50%; flex:none; box-shadow:0 0 8px currentColor; }
+  .pl .nm { flex:1; font-weight:bold; } .pl .tag { font-size:11px; color:var(--dim); }
+  .pl.me { border-color:#555; }
+  .ready { color:var(--green); } .notready { color:#666; }
+  #enemies { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-top:6px; }
+  .en { border:1px solid var(--line); background:#0d0d12; padding:8px; text-align:center; font-size:11px; color:var(--dim); }
+  .en img { height:84px; object-fit:contain; display:block; margin:0 auto 6px; filter:drop-shadow(0 0 8px #000); }
+  .en b { display:block; letter-spacing:2px; font-size:13px; margin-bottom:3px; }
+  #chatlog { height:110px; overflow-y:auto; background:#0b0b10; border:1px solid var(--line); padding:6px 8px; font-size:12px; margin-bottom:6px; user-select:text; }
+  #chatlog div { margin:2px 0; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:fixed; inset:0; pointer-events:none; }
+  #crosshair { position:absolute; left:50%; top:50%; width:5px; height:5px; margin:-2px 0 0 -2px; border-radius:50%; background:rgba(255,255,255,.35); }
+  #objectives { position:absolute; top:16px; left:18px; text-shadow:0 0 4px #000, 1px 1px 2px #000; font-weight:bold; line-height:1.55; }
+  #objectives .lvl { color:var(--red); letter-spacing:3px; font-size:13px; }
+  #objectives .ln { font-size:17px; } #objectives .gold { color:var(--gold); } #objectives .ok { color:var(--green); }
+  #objectives .small { font-size:12px; color:#bbb; font-weight:normal; max-width:340px; }
+  #team { position:absolute; top:128px; left:18px; font-size:12px; }
+  #team .m { display:flex; align-items:center; gap:8px; margin:5px 0; text-shadow:0 0 3px #000; }
+  #team .bar { width:70px; height:5px; background:#222a; } #team .bar i { display:block; height:100%; background:#e33; }
+  #team .m.dead { opacity:.55; }
+  #mini { position:absolute; top:16px; right:18px; width:200px; height:200px; border:2px solid #3a3a46; border-radius:50%; overflow:hidden; background:#000c; }
+  #mini canvas { width:100%; height:100%; display:block; }
+  #bars { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); width:min(440px,70vw); display:flex; flex-direction:column; gap:6px; }
+  .bar2 { height:9px; background:#1a1a20cc; border:1px solid #000; position:relative; }
+  .bar2 i { display:block; height:100%; width:100%; transition:width .08s; }
+  .bar2 span { position:absolute; right:4px; top:-13px; font-size:10px; color:#bbb; }
+  #hpbar i { background:linear-gradient(#ff5555,#aa1111); } #stbar i { background:linear-gradient(#fff,#999); } #batbar i { background:linear-gradient(#ffe866,#c8a000); }
+  #itemslot { position:absolute; bottom:64px; right:22px; text-align:right; font-size:13px; text-shadow:0 0 3px #000; line-height:1.6; }
+  #prompt { position:absolute; top:58%; left:50%; transform:translateX(-50%); color:var(--gold); font-size:18px; font-weight:bold; text-shadow:0 0 6px #000; text-align:center; }
+  #prompt .pb { width:180px; height:7px; background:#222c; margin:8px auto 0; } #prompt .pb i { display:block; height:100%; width:0; background:var(--green); }
+  #toasts { position:absolute; top:70px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .toast { background:#000b; padding:6px 14px; border-left:3px solid var(--red); font-size:14px; font-weight:bold; text-shadow:0 0 3px #000; animation: toast 4.2s forwards; white-space:nowrap; }
+  @keyframes toast { 0%{opacity:0;transform:translateY(-8px)} 8%{opacity:1;transform:none} 85%{opacity:1} 100%{opacity:0} }
+  #feed { position:absolute; left:18px; bottom:22px; width:min(380px,40vw); font-size:12px; text-shadow:0 0 3px #000; }
+  #feed div { margin:2px 0; animation: toast 12s forwards; } #feed div.sys { color:#aaa; }
+  #chatbox { position:absolute; left:18px; bottom:22px; width:min(380px,40vw); pointer-events:auto; }
+  #mic { position:absolute; bottom:22px; left:50%; margin-left:240px; font-size:12px; color:#bbb; text-shadow:0 0 3px #000; }
+  #mic.talk { color:var(--green); } #mic.off { color:#c55; }
+  #spec { position:absolute; bottom:70px; left:50%; transform:translateX(-50%); text-align:center; background:#000a; padding:10px 20px; border:1px solid #522; }
+  #spec b { color:var(--red); }
+  #pause { background:#000a; flex-direction:column; text-align:center; pointer-events:auto; cursor:pointer; z-index:5; }
+  #pause h1 { font-size:22px; } #pause .keys { font-size:13px; line-height:2.1; color:#bbb; max-width:560px; }
+  #score { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+  #score .card { width:auto; min-width:360px; } table { border-collapse:collapse; width:100%; font-size:13px; } th { text-align:left; color:var(--dim); font-weight:normal; padding:4px 10px; } td { padding:5px 10px; border-top:1px solid var(--line); }
+
+  #flash { position:fixed; inset:0; pointer-events:none; background:#fff; opacity:0; }
+  #contracts { position:absolute; top:226px; right:18px; width:270px; font-size:12px; text-shadow:0 0 3px #000, 1px 1px 2px #000; }
+  #contracts .ch { color:var(--gold); letter-spacing:2px; font-size:11px; margin-bottom:4px; text-align:right; }
+  #contracts .c { margin:4px 0; text-align:right; line-height:1.35; } #contracts .c.done { color:var(--green); } #contracts .c.fail { color:#a55; text-decoration:line-through; opacity:.8; }
+  #contracts .r { color:var(--gold); } #contracts .p { color:#fff; }
+  #crosshair.lit { background:#ffe14d; box-shadow:0 0 8px #ffe14d; } #crosshair.hit { background:#f33; box-shadow:0 0 10px #f33; transform:scale(2.6) !important; }
+  .tips { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:6px; font-size:12px; color:#bbb; line-height:1.45; } .tips div { border:1px solid var(--line); background:#0d0d12; padding:8px 10px; }
+  .trickpop { position:fixed; left:50%; top:20%; transform:translateX(-50%); z-index:60; text-align:center; pointer-events:none; animation:trickin 2.3s ease-out forwards; text-shadow:0 0 14px #000, 0 0 30px rgba(255,208,43,.6); }
+  .trickpop .tn { font-size:30px; font-weight:bold; color:#ffd02b; letter-spacing:2px; }
+  .trickpop .tb { font-size:16px; margin-top:4px; } .trickpop .cmb { color:#ff5ad8; font-weight:bold; margin-left:6px; }
+  .trickpop.big .tn { font-size:42px; color:#ff5ad8; } .trickpop.big { filter:drop-shadow(0 0 14px #ff5ad8); }
+  @keyframes trickin { 0% { opacity:0; transform:translateX(-50%) scale(.3) rotate(-14deg); } 10% { opacity:1; transform:translateX(-50%) scale(1.25) rotate(4deg); } 22% { transform:translateX(-50%) scale(1) rotate(0); } 80% { opacity:1; } 100% { opacity:0; transform:translateX(-50%) translateY(-40px) scale(1); } }
+  #upgrades { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:6px; }
+  .up { display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--line); background:#0d0d12; margin-bottom:0; }
+  .up .pips { letter-spacing:3px; color:var(--gold); } .up .d { flex:1; } .up .d b { display:block; }
+  .big { font-size:46px; letter-spacing:8px; margin:0 0 6px; }
+  .money { color:var(--gold); font-size:22px; font-weight:bold; }
+</style>
+</head>
+<body>
+<div id="grain"></div>
+<div id="vignette"></div><div id="threat"></div><div id="dmg"></div><div id="flash"></div>
+<div id="jump"><img id="jumpimg" alt=""></div>
+
+<!-- ======================= HUD ======================= -->
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
+  <div id="objectives">
+    <div class="lvl" id="o-level">NIVEAU 1</div>
+    <div class="ln" id="o-levers">⚡ LEVIERS 0/3</div>
+    <div class="ln gold" id="o-loot">💰 BUTIN 0 / 0 €</div>
+    <div class="small" id="o-text"></div>
+  </div>
+  <div id="team"></div>
+  <div id="contracts"></div>
+  <div id="mini"><canvas id="minimap" width="200" height="200"></canvas></div>
+  <div id="prompt" class="hidden"><span id="prompt-t"></span><div class="pb hidden" id="prompt-pb"><i></i></div></div>
+  <div id="toasts"></div>
+  <div id="feed"></div>
+  <div id="chatbox" class="hidden"><input id="chatin" type="text" maxlength="120" placeholder="Message à l'équipe — Entrée pour envoyer"></div>
+  <div id="bars">
+    <div class="bar2" id="hpbar"><span id="hptxt">100</span><i></i></div>
+    <div class="bar2" id="stbar"><i></i></div>
+    <div class="bar2" id="batbar"><span>LAMPE</span><i></i></div>
+  </div>
+  <div id="itemslot"></div>
+  <div id="mic" class="hidden"></div>
+  <div id="spec" class="hidden"></div>
+  <div id="score" class="hidden"><div class="card"><h2>Équipe</h2><table id="score-t"></table></div></div>
+</div>
+<div id="pause" class="screen hidden">
+  <h1>Pause</h1>
+  <div class="keys">
+    <span class="key">Z</span><span class="key">Q</span><span class="key">S</span><span class="key">D</span> bouger · <span class="key">MAJ</span> courir · <span class="key">C</span> s'accroupir (passe dans les trous !)<br>
+    <span class="key">E</span> interagir (levier / ramasser / ressusciter) · <span class="key">G</span> lâcher · <span class="key">F</span> lampe · <span class="key">R</span> grenade flash / enceinte<br>
+    <span class="key">clic gauche</span> tirer (pistolet) ou lancer le butin · <span class="key">clic droit</span> lancer le butin<br>
+    <span class="key">V</span> micro · <span class="key">T</span> chat texte · <span class="key">TAB</span> équipe
+  </div>
+  <p style="margin-top:20px"><button id="btn-quality" class="ghost">Qualité graphique</button></p><p style="margin-top:10px;color:#fff">Clique pour reprendre</p>
+</div>
+
+<!-- ======================= MENU ======================= -->
+<section id="menu" class="screen">
+  <div class="card" style="max-width:620px">
+    <h1>Escape Protocol</h1>
+    <div class="sub">Labyrinthe coop · 1 à 6 joueurs · réseau local</div>
+    <h2>Ton pseudo</h2>
+    <input id="name" type="text" maxlength="14" placeholder="Pseudo" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="use-mic" checked> Chat vocal de proximité (micro)</label>
+    <div id="mic-note" class="note hidden"></div>
+    <p>Trouve les <b>leviers</b>, rapporte du <b>butin</b> au camion, puis fuis par la <b>sortie</b>. Les ennemis ont des têtes de potes et ils t'entendent crier.</p>
+    <div class="row" style="margin-top:14px"><button id="btn-join">Rejoindre la partie</button><button class="ghost" onclick="location.href='/gallery.html'">Galerie 3D des ennemis</button></div>
+    <div class="err" id="menu-err"></div>
+  </div>
+</section>
+
+<!-- ======================= LOBBY ======================= -->
+<section id="lobby" class="screen hidden">
+  <div class="card">
+    <h1>Salle d'attente</h1>
+    <div class="sub" id="lobby-sub">En attente des joueurs…</div>
+    <div class="row">
+      <div>
+        <h2>Équipe</h2><div id="roster"></div>
+        <div style="display:flex;gap:10px;margin-top:10px"><button id="btn-ready" class="ghost" style="flex:1">Je suis prêt</button><button id="btn-start" style="flex:1" disabled>Lancer l'expédition</button></div>
+        <div id="start-hint" class="sub" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <h2>Réglages (l'hôte choisit)</h2>
+        <div class="row" style="gap:8px">
+          <div><div class="sub" style="margin:0 0 4px">Difficulté</div><select id="set-diff"><option value="facile">Facile</option><option value="normal" selected>Normal</option><option value="cauchemar">Cauchemar</option></select></div>
+          <div><div class="sub" style="margin:0 0 4px">Ennemis</div><select id="set-mode"><option value="normal">Progressif (niveau après niveau)</option><option value="chaos">Chaos : les 6 d'un coup</option></select></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="set-voice" checked> Les ennemis entendent les voix (crier attire)</label>
+        <h2 style="margin-top:14px">Chat</h2>
+        <div id="chatlog"></div>
+        <input id="lobby-chat" type="text" maxlength="120" placeholder="Écrire un message…">
+      </div>
+    </div>
+    <h2 style="margin-top:18px">Les ennemis <a href="/gallery.html" style="font-size:11px;margin-left:8px">(voir en 3D)</a></h2>
+    <div id="enemies"></div>
+    <h2 style="margin-top:18px">But du jeu : piller, revendre, s'améliorer, s'échapper</h2>
+    <div class="tips">
+      <div>⚡ <b>1. Leviers</b> : active-les tous (ça réveille et alerte les ennemis).</div>
+      <div>💰 <b>2. Quota</b> : rapporte du butin au camion (zone verte) = tu le <b>revends</b>. Le quota monte à chaque niveau ; ce que tu vends <b>au-delà</b> rapporte +25 %.</div>
+      <div>🚪 <b>3. Sortie</b> : quand leviers + quota sont OK elle s'ouvre… et les chasseurs se ruent dessus. Tout le monde doit passer.</div>
+      <div>🛒 <b>4. Boutique</b> : l'argent des reventes, contrats et KO achète 13 améliorations (vitesse, gilet, régénération, pistolet de départ, second souffle…) qui se cumulent d'un niveau à l'autre.</div>
+      <div>🧠 <b>Les ennemis chassent en meute</b> : dès qu'un te voit, les autres se déploient (coupent la route, arrivent par derrière, prennent d'autres couloirs). Ils ne te voient pas dans leur dos, mais rôdent autour du camion si tu portes du butin.</div>
+    </div>
+    <h2 style="margin-top:18px">🎪 Trickshots : fais le show, gagne de l'argent</h2>
+    <div class="tips">
+      <div>🌀 <b>360° NO-SCOPE</b> (+300 €) : fais un tour complet avec la souris en moins d'1,3 s et tire (clic gauche) sur un monstre.</div>
+      <div>🎯 <b>SNIPER</b> (+200 €) : touche un monstre à 20 m ou plus. · 💡 <b>LAMPE → BALLE</b> (+150 €) : tire sur un monstre aveuglé/étourdi.</div>
+      <div>🏀 <b>PANIER !</b> (+250 €) : lance du butin (clic droit) depuis au moins 6 m, hors du camion, pour qu'il atterrisse DANS le camion. · 🎳 <b>BOWLING</b> (+120 €) : cueille un monstre avec le butin lancé.</div>
+      <div>💥 <b>STRIKE !</b> (+300 €) : une grenade flash qui étourdit 3 monstres ou plus (DOUBLE FLASH à 2 : +120 €).</div>
+      <div>🐂 <b>TORÉADOR</b> (+200 €) : esquive la charge de Bouclette de justesse (il te frôle à moins de 2,6 m sans te toucher).</div>
+      <div>🔥 <b>COMBO</b> : enchaîne deux tricks en moins de 10 s → ×2, ×3, jusqu'à ×4 !</div>
+    </div>
+    <h2 style="margin-top:18px">Comment se défendre ?</h2>
+    <div class="tips">
+      <div>🔦 <b>Lampe</b> : braque-la ~1,5 s sur un ennemi (à moins de 13 m) → il est <b>aveuglé 3,5 s</b>.</div>
+      <div>📦 <b>Lancer</b> : clic droit en portant un objet → étourdit l'ennemi touché (mais l'objet s'abîme).</div>
+      <div>💥 <b>Grenade flash</b> (R) : étourdit tous les ennemis en vue… et aveugle aussi tes potes !</div>
+      <div>🔫 <b>Pistolet</b> (clic gauche) : 6 balles (plus avec « Arsenal »), 3 touches = <b>KO 14 s</b> (+120 € au niveau 1, la prime monte). Très bruyant !</div>
+      <div>🕳 <b>Trous jaunes</b> (accroupi) et <b>enceinte leurre</b> pour les semer. Goutier se fige si on le regarde.</div>
+      <div>📜 <b>Contrats</b> : 3 objectifs bonus tirés au hasard à chaque niveau (argent en plus).</div>
+    </div>
+    <div class="sub" style="margin-top:14px" id="join-info"></div>
+  </div>
+</section>
+
+<!-- ======================= BOUTIQUE ======================= -->
+<section id="shop" class="screen hidden">
+  <div class="card" style="max-width:1120px">
+    <h1 style="color:var(--green)">Niveau terminé !</h1>
+    <div class="sub" id="shop-sub"></div>
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:2 1 560px"><h2>Boutique de l'équipe — devenez des bêtes</h2><div class="money" id="wallet">0 €</div><div class="sub" style="margin-top:4px">Butin revendu au camion + contrats + KO = argent. Les améliorations se cumulent d'un niveau à l'autre.</div><div id="upgrades" style="margin-top:10px"></div></div>
+      <div style="flex:1 1 280px"><h2>Bilan</h2><table id="shop-stats"></table><h2 style="margin-top:14px">Contrats bonus</h2><div id="shop-contracts" class="sub"></div></div>
+    </div>
+    <div class="row" style="margin-top:16px"><button id="btn-next" class="ok">Niveau suivant</button><button id="btn-quit" class="ghost">Retour au lobby</button></div>
+    <div class="sub" id="shop-wait"></div>
+  </div>
+</section>
+
+<!-- ======================= GAME OVER ======================= -->
+<section id="gameover" class="screen hidden">
+  <div class="card" style="max-width:700px">
+    <h1 class="big" style="color:#f00">ÉCHEC</h1>
+    <div class="sub" id="go-sub">Ils vous ont tous eus.</div>
+    <table id="go-stats"></table>
+    <div id="go-awards" class="sub" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:16px"><button id="btn-go-lobby">Retour au lobby</button></div>
+    <div class="sub" id="go-wait"></div>
+  </div>
+</section>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

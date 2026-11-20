@@ -1,0 +1,14 @@
+Partie lancée : 4 faux joueurs + 8 bots, 60s réelles
+  t=0s tick=6557 vivants=5/15 tick(moy/récent/pire)=0.595/0.431/23.14ms mem=75Mo 
+Reconnexion de Fake2 : pid 0 -> 0 OK, snap reçu: true
+  t=15s tick=7197 vivants=5/15 tick(moy/récent/pire)=0.582/0.457/23.14ms mem=76Mo 
+Spectateur tardif : pid=0 phase=play snap=true
+  t=31s tick=7799 vivants=5/15 tick(moy/récent/pire)=0.564/0.235/23.14ms mem=78Mo 
+Cohérence des mises à jour incrémentielles : OK (0 case différente)
+  t=47s tick=8406 vivants=5/15 tick(moy/récent/pire)=0.541/0.216/23.14ms mem=76Mo 
+Statut final : {"phase":"play","clients":5,"tick":8944,"players":15,"alive":5,"tickAvgMs":0.521,"tickRecentMs":0.176,"tickWorstMs":23.14,"stats":{"attacks":312,"boats":175,"nukes":77,"built":240,"sunk":319,"trains":1209,"trades":49,"intercepts":33},"over":null,"mem":77}
+Messages reçus (joueur 1) : {"hello":1,"start":2,"snap":2,"lobby":6,"u":1608}
+Événements vus : {"so":22,"elim":2,"log":31,"unally":2,"shot":391,"sa":13,"sink:trade":101,"req":11,"rails":4,"sink:war":28,"sc":32,"ml:atom":11,"sam":13,"int":9,"zone":16,"blk":35,"ml:mirv":4,"ml:warhead":36,"sep":4,"ml:neutron":3,"x:atom":1,"sd":5,"x:warhead":5,"ml:emp":1,"x:neutron":1,"sink:train":1}
+Débit moyen par client : 29253 o/s
+Réponses d'erreur (normales, validations du serveur) : {}
+Dérive de performance : 0.457ms -> 0.216ms (mémoire 76 -> 76 Mo)

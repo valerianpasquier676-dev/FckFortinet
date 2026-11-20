@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Jet Arena</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/three.module.min.js", "three/addons/": "/vendor/three/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="dmg"></div>
+
+<div id="ui" class="hidden">
+  <div id="scores"></div>
+  <div id="feed"></div>
+  <div id="tools">
+    <span id="fps">-- fps</span><span id="ping">-- ms</span>
+    <button id="btnCam" title="Caméra (C)">📷</button>
+    <button id="botAdd">+ Bot</button><button id="botDel">− Bot</button>
+    <button id="btnMap" class="hidden" title="Nouvelle carte (hôte)">🗺 Carte</button>
+    <button id="btnMute" title="Son (N)">🔊</button>
+    <select id="qsel" title="Qualité graphique"><option value="low">Bas</option><option value="medium">Moyen</option><option value="high">Élevé</option></select>
+  </div>
+  <div id="center"></div>
+  <div id="hint" class="hidden"></div>
+  <div id="mapDlg" class="hidden">
+    <h3>🗺 Générateur de carte</h3>
+    <label>Biome<select id="mBiome"><option value="islands">Îles / océan</option><option value="mountains">Montagnes</option><option value="desert">Désert</option><option value="snow">Neige</option><option value="archipelago">Archipel</option></select></label>
+    <label>Taille<select id="mSize"><option value="small">Petite</option><option value="medium">Moyenne</option><option value="large">Grande</option></select></label>
+    <label>Graine<span class="seedrow"><input id="mSeed" inputmode="numeric" maxlength="6"><button id="mDice" type="button">🎲</button></span></label>
+    <label>Bots<select id="mDiff"><option value="easy">Faciles</option><option value="normal">Normaux</option><option value="hard">Difficiles</option></select></label>
+    <div class="btns"><button id="mGo" type="button">Générer pour tous</button><button id="mClose" type="button">Fermer</button></div>
+  </div>
+  <div id="touch" class="hidden">
+    <div id="thr"><button id="thrUp">▲</button><div id="thrBar"><div id="thrFill"></div></div><button id="thrDown">▼</button></div>
+    <button id="tFire">TIR</button><button id="tMsl">🚀</button>
+  </div>
+</div>
+
+<div id="death" class="overlay hidden"><h2>ABATTU</h2><p id="deathTxt"></p></div>
+<div id="over" class="overlay hidden"><h1 id="winTxt"></h1><p id="overTxt"></p></div>
+
+<div id="menu" class="overlay">
+  <div class="card">
+    <h1>JET <span>ARENA</span></h1>
+    <p class="sub">Combat aérien multijoueur en réseau local</p>
+    <input id="name" maxlength="16" placeholder="Ton pseudo" autocomplete="off">
+    <div class="row">
+      <label>Pilotage<select id="mode"><option value="simple">Simple (souris)</option><option value="expert">Expert</option></select></label>
+      <label>Qualité<select id="quality"><option value="low">Bas (mobile)</option><option value="medium">Moyen</option><option value="high">Élevé</option></select></label>
+    </div>
+    <div class="row">
+      <label>Bots IA<select id="bots"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option><option>8</option></select></label>
+      <label>Difficulté<select id="diff"><option value="easy">Facile</option><option value="normal">Normale</option><option value="hard">Difficile</option></select></label>
+    </div>
+    <div class="row">
+      <label>Biome<select id="biome"><option value="islands">Îles / océan</option><option value="mountains">Montagnes</option><option value="desert">Désert</option><option value="snow">Neige</option><option value="archipelago">Archipel</option></select></label>
+      <label>Taille<select id="size"><option value="small">Petite</option><option value="medium">Moyenne</option><option value="large">Grande</option></select></label>
+      <label>Graine<span class="seedrow"><input id="seed" inputmode="numeric" maxlength="6"><button id="dice" type="button">🎲</button></span></label>
+    </div>
+    <p class="note">La carte et la difficulté ne s'appliquent que si tu joues sur l'ordinateur du serveur (l'hôte).</p>
+    <button id="play">DÉCOLLER</button>
+    <div id="msg"></div>
+    <ul class="help">
+      <li><b>Mode simple</b> l'avion suit ta souris (ou A/D + flèches) : aucun décrochage, relief évité</li>
+      <li><b>Tirer</b> maintenir clic gauche / espace · <b>Missile</b> clic droit / X (verrouillage auto)</li>
+      <li><b>Vitesse</b> W / S ou molette · <b>Caméra</b> C · <b>Mode expert</b> V · <b>Aide</b> H</li>
+      <li><b>Manette</b> sticks + gâchette droite · <b>Mobile</b> joystick à gauche, boutons à droite</li>
+      <li>Premier à <span id="kl">20</span> victoires gagne la manche.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

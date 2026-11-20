@@ -1,0 +1,40 @@
+{
+ "roads": 6254,
+ "roadKm": 505.7,
+ "buildings": 14325,
+ "trees": 35488,
+ "waterPolys": 48,
+ "pois": 19,
+ "graphNodes": 30972,
+ "mainComponent": 28613,
+ "links": {
+  "iut->palais": {
+   "nodes": 340,
+   "km": 4.0008447971107985
+  },
+  "palais->iut": {
+   "nodes": 337,
+   "km": 4.201417160763711
+  },
+  "tetras->gare": {
+   "nodes": 430,
+   "km": 4.343880476203073
+  },
+  "iae->chateau": {
+   "nodes": 455,
+   "km": 5.217707963397632
+  },
+  "mairie_alv->amours": {
+   "nodes": 376,
+   "km": 4.149826966226662
+  },
+  "iut->imperial": {
+   "nodes": 250,
+   "km": 3.06079068665223
+  },
+  "paquier->iut": {
+   "nodes": 279,
+   "km": 3.1516658044987333
+  }
+ }
+}
