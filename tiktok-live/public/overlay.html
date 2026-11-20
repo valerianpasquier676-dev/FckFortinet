@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lac de Lumière</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="bg"></canvas>
+    <div id="vignette"></div>
+
+    <div id="hud">
+      <div id="topbar">
+        <div id="live"><i></i><span>LIVE</span></div>
+        <div id="title"><b id="show-title">Lac de Lumière</b><small id="show-tag">chill 24/7</small></div>
+        <div id="viewers">👀 <b id="viewers-n">0</b></div>
+      </div>
+
+      <div id="goal">
+        <div class="goal-head"><span id="goal-title">🏮 Fête des lanternes</span><span id="goal-pct">0%</span></div>
+        <div class="bar"><div id="goal-fill"></div><div class="bar-shine"></div></div>
+      </div>
+
+      <div id="podium">
+        <div id="podium-label">🏆 TOP DE L'HEURE</div>
+        <div id="podium-cards"></div>
+      </div>
+
+      <div id="host">
+        <div id="orb" class="orb">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="og" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".55" stop-color="#ffe7a2"/><stop offset="1" stop-color="#f4b455"/></radialGradient>
+              <radialGradient id="cheek"><stop offset="0" stop-color="#ff8fb0" stop-opacity=".7"/><stop offset="1" stop-color="#ff8fb0" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="80" fill="url(#og)"/>
+            <path d="M100 20a80 80 0 1 0 0 160a64 64 0 1 1 0-160z" fill="#e9a94a" opacity=".22"/>
+            <g class="eyes"><ellipse cx="70" cy="92" rx="8" ry="11" fill="#3a2750"/><ellipse cx="130" cy="92" rx="8" ry="11" fill="#3a2750"/><circle cx="73" cy="87" r="3" fill="#fff"/><circle cx="133" cy="87" r="3" fill="#fff"/></g>
+            <circle cx="52" cy="116" r="15" fill="url(#cheek)"/><circle cx="148" cy="116" r="15" fill="url(#cheek)"/>
+            <path class="mouth" d="M82 122 Q100 138 118 122" stroke="#3a2750" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span class="ai-tag">IA</span>
+        </div>
+        <div id="bubble">
+          <div id="bubble-name"><b id="host-name">Luna</b> <em>· hôte IA</em></div>
+          <div id="bubble-quote"></div>
+          <div id="bubble-text">Bienvenue au bord du lac…</div>
+        </div>
+      </div>
+
+      <div id="cta"></div>
+      <div id="strip"><span id="strip-text">!pluie · !neige · !feu · !aurore · !etoile · !lanterne · !voeu</span></div>
+      <div id="quiz"></div>
+      <div id="chat"></div>
+    </div>
+
+    <canvas id="fx"></canvas>
+    <div id="alerts"></div>
+    <div id="mega"></div>
+    <div id="flash"></div>
+  </div>
+
+  <button id="soundhint" type="button">🔊 Touche pour activer le son</button>
+  <div id="demobar" hidden>
+    <button data-d="gift:Rose:1">🌹</button>
+    <button data-d="gift:Hand Hearts:100">🫶</button>
+    <button data-d="gift:Galaxy:1000">🌌</button>
+    <button data-d="gift:Universe:34999">🪐</button>
+    <button data-d="crown">👑</button>
+    <button data-d="festival">🏮</button>
+    <button data-d="quiz">❓</button>
+    <button data-d="rain">🌧️</button>
+    <button data-d="fire">🔥</button>
+    <button data-d="aurora">🌌</button>
+    <button data-d="sound">🔊</button>
+  </div>
+</div>
+<script src="js/util.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="core/engine.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

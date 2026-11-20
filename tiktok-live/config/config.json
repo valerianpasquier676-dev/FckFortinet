@@ -1,0 +1,93 @@
+{
+  "show": {
+    "title": "Lac de Lumière",
+    "tagline": "chill & vibes · 24/7",
+    "host": "Luna"
+  },
+
+  "tiktok": {
+    "username": "",
+    "signApiKey": "",
+    "retryOfflineSec": 45,
+    "reconnectMinSec": 5,
+    "reconnectMaxSec": 300
+  },
+
+  "server": {
+    "port": 4747,
+    "host": "0.0.0.0",
+    "adminToken": ""
+  },
+
+  "points": {
+    "chat": 5,
+    "chatQuestionBonus": 3,
+    "chatMinGapSec": 4,
+    "like": 1,
+    "likeCapPerMin": 60,
+    "share": 40,
+    "follow": 30,
+    "join": 1,
+    "command": 8,
+    "quizCorrect": 25,
+    "quizFirstBonus": 15,
+    "pollVote": 10,
+    "giftBase": 50,
+    "giftPerDiamond": 3,
+    "crownHourBonus": 100,
+    "crownDayBonus": 300
+  },
+
+  "levels": [
+    { "min": 0,     "name": "Étincelle", "icon": "✨" },
+    { "min": 60,    "name": "Luciole",   "icon": "🪲" },
+    { "min": 250,   "name": "Lanterne",  "icon": "🏮" },
+    { "min": 800,   "name": "Étoile",    "icon": "⭐" },
+    { "min": 2000,  "name": "Lune",      "icon": "🌙" },
+    { "min": 5000,  "name": "Aurore",    "icon": "🌌" },
+    { "min": 12000, "name": "Légende",   "icon": "👑" }
+  ],
+
+  "goal": {
+    "title": "Fête des lanternes",
+    "start": 400,
+    "growth": 1.4,
+    "max": 6000,
+    "weights": { "like": 1, "chat": 5, "share": 30, "follow": 20, "join": 1, "diamond": 2 }
+  },
+
+  "autopilot": {
+    "enabled": true,
+    "ctaEverySec": [70, 120],
+    "quizEverySec": [480, 720],
+    "idleTalkEverySec": [150, 260],
+    "sceneEverySec": [720, 1200],
+    "hourlyCrown": true,
+    "minPointsCrown": 15,
+    "viewerSceneHoldSec": 600
+  },
+
+  "ai": {
+    "enabled": true,
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "minGapSec": 25,
+    "maxPerDay": 800,
+    "replyEveryNChats": 8,
+    "maxWords": 28
+  },
+
+  "tts": { "enabled": true, "rate": 0.95, "pitch": 1.05 },
+
+  "moderation": {
+    "maxLen": 180,
+    "blockLinks": true,
+    "blocklist": ["nazi", "hitler", "pute", "connard", "connasse", "salope", "encule", "fdp", "ntm", "pede", "negro", "nigger", "nigga", "kys", "ta gueule", "tg"]
+  },
+
+  "outputs": {
+    "webhooks": [
+      { "url": "", "types": ["gift"], "comment": "Mets l'URL de ton propre code (Raspberry Pi, Home Assistant, script...). Reçoit chaque cadeau en JSON POST." }
+    ]
+  }
+}

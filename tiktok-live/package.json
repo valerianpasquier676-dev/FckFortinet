@@ -1,0 +1,17 @@
+{
+  "name": "tiktok-live-lac-de-lumiere",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Overlay interactif pour live TikTok 24/7 : scène détente, hôte IA, classements d'interaction, cadeaux -> animations/code.",
+  "scripts": {
+    "start": "node supervisor.js",
+    "server": "node server.js",
+    "sim": "node server.js --sim",
+    "test": "node test/engine.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "tiktok-live-connector": "^2.5.0"
+  }
+}

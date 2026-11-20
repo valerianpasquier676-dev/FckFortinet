@@ -1,0 +1,420 @@
+{
+ "cta": {
+  "comment": [
+   "Dis-moi en commentaire d'où tu regardes le lac ce soir 🌍",
+   "Un mot pour décrire ta journée ? Écris-le dans le chat, {host} le lit à voix haute 💬",
+   "Écris ton prénom dans le chat : une lanterne portera ton nom sur le lac 🏮",
+   "Pose-moi une question dans le chat, je réponds à celles qui m'intriguent 🌙",
+   "Quel est le dernier truc qui t'a fait sourire ? Dis-le-nous 😊",
+   "Premier message ce soir ? Écris « coucou », on t'accueille comme il se doit ✨"
+  ],
+  "share": [
+   "Partage le live à quelqu'un qui a besoin de souffler : +40 points pour toi 🎁",
+   "Un ami fatigué ? Envoie-lui le lac, partage = +40 points et un confetti ✨",
+   "Chaque partage fait apparaître une pluie de confettis. Qui lance la première ? 🎉"
+  ],
+  "follow": [
+   "Abonne-toi pour retrouver le lac chaque soir : +30 points et ton nom en lumière 🌟",
+   "Le lac ne dort jamais. Abonne-toi pour revenir quand tu veux 🌙"
+  ],
+  "like": [
+   "Chaque like allume une luciole. Combien peut-on en réveiller ? 🪲",
+   "Tape sur l'écran : plus il y a de likes, plus le lac brille ✨",
+   "On est à {pct}% de la fête des lanternes. Les likes comptent ! 🏮"
+  ],
+  "command": [
+   "Écris !pluie, !neige, !feu ou !aurore : tu changes l'ambiance du lac 🌧️",
+   "Tape !etoile pour lancer une étoile filante à ton nom et faire un vœu 🌠",
+   "!lanterne = une lanterne avec ton nom. !coeur = une pluie de coeurs 💖",
+   "Essaie !voeu suivi de ton vœu : il s'envolera sur une lanterne 🏮",
+   "Besoin d'aide ? Écris !aide pour voir toutes les commandes"
+  ],
+  "top": [
+   "👑 {top} mène le classement de l'heure ! Qui peut le détrôner ?",
+   "{top} est en tête avec {topPts} points. Un message, un like, un partage et tu passes devant 😏",
+   "Le podium de l'heure se joue maintenant : écris dans le chat pour grimper 🏆",
+   "Le roi ou la reine du lac sera couronné(e) à la prochaine heure pile 👑"
+  ],
+  "goal": [
+   "Plus que {remain} points d'énergie pour la fête des lanternes ! Likes, messages, partages comptent 🏮",
+   "La jauge de lumière est à {pct}%. On la remplit ensemble ?"
+  ],
+  "support": [
+   "Chaque petit geste, un like, un mot, un cadeau, fait briller le lac un peu plus ✨"
+  ],
+  "night": [
+   "Il est tard ? Respire un grand coup. Le lac veille sur toi 🌙",
+   "Insomnie ? Écris-nous un mot, on tient compagnie 💤"
+  ]
+ },
+ "idle": [
+  "Respirons ensemble : inspire quatre secondes, retiens deux, expire six. Voilà, ça va mieux.",
+  "Petit rappel : tu as le droit de faire une pause. Le monde ne s'arrête pas pour cinq minutes de calme.",
+  "Savais-tu que les lucioles s'allument pour se parler ? Ici, chaque like en réveille une.",
+  "Ferme les yeux deux secondes, écoute la musique du lac. Je l'ai composée en direct, rien que pour ce moment.",
+  "Question du moment : si tu pouvais être n'importe où ce soir, ce serait où ? Dis-le dans le chat.",
+  "Une aurore boréale, c'est du vent solaire qui danse. Tape !aurore pour en voir une ici.",
+  "Je ne dors jamais, mais j'adore tenir compagnie à ceux qui n'arrivent pas à dormir.",
+  "Défi doux : bois un verre d'eau, étire tes épaules, puis reviens me dire que tu l'as fait.",
+  "Le plus beau dans un lac calme, c'est qu'il reflète tout sans juger. Toi aussi, tu peux.",
+  "Tape !feu et on s'installe autour d'un feu de camp virtuel. Les histoires sont les bienvenues.",
+  "Il paraît que sourire, même sans raison, détend le visage. Teste, personne ne regarde.",
+  "Message pour toi qui lis ça : ce que tu as fait aujourd'hui compte, même si ça paraît petit.",
+  "Si tu avais un seul vœu à faire à une étoile filante ? Tape !etoile et fais-le pour de vrai.",
+  "Les nuages passent, le lac reste. Pense à ça la prochaine fois que ta journée déraille.",
+  "Je suis une IA, je ne ressens pas le froid, mais je jure que ce feu de camp a l'air parfait.",
+  "Le calme n'est pas l'absence de bruit, c'est l'endroit où tu n'as rien à prouver."
+ ],
+ "local": {
+  "greet": [
+   "Salut {user} ! Bienvenue au bord du lac 🌙",
+   "Coucou {user} ! Installe-toi, le lac t'attendait ✨",
+   "Hello {user}, content de te voir ici. Tape !aide pour jouer avec l'ambiance.",
+   "Bienvenue {user} ! Écris-nous un mot, on adore te lire."
+  ],
+  "firstTime": [
+   "Première fois ici, {user} ? Bienvenue ! Écris !etoile pour lancer une étoile filante à ton nom 🌠",
+   "{user} vient d'arriver au lac : on l'accueille avec des lucioles ✨"
+  ],
+  "thanksFollow": [
+   "Merci {user} de rejoindre la famille du lac 🌟",
+   "Bienvenue dans la famille, {user} ! Ton nom brille maintenant."
+  ],
+  "thanksShare": [
+   "Merci {user} pour le partage ! Les confettis arrivent 🎉",
+   "Un partage de {user} : le lac s'agrandit grâce à toi !"
+  ],
+  "thanksGift": [
+   "Merci {user} pour {gift} ! Tu fais briller le lac ✨",
+   "{user}, {gift}, merci du fond du coeur 💖"
+  ],
+  "patterns": [
+   {
+    "re": "^(salut|bonjour|bonsoir|coucou|hello|hey|yo|wesh|slt|cc)\\b",
+    "say": [
+     "Salut {user} ! Bienvenue au bord du lac 🌙",
+     "Coucou {user} ! Comment tu te sens ce soir ?",
+     "Hello {user} ! Contente de te voir ici ✨"
+    ]
+   },
+   {
+    "re": "(merci|thanks|thx)",
+    "say": [
+     "Avec plaisir {user} ! C'est toi qui rends ce lac vivant 💫",
+     "Merci à toi {user}, vraiment 🌙"
+    ]
+   },
+   {
+    "re": "(bonne nuit|bn |dodo|je vais dormir|je dors)",
+    "say": [
+     "Bonne nuit {user} 🌙 Fais de beaux rêves, le lac veille.",
+     "Dors bien {user} ! Reviens quand tu veux ✨"
+    ]
+   },
+   {
+    "re": "(ca va|ça va|comment (tu vas|vas-tu|allez))",
+    "say": [
+     "Je flotte sur un lac de lumière, donc plutôt bien ! Et toi {user} ?",
+     "Très bien, merci {user} ! Dis-moi comment ta journée s'est passée."
+    ]
+   },
+   {
+    "re": "(t.?es qui|tu es qui|qui es.?tu|t.?es un bot|robot|une ia|\\bia\\b|vraie? personne|humain)",
+    "say": [
+     "Je suis {host}, une IA qui anime ce lac 24h/24. Je lis vos messages et je réponds de mon mieux 🌙",
+     "Oui {user}, je suis une intelligence artificielle ! Mais le lac et vous, c'est bien réel ✨"
+    ]
+   },
+   {
+    "re": "(musique|son|chanson|playlist|zik)",
+    "say": [
+     "La musique est générée en direct, rien que pour ce lac : aucune chanson copiée, juste de la lumière sonore 🎶",
+     "Cette ambiance est composée en temps réel {user}, personne d'autre ne l'entendra jamais."
+    ]
+   },
+   {
+    "re": "(d'ou|d'où|tu regardes|viens d)",
+    "say": [
+     "Quelle belle région ! Je te souhaite une douce soirée {user} 🌍"
+    ]
+   },
+   {
+    "re": "(pluie|neige|feu|aurore)",
+    "say": [
+     "Tu peux changer l'ambiance toi-même avec !pluie, !neige, !feu ou !aurore 🌧️"
+    ]
+   },
+   {
+    "re": "(triste|déprim|deprim|mal|fatigu|stress|anxi|epuis|épuis)",
+    "say": [
+     "Je suis là {user}. Respire doucement, le lac est un bon endroit pour déposer ça 🌙",
+     "Prends ton temps {user}. Ici, personne ne te presse 💙"
+    ]
+   },
+   {
+    "re": "(love|amour|je t.?aime|❤|💖|😍|🥰)",
+    "say": [
+     "Le lac vous le rend bien {user} 💖",
+     "Des coeurs pour toi {user} 💞"
+    ]
+   },
+   {
+    "re": "(beau|magnifique|incroyable|trop bien|jolie?|waouh|wow|calme|apais|relax|detend|détend)",
+    "say": [
+     "Merci {user} ! Je te le dis en toute modestie : c'est toi qui rends ce lac beau ✨",
+     "Ça fait plaisir à lire {user}, profite bien 🌙"
+    ]
+   }
+  ],
+  "question": [
+   "Bonne question {user} ! Je n'ai pas toutes les réponses, mais le chat en a sûrement une, qu'en pensez-vous ?",
+   "Hmm {user}, ça mérite réflexion. Quelqu'un dans le chat a une idée ?",
+   "Je te laisse avec cette question {user}, le lac est bon conseiller 🌙"
+  ],
+  "fallback": [
+   "{user} écrit : « {text} ». Merci du message, ça fait vivre le lac ✨",
+   "Merci {user} ! Continue d'écrire, j'adore vous lire.",
+   "On t'entend {user} 🌙 Raconte-nous la suite !"
+  ]
+ },
+ "quiz": [
+  {
+   "type": "quiz",
+   "q": "Quelle planète est la plus proche du Soleil ?",
+   "options": [
+    "Vénus",
+    "Mercure",
+    "Mars"
+   ],
+   "answer": 1,
+   "say": "C'est Mercure ! Elle fait le tour du Soleil en 88 jours."
+  },
+  {
+   "type": "quiz",
+   "q": "Combien de coeurs a une pieuvre ?",
+   "options": [
+    "1",
+    "3",
+    "8"
+   ],
+   "answer": 1,
+   "say": "Trois coeurs ! Deux pour les branchies, un pour le corps."
+  },
+  {
+   "type": "quiz",
+   "q": "Quel animal peut dormir en volant ?",
+   "options": [
+    "Le martinet",
+    "Le hibou",
+    "Le pigeon"
+   ],
+   "answer": 0,
+   "say": "Le martinet peut dormir en plein vol pendant des mois !"
+  },
+  {
+   "type": "quiz",
+   "q": "Quelle est la couleur de la boîte noire d'un avion ?",
+   "options": [
+    "Noire",
+    "Orange",
+    "Rouge"
+   ],
+   "answer": 1,
+   "say": "Orange vif, pour la retrouver facilement. Pas noire du tout !"
+  },
+  {
+   "type": "quiz",
+   "q": "Quel est le plus grand océan ?",
+   "options": [
+    "Atlantique",
+    "Indien",
+    "Pacifique"
+   ],
+   "answer": 2,
+   "say": "Le Pacifique couvre à lui seul près d'un tiers de la planète."
+  },
+  {
+   "type": "quiz",
+   "q": "Combien de temps met la lumière du Soleil pour nous atteindre ?",
+   "options": [
+    "8 secondes",
+    "8 minutes",
+    "8 heures"
+   ],
+   "answer": 1,
+   "say": "Environ 8 minutes. Le soleil que tu vois est déjà un peu du passé !"
+  },
+  {
+   "type": "quiz",
+   "q": "Quel fruit flotte sur l'eau ?",
+   "options": [
+    "La pomme",
+    "La pierre à noyau",
+    "La pomme de terre"
+   ],
+   "answer": 0,
+   "say": "La pomme flotte : elle est composée d'environ un quart d'air !"
+  },
+  {
+   "type": "quiz",
+   "q": "Quel est l'animal terrestre le plus rapide ?",
+   "options": [
+    "Le lion",
+    "Le guépard",
+    "L'autruche"
+   ],
+   "answer": 1,
+   "say": "Le guépard dépasse les 100 km/h en quelques secondes."
+  },
+  {
+   "type": "quiz",
+   "q": "Combien y a-t-il de lunes principales visibles à l'oeil nu autour de la Terre ?",
+   "options": [
+    "Une",
+    "Deux",
+    "Trois"
+   ],
+   "answer": 0,
+   "say": "Une seule, notre Lune ! Elle s'éloigne de nous de 3,8 cm par an."
+  },
+  {
+   "type": "quiz",
+   "q": "Quelle est la capitale du Japon ?",
+   "options": [
+    "Kyoto",
+    "Tokyo",
+    "Osaka"
+   ],
+   "answer": 1,
+   "say": "Tokyo ! Kyoto était l'ancienne capitale impériale."
+  },
+  {
+   "type": "poll",
+   "q": "Ce soir, tu choisis quoi ?",
+   "options": [
+    "Pluie 🌧️",
+    "Feu de camp 🔥",
+    "Neige ❄️"
+   ],
+   "say": "Le chat a parlé ! On s'en souviendra pour la prochaine ambiance.",
+   "scene": [
+    "rain",
+    "fire",
+    "snow"
+   ]
+  },
+  {
+   "type": "poll",
+   "q": "Team café ou team thé ?",
+   "options": [
+    "Café ☕",
+    "Thé 🍵",
+    "Chocolat chaud 🍫"
+   ],
+   "say": "Chaque camp a ses fidèles, bravo à tous !"
+  },
+  {
+   "type": "poll",
+   "q": "Tu es plutôt...",
+   "options": [
+    "Lève-tôt 🌅",
+    "Oiseau de nuit 🦉"
+   ],
+   "say": "Ici on est tous un peu des oiseaux de nuit, non ?"
+  },
+  {
+   "type": "poll",
+   "q": "Mer ou montagne ?",
+   "options": [
+    "Mer 🌊",
+    "Montagne ⛰️"
+   ],
+   "say": "Le lac fait un peu les deux, finalement."
+  },
+  {
+   "type": "poll",
+   "q": "Quel super-pouvoir tu choisis ?",
+   "options": [
+    "Voler 🕊️",
+    "Être invisible 👻",
+    "Téléportation ⚡"
+   ],
+   "say": "Intéressant ! Les voleurs de pouvoir sont partout dans ce chat."
+  },
+  {
+   "type": "poll",
+   "q": "Ton moment préféré de la journée ?",
+   "options": [
+    "Matin",
+    "Après-midi",
+    "Soir",
+    "Nuit"
+   ],
+   "say": "Merci pour vos votes, chacun a son moment magique."
+  }
+ ],
+ "names": [
+  "Maëlys",
+  "kenji_92",
+  "luna.fan",
+  "Théo",
+  "Sarah_xo",
+  "nightowl",
+  "Lucas",
+  "Inès",
+  "zen_panda",
+  "Camille",
+  "Yanis",
+  "Mia",
+  "pixel_cat",
+  "Noa",
+  "Hugo",
+  "Lina",
+  "Adam",
+  "Jade",
+  "Eliott",
+  "Chloé",
+  "starboy",
+  "Anaïs",
+  "Rayan",
+  "Zoé",
+  "Léo",
+  "Manon",
+  "soft.rain",
+  "Nathan",
+  "Emma",
+  "Ilyes"
+ ],
+ "simChat": [
+  "coucou",
+  "salut tout le monde",
+  "trop beau ce lac",
+  "bonne nuit à tous 🌙",
+  "ça fait du bien cette ambiance",
+  "1",
+  "2",
+  "3",
+  "!pluie",
+  "!feu",
+  "!aurore",
+  "!etoile",
+  "!lanterne",
+  "🔥🔥🔥",
+  "❤️❤️",
+  "Luna tu es là ?",
+  "d'où vous regardez ?",
+  "la musique est trop bien",
+  "je révise avec ce live",
+  "insomnie ce soir...",
+  "qui est là aussi ?",
+  "c'est une IA qui parle ?",
+  "!coeur",
+  "merci Luna",
+  "trop apaisant 😍",
+  "!voeu que ce soit un bon week-end",
+  "bonjour de Belgique",
+  "je m'endors doucement",
+  "hello from Canada 🇨🇦",
+  "c'est quoi la musique ?"
+ ]
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · Lac de Lumière</title>
+<style>
+:root{--bg:#0b1030;--card:#141b4a;--line:#2a3480;--txt:#eef1ff;--mut:#9aa6e0;--ok:#5ef0a0;--warn:#ffd479;--bad:#ff6b8b;--acc:#7fe0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px 14px 80px}
+h1{font-size:20px;margin:4px 0 12px}h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+button,select,input{font:inherit;color:var(--txt);background:#1d2766;border:1px solid var(--line);border-radius:12px;padding:12px 10px;min-height:46px}
+button{cursor:pointer}button:active{transform:scale(.96);background:#2a3690}
+input,select{width:100%}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}.kv b{color:var(--mut);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700}
+.ok{background:rgba(94,240,160,.18);color:var(--ok)}.warn{background:rgba(255,212,121,.18);color:var(--warn)}.bad{background:rgba(255,107,139,.18);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+small{color:var(--mut)}#msg{position:fixed;left:14px;right:14px;bottom:14px;padding:12px;border-radius:12px;background:#000c;text-align:center;display:none}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<h1>🌙 Lac de Lumière — Admin</h1>
+<div class="card" id="auth" hidden>
+  <b>Accès distant</b><br><small>Depuis un autre appareil que le serveur, entre ton <code>ADMIN_TOKEN</code>.</small>
+  <div class="row"><input id="tok" type="password" placeholder="ADMIN_TOKEN"><button id="savetok">OK</button></div>
+</div>
+
+<h2>État</h2>
+<div class="card"><div class="kv" id="status">Chargement…</div></div>
+
+<h2>Tester un cadeau</h2>
+<div class="card">
+  <div class="row"><input id="gu" placeholder="Pseudo" value="TestUser"><input id="gc" type="number" min="1" value="1"></div>
+  <div class="grid" style="margin-top:8px" id="giftbtns"></div>
+  <div class="row"><input id="gname" placeholder="Autre cadeau (nom exact TikTok)"><input id="gd" type="number" placeholder="Diamants" value="10"><button id="gsend">Envoyer</button></div>
+</div>
+
+<h2>Animations</h2>
+<div class="card"><div class="grid" id="fxbtns"></div></div>
+
+<h2>Ambiance</h2>
+<div class="card"><div class="grid" id="scenebtns"></div></div>
+
+<h2>Hôte · Quiz · Événements</h2>
+<div class="card">
+  <div class="row"><input id="say" placeholder="Faire dire quelque chose à Luna…"><button id="saybtn">Dire</button></div>
+  <div class="grid" style="margin-top:8px">
+    <button data-api="quiz">❓ Lancer un quiz</button>
+    <button data-emit="crown">👑 Couronne</button>
+    <button data-emit="festival">🏮 Fête</button>
+    <button data-api="burst">💥 Rafale de public</button>
+  </div>
+</div>
+
+<h2>Simulateur de public</h2>
+<div class="card">
+  <div class="row"><button id="simtog">Activer / couper</button><input id="simint" type="number" step="0.1" min="0.2" max="8" value="0.35"></div>
+  <small>Pour tester l'overlay quand tu n'es pas en live. À couper en vrai live (sinon faux messages).</small>
+</div>
+
+<h2>Cadeaux vus <small>(⚠️ = pas encore relié dans <code>config/gifts.json</code>)</small></h2>
+<div class="card"><table id="gifts"><tr><td>—</td></tr></table></div>
+
+<div id="msg"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const tokKey = 'll_admin_token';
+let token = localStorage.getItem(tokKey) || new URLSearchParams(location.search).get('token') || '';
+$('tok').value = token;
+$('savetok').onclick = () => { token = $('tok').value; localStorage.setItem(tokKey, token); load(); };
+function toast(t) { const m = $('msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (m.style.display = 'none'), 2200); }
+async function api(path, body) {
+  try {
+    const r = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: { 'x-admin-token': token, 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+    if (r.status === 403) { $('auth').hidden = false; toast('Accès refusé : ADMIN_TOKEN ?'); return null; }
+    $('auth').hidden = true; return await r.json();
+  } catch (e) { toast('Serveur injoignable'); return null; }
+}
+const act = async (path, body, label) => { const r = await api(path, body); if (r) toast(label || 'OK'); return r; };
+
+const GIFTS = [['🌹 Rose', 'Rose', 1], ['🫰 Finger Heart', 'Finger Heart', 5], ['🍩 Doughnut', 'Doughnut', 30], ['🫶 Hand Hearts', 'Hand Hearts', 100], ['🦢 Swan', 'Swan', 699], ['🌌 Galaxy', 'Galaxy', 1000], ['🦁 Lion', 'Lion', 29999], ['🪐 Universe', 'Universe', 34999]];
+$('giftbtns').innerHTML = GIFTS.map((g, i) => `<button data-g="${i}">${g[0]}<br><small>${g[2]} 💎</small></button>`).join('');
+$('giftbtns').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const g = GIFTS[b.dataset.g]; act('/api/gift', { user: $('gu').value || 'TestUser', gift: g[1], diamonds: g[2], count: +$('gc').value || 1 }, g[1] + ' envoyé'); };
+$('gsend').onclick = () => act('/api/gift', { user: $('gu').value || 'TestUser', gift: $('gname').value || 'Cadeau', diamonds: +$('gd').value || 0, count: +$('gc').value || 1 }, 'envoyé');
+
+const FX = ['hearts', 'petals', 'fireworks', 'lanterns', 'stars', 'aurora', 'fireflies', 'gold', 'cosmos', 'whale', 'rainbow', 'confetti'];
+$('fxbtns').innerHTML = FX.map((f) => `<button data-fx="${f}">${f}</button>`).join('');
+$('fxbtns').onclick = (e) => { const b = e.target.closest('button'); if (b) act('/api/fx', { effect: b.dataset.fx }, b.dataset.fx); };
+const SC = [['🌧️ pluie', { weather: 'rain' }], ['❄️ neige', { weather: 'snow' }], ['⛈️ orage', { weather: 'storm' }], ['☀️ clair', { weather: 'clear' }], ['🔥 feu', { fire: 'toggle' }], ['🌌 aurore', { aurora: true }], ['🌙 nuit', { forceNight: true }], ['🕰️ heure réelle', { forceNight: false, aurora: false }]];
+$('scenebtns').innerHTML = SC.map((s, i) => `<button data-s="${i}">${s[0]}</button>`).join('');
+$('scenebtns').onclick = (e) => { const b = e.target.closest('button'); if (b) act('/api/scene', SC[b.dataset.s][1], 'ambiance changée'); };
+$('saybtn').onclick = () => { if ($('say').value) act('/api/say', { text: $('say').value }, 'Luna parle'); };
+document.querySelectorAll('[data-api]').forEach((b) => (b.onclick = () => act('/api/' + b.dataset.api, { n: 25 }, b.textContent)));
+document.querySelectorAll('[data-emit]').forEach((b) => (b.onclick = () => {
+  const u = { id: 'demo', name: 'TestUser', lvl: 3, lvlName: 'Étoile', icon: '⭐', pts: 900 };
+  if (b.dataset.emit === 'crown') act('/api/emit', { t: 'crown', data: { kind: 'hour', user: u, pts: 640, runnersUp: [] } }, 'couronne');
+  else act('/api/emit', { t: 'festival', data: { round: 99, title: 'Fête des lanternes', names: ['Alice', 'Bob', 'Chloé', 'Dylan', 'Emma'] } }, 'fête');
+}));
+$('simtog').onclick = () => act('/api/sim', { intensity: +$('simint').value || 0.35 }, 'simulateur basculé');
+
+function fmtUp(s) { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h + ' h ' + m + ' min'; }
+async function load() {
+  const s = await api('/api/status'); if (!s) return;
+  const tk = s.tiktok, tkc = { connected: 'ok', connecting: 'warn', offline: 'warn', waiting: 'warn', disabled: 'warn', idle: 'warn', ended: 'warn', error: 'bad' }[tk.state] || 'warn';
+  const ai = s.ai, aiOk = /^claude/.test(ai.mode);
+  $('status').innerHTML = `
+   <b>TikTok</b><span><span class="pill ${tkc}">${tk.state}</span> ${tk.username ? '@' + tk.username : '<small>aucun pseudo (TIKTOK_USERNAME)</small>'} ${tk.lastError ? '<br><small>' + tk.lastError + '</small>' : ''}</span>
+   <b>Spectateurs</b><span>${s.engine.viewers} · ${s.engine.live ? 'en direct' : 'hors direct (autonome)'}</span>
+   <b>Hôte IA</b><span><span class="pill ${aiOk ? 'ok' : 'warn'}">${aiOk ? 'Claude' : 'local'}</span> ${ai.model} · ${ai.callsToday}/${ai.maxPerDay} appels<br><small>${aiOk ? '' : ai.mode}${ai.lastError ? ' · ' + ai.lastError : ''}</small></span>
+   <b>Simulateur</b><span><span class="pill ${s.sim.on ? 'warn' : 'ok'}">${s.sim.on ? 'ACTIF ×' + s.sim.intensity : 'off'}</span></span>
+   <b>Interactions</b><span>${s.engine.stats.chats} msgs · ${s.engine.stats.likes} likes · ${s.engine.stats.gifts} cadeaux · ${s.engine.stats.blocked} bloqués</span>
+   <b>Jauge</b><span>${Math.round(s.engine.goal.energy)}/${s.engine.goal.target} (fête #${s.engine.goal.round})</span>
+   <b>Joueurs</b><span>${s.engine.users} · overlays connectés : ${s.clients}</span>
+   <b>Serveur</b><span>en ligne depuis ${fmtUp(s.uptimeSec)} · ${s.memMB} Mo · hooks : ${s.hooks.join(', ') || '—'}</span>`;
+  const g = Object.entries(s.engine.seenGifts).sort((a, b) => b[1].n - a[1].n);
+  $('gifts').innerHTML = g.length ? '<tr><th>Cadeau</th><th>💎</th><th>Reçus</th><th></th></tr>' + g.map(([n, v]) => `<tr><td>${n}</td><td>${v.diamonds}</td><td>${v.n}</td><td>${v.mapped ? '✅' : '⚠️'}</td></tr>`).join('') : '<tr><td>Aucun cadeau reçu pour l\'instant.</td></tr>';
+}
+load(); setInterval(load, 3000);
+</script>
+</body>
+</html>
