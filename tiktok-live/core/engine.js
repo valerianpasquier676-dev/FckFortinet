@@ -31,6 +31,8 @@
     const HOST = (cfg.show && cfg.show.host) || 'Luna';
     const AP = cfg.autopilot;
 
+    const BrainLib = (typeof module === 'object' && typeof require === 'function') ? require('./brain.js') : (typeof self !== 'undefined' ? self.LiveBrain : null);
+    const brain = BrainLib ? BrainLib.createBrain({ rand, host: HOST, now, data: content.brain, threshold: (cfg.ai && cfg.ai.localConfidence) || 0.5 }) : null;
     const pick = (arr) => arr[Math.floor(rand() * arr.length)];
     const between = (r) => r[0] + rand() * (r[1] - r[0]);
     const recentPicks = [];
@@ -249,6 +251,16 @@
         weather: scene.weather, aurora: scene.aurora, fire: scene.fire, hour: hourOfDay(), maxWords: cfg.ai.maxWords,
       };
     }
+    function userStats(u) {
+      const lv = cfg.levels[u.lvl] || cfg.levels[0], nx = cfg.levels[u.lvl + 1];
+      const ranked = [...hourPts.entries()].sort((x, y) => y[1] - x[1]); const idx = ranked.findIndex((e) => e[0] === u.id);
+      return { pts: u.pts, lvlName: lv.name, nextName: nx ? nx.name : '', need: nx ? Math.max(0, nx.min - u.pts) : 0, rank: idx >= 0 && idx < 10 ? idx + 1 : 0 };
+    }
+    function brainReply(u, text) {
+      if (!brain) return { text: localReply('chat', u, text), conf: 0.3, intent: 'fallback', escalate: true };
+      const h = top('hour', 1);
+      return brain.reply({ user: { id: u.id, name: u.name }, text, ctx: { hour: hourOfDay(), viewers, weather: scene.weather, fire: scene.fire, aurora: scene.aurora, topName: h[0] ? h[0].name : '', stats: userStats(u) } });
+    }
     function maybeReply(u, text, meta) {
       chatSinceReply++;
       const hostRe = new RegExp('\\b' + HOST.replace(/[^\w]/g, '') + '\\b', 'i');
@@ -262,18 +274,22 @@
         return;
       }
       if (!(direct || sampled || topUser)) return;
-      if (t - lastReplyAt < Math.min(cfg.ai.minGapSec, 10) * 1000 || replying) return;
+      if (t - lastReplyAt < Math.min(cfg.ai.minGapSec, 8) * 1000 || replying) return;
+      const r = brainReply(u, text);
+      if (r.text === null && !direct) return;              // le cerveau juge qu'il vaut mieux se taire (emoji, bruit...)
       chatSinceReply = 0;
       lastReplyAt = t;
       const speak = (reply) => say(reply, { prio: direct ? 2 : 1, user: pub(u), quote: text.slice(0, 120), kind: 'reply' });
-      if (opts.llm && cfg.ai.enabled && t - (opts.llmLastAt || 0) >= cfg.ai.minGapSec * 1000) {
-        replying = true;
-        opts.llmLastAt = t;
+      // Escalade vers un vrai LLM (Grok/Claude) UNIQUEMENT si : confiance locale basse sur une question/mention, ou tirage "vitrine"
+      const wantLLM = opts.llm && cfg.ai.enabled && t - (opts.llmLastAt || 0) >= cfg.ai.minGapSec * 1000 &&
+        ((r.escalate && direct) || (direct && rand() < (cfg.ai.llmSampleRate || 0)));
+      if (wantLLM) {
+        replying = true; opts.llmLastAt = t;
         Promise.resolve(opts.llm(ctxFor('reply', u, text)))
-          .then((r) => speak(r || localReply('chat', u, text)))
-          .catch(() => speak(localReply('chat', u, text)))
+          .then((out) => { if (out) stats.llm = (stats.llm || 0) + 1; speak(out || r.text || localReply('chat', u, text)); })
+          .catch(() => speak(r.text || localReply('chat', u, text)))
           .then(() => { replying = false; });
-      } else speak(localReply('chat', u, text));
+      } else { stats.local = (stats.local || 0) + 1; speak(r.text || localReply('chat', u, text)); }
     }
 
     // ------------------------------------------------------------------ scène / ambiance
@@ -320,7 +336,7 @@
       const cmd = strip(m[1]);
       const arg = m[2] || '';
       const t = now();
-      const known = ['pluie', 'neige', 'orage', 'clair', 'feu', 'aurore', 'nuit', 'etoile', 'lanterne', 'coeur', 'voeu', 'top', 'aide'];
+      const known = ['pluie', 'neige', 'orage', 'clair', 'feu', 'aurore', 'nuit', 'etoile', 'lanterne', 'coeur', 'voeu', 'top', 'aide', 'blague', 'fait', 'citation', 'niveau', 'points', 'rang'];
       if (!known.includes(cmd)) return false;
       if (t - u.lastCmdAt < 12000 && cmd !== 'aide') return true;
       u.lastCmdAt = t;
@@ -336,7 +352,11 @@
       } else if (cmd === 'top') {
         const h = top('hour', 3);
         if (h.length) say('Podium de l\'heure : ' + h.map((x, i) => (i + 1) + '. ' + x.name).join(', ') + '. Qui prend la couronne ?', { prio: 1, kind: 'top' });
-      } else if (cmd === 'aide') E('toast', { text: 'Commandes : !pluie !neige !feu !aurore !nuit !etoile !lanterne !coeur !voeu <texte> !top', long: true });
+      } else if (cmd === 'blague' || cmd === 'fait' || cmd === 'citation' || cmd === 'niveau' || cmd === 'points' || cmd === 'rang') {
+        const q = { blague: 'raconte une blague', fait: 'une anecdote', citation: 'une citation motivante' }[cmd] || 'mes points';
+        const r = brainReply(u, q);
+        if (r.text) say(r.text, { prio: 2, user: pub(u), kind: 'cmd', ttl: 20000 });
+      } else if (cmd === 'aide') E('toast', { text: 'Commandes : !pluie !neige !feu !aurore !etoile !lanterne !voeu !blague !fait !niveau !top', long: true });
       return true;
     }
 
@@ -622,7 +642,7 @@
     }
     function exportState() {
       const keep = [...users.values()].filter((u) => u.pts > 0).sort((a, b) => b.pts - a.pts).slice(0, 4000);
-      return { v: 1, dayId, users: keep, dayPts: [...dayPts.entries()], totals, goal, seenGifts, savedAt: now() };
+      return { v: 1, dayId, users: keep, dayPts: [...dayPts.entries()], totals, goal, seenGifts, brain: brain ? brain.exportState() : [], savedAt: now() };
     }
     function importState(s) {
       if (!s || s.v !== 1) return;
@@ -631,6 +651,7 @@
       Object.assign(totals, s.totals || {});
       if (s.goal) goal = s.goal;
       Object.assign(seenGifts, s.seenGifts || {});
+      if (brain && s.brain) brain.importState(s.brain);
       dirtyTop = true; dirtyGoal = true;
     }
     function fx(effect, params) { E('fx', Object.assign({ effect }, params || {})); }

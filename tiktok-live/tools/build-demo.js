@@ -15,7 +15,7 @@ html = html.replace('<script src="js/util.js"></script>', '<script>window.LL_DEM
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 for (const f of ['overlay.css', 'js/util.js', 'js/scene.js', 'js/fx.js', 'js/audio.js', 'js/ui.js', 'js/main.js']) cp('public/' + f, f);
-cp('core/engine.js', 'core/engine.js'); cp('config/gifts.json', 'config/gifts.json'); cp('config/content.json', 'config/content.json');
+cp('core/brain.js', 'core/brain.js'); cp('core/engine.js', 'core/engine.js'); cp('config/gifts.json', 'config/gifts.json'); cp('config/content.json', 'config/content.json');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'config.json'), 'utf8'));
 delete cfg.tiktok; delete cfg.server; delete cfg.outputs;
 fs.mkdirSync(path.join(out, 'config'), { recursive: true });

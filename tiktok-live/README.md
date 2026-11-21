@@ -9,7 +9,7 @@ Un live « détente » qui tourne **tout seul, jour et nuit** : un lac au clair 
                                               commandes · quiz · autopilote · IA        ──► OBS / LIVE Studio
 ```
 
-Zéro dépendance obligatoire : `node server.js` suffit. Optionnelles : `tiktok-live-connector` (vrai chat TikTok) et `@anthropic-ai/sdk` (hôte IA Claude).
+Zéro dépendance obligatoire : `node server.js` suffit. Optionnelles : `tiktok-live-connector` (vrai chat TikTok) et `@anthropic-ai/sdk` (hôte IA : Grok ou Claude).
 
 ---
 
@@ -28,10 +28,11 @@ node server.js --sim   # lance avec un faux public pour tout tester
 ### En vrai live (24/7)
 
 ```bash
+# XAI_API_KEY est optionnel : sans clé, tout reste gratuit et 100 % local
 TIKTOK_USERNAME=ton_pseudo \
-ANTHROPIC_API_KEY=sk-ant-... \
+XAI_API_KEY=xai-... \
 ADMIN_TOKEN=un-long-mot-de-passe \
-node supervisor.js          # ou ./start.sh  /  start.bat sous Windows
+node supervisor.js        # ou ./start.sh  /  start.bat sous Windows
 ```
 
 `supervisor.js` relance le serveur s'il plante ou ne répond plus, fait un redémarrage préventif à 4 h, garde 7 jours de logs (`data/logs/`). Sous Linux/Raspberry Pi : `deploy/lac-de-lumiere.service` (systemd, démarrage au boot).
@@ -99,13 +100,28 @@ module.exports = {
 
 ---
 
-## 4. L'IA (Luna)
+## 4. L'IA (Luna) : gratuite par défaut, LLM seulement quand il faut
 
-* **Avec clé** (`ANTHROPIC_API_KEY`) : réponses courtes générées par Claude via le SDK officiel. Modèle par défaut `claude-opus-5-5` (réglable : `AI_MODEL` ou `config.ai.model`), effort bas, plafonnés par `ai.minGapSec` et `ai.maxPerDay` (800/jour). Sécurité : le chat est traité comme **texte non fiable** (balises, consignes anti-injection), sortie nettoyée (liens, @, markdown) et re-modérée, jamais de demande d'argent.
-* **Sans clé** ou en cas de panne/quota : **repli automatique** sur des réponses locales (`content.json → local`), le live ne s'arrête jamais.
-* 💰 **Coût** : chaque réponse = quelques centaines de tokens. Au tarif Opus 5.5 (4 $ / 20 $ par million de tokens) comptez de l'ordre du demi-centime par réponse → au plus ~5 $/jour au plafond de 800, bien moins en pratique. Pour environ **40 fois moins cher** : `AI_MODEL=claude-haiku-5-5`. Les tarifs peuvent évoluer : vérifie avant de laisser tourner.
+Luna fonctionne en **trois étages**, du moins cher au plus cher :
 
----
+1. **Cerveau local (`core/brain.js`) : 0 €, 0 réseau, ~0,03 ms par message.** Ce n'est pas un modèle de langage mais un moteur de compréhension assez poussé pour tenir la conversation habituelle d'un live : français de chat normalisé (abréviations `slt cc mdr tkt`, lettres répétées `coucouuu`, accents, emojis), correction de fautes (`bonojur`), ~45 intentions (salutations, humeur, « tu es une IA ? », musique, d'où tu regardes, compliments, tristesse/insomnie, révisions, nourriture, heure, nombre de spectateurs, **« c'est quoi mon niveau »** avec tes vrais points et classement, comment jouer, spam « sub4sub », demandes d'ambiance, blague/anecdote/citation, anglais…), un message de **sécurité** si quelqu'un parle de se faire du mal (3114 en France), une **mémoire par spectateur** (prénom, pays, humeur → « ça va mieux depuis tout à l'heure ? »), et des réponses **composées** (des centaines de variantes, jamais deux fois la même d'affilée). Commandes en plus : `!blague` `!fait` `!citation` `!niveau`.
+2. **Escalade vers un vrai LLM**, uniquement si Luna est interpellée **et** que le cerveau local n'est pas sûr (question ouverte du type « pourquoi le ciel est bleu ? ») + un petit tirage « vitrine » (`ai.llmSampleRate`, 10 % des mentions directes) pour garder de la fraîcheur.
+3. **Repli** : pas de clé, budget épuisé, panne ou clé refusée → retour automatique au cerveau local. Le live ne s'arrête jamais.
+
+Choix du fournisseur (`ai.provider`, ou variable `AI_PROVIDER`) : `auto` = **Grok si `XAI_API_KEY`**, sinon Claude si `ANTHROPIC_API_KEY`, sinon 100 % local · `grok` · `claude` · `local`.
+
+### Avec tes 5 € de Grok (xAI)
+```bash
+XAI_API_KEY=xai-... node supervisor.js
+```
+* Modèle par défaut `grok-4.20-0309-non-reasoning` (sans raisonnement, donc rapide et peu cher ; tarifs relevés dans la doc xAI : 1,25 $ / 2,50 $ par million de tokens en entrée / sortie). Une réponse courte coûte de l'ordre de **0,0006 €** → ~**8 000 réponses** avec 5 €.
+* **Budget strict** (`ai.grok`) : plafond global `budgetEUR: 5` (+ `reserveEUR` jamais touchée), **plafond quotidien** calculé pour que le budget dure `targetDays: 30` jours (≈ 0,16 €/jour), espacement minimum entre appels, 120 tokens max par réponse. Le **coût réel** de chaque appel est lu dans la réponse de l'API (`cost_in_usd_ticks`), sinon calculé depuis les tokens. L'état est sauvegardé dans `data/budget.json` (survit aux redémarrages) et visible dans l'admin : dépensé / restant / réponses estimées.
+* Pour **dépenser un peu plus vite** : monte `ai.llmSampleRate` (ex. 0,5) ou baisse `targetDays`. Pour tout garder pour les vraies questions : `llmSampleRate: 0`.
+* `eurPerUsd: 1` est volontairement prudent (compte les dollars comme des euros).
+* Sécurité : le chat est traité comme **texte non fiable** (balises, consignes anti-injection), sortie nettoyée (liens, @, #, markdown), re-modérée, jamais de demande d'argent.
+
+### Claude (optionnel)
+`ANTHROPIC_API_KEY` + `AI_PROVIDER=claude` : modèle `ai.model` (défaut `claude-opus-5-5`, plafond `ai.maxPerDay`). Bien plus cher que Grok pour ce rôle ; `AI_MODEL=claude-haiku-5-5` pour réduire.
 
 ## 5. Autonomie 24/7 : ce qui est prévu
 
@@ -130,10 +146,13 @@ core/engine.js        moteur (Node + navigateur) : points, classements, commande
 server.js             HTTP + SSE + API + persistance + sources + hooks/webhooks
 supervisor.js         redémarrage automatique, logs
 lib/tiktok.js         connexion TikTok (reconnexion, normalisation des cadeaux/streaks)
-lib/llm.js            hôte IA Claude (+ repli)
+core/brain.js         cerveau local de l'hôte (gratuit) : intentions, fautes, mémoire, réponses composées
+lib/grok.js           hôte IA Grok (xAI) avec budget strict
+lib/llm.js            hôte IA Claude (optionnel)
+lib/prompt.js         consignes de sécurité + nettoyage communs aux LLM
 hooks/                ton code (log-gifts actif, exemple désactivé)
 config/               config.json · gifts.json · content.json   (config/local.json = surcharges perso, ignoré par git)
 public/               overlay.html · admin.html · js/ (scene, fx, audio, ui, main)
 tools/build-demo.js   démo statique sans serveur
-test/engine.test.js   `npm test` : scoring, modération, cadeaux, quiz, couronne, 24 h simulées
+test/*.test.js        `npm test` : moteur (24 h simulées), cerveau (89 messages types), escalade LLM + budget Grok
 ```

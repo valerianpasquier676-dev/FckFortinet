@@ -69,12 +69,29 @@
 
   "ai": {
     "enabled": true,
+    "provider": "auto",
+    "localConfidence": 0.5,
+    "llmSampleRate": 0.1,
+    "minGapSec": 20,
+    "replyEveryNChats": 8,
+    "maxWords": 28,
+
+    "grok": {
+      "model": "grok-4.20-0309-non-reasoning",
+      "budgetEUR": 5,
+      "eurPerUsd": 1,
+      "reserveEUR": 0.25,
+      "targetDays": 30,
+      "maxOutputTokens": 120,
+      "priceInPerM": 1.25,
+      "priceCachedPerM": 0.2,
+      "priceOutPerM": 2.5,
+      "minGapSec": 15
+    },
+
     "model": "claude-opus-5-5",
     "effort": "low",
-    "minGapSec": 25,
-    "maxPerDay": 800,
-    "replyEveryNChats": 8,
-    "maxWords": 28
+    "maxPerDay": 800
   },
 
   "tts": { "enabled": true, "rate": 0.95, "pitch": 1.05 },

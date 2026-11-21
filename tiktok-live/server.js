@@ -8,6 +8,7 @@ const os = require('os');
 const crypto = require('crypto');
 const { createEngine, createSim } = require('./core/engine.js');
 const { createLLM } = require('./lib/llm.js');
+const { createGrok } = require('./lib/grok.js');
 const { createTikTokSource } = require('./lib/tiktok.js');
 
 const ROOT = __dirname;
@@ -66,9 +67,21 @@ function onAction(a) {
 }
 
 // ---------------------------------------------------------------- moteur
-const llm = createLLM(config, log);
+// Fournisseur d'IA : "auto" = Grok si XAI_API_KEY, sinon Claude si ANTHROPIC_API_KEY, sinon 100 % local (cerveau intégré, gratuit)
+function chooseProvider() {
+  const want = (process.env.AI_PROVIDER || config.ai.provider || 'auto').toLowerCase();
+  if (!config.ai.enabled || want === 'local') return 'local';
+  if (want === 'grok' || want === 'claude') return want;
+  if (process.env.XAI_API_KEY) return 'grok';
+  if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return 'claude';
+  return 'local';
+}
+const providerName = chooseProvider();
+const llm = providerName === 'grok' ? createGrok(config, log, DATA)
+  : providerName === 'claude' ? createLLM(config, log)
+  : { init: async () => log('[ia] mode 100 % local (cerveau intégré, gratuit). XAI_API_KEY ou ANTHROPIC_API_KEY pour activer un vrai LLM sur les questions difficiles'), generate: async () => null, status: () => ({ provider: 'local', mode: 'local (cerveau intégré)', model: '-' }) };
 const engine = createEngine({ config, gifts, content, emit: broadcast, onAction, onError: (e) => log('[moteur] ' + (e && e.stack || e)) });
-engine.setLLM((ctx) => llm.generate(ctx));
+engine.setLLM(providerName === 'local' ? null : (ctx) => llm.generate(ctx));
 
 const hookApi = {
   say: (t) => engine.say(t, { prio: 2, kind: 'hook' }),
@@ -192,7 +205,7 @@ setInterval(save, 30000);
 let crashes = [];
 process.on('uncaughtException', (e) => { log('[FATAL] ' + (e && e.stack || e)); const t = Date.now(); crashes = crashes.filter((x) => t - x < 60000); crashes.push(t); if (crashes.length >= 5) { save(); process.exit(1); } });
 process.on('unhandledRejection', (e) => log('[promesse rejetée] ' + (e && e.stack || e)));
-function shutdown() { log('arrêt...'); save(); tiktok.stop(); process.exit(0); }
+function shutdown() { log('arrêt...'); save(); if (llm.flush) llm.flush(); tiktok.stop(); process.exit(0); }
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
 
 loadHooks();
@@ -204,5 +217,5 @@ server.listen(config.server.port, config.server.host, () => {
   console.log('  Overlay (à mettre dans OBS / LIVE Studio, 1080x1920) :  http://localhost:' + config.server.port + '/overlay.html');
   console.log('  Admin (test / contrôle, utilisable depuis le téléphone) : http://localhost:' + config.server.port + '/admin');
   for (const ip of ips) console.log('  Réseau local : http://' + ip + ':' + config.server.port + '/admin' + (config.server.adminToken ? '?token=…' : '   (définis ADMIN_TOKEN pour y accéder depuis un autre appareil)'));
-  console.log('  TikTok : ' + (config.tiktok.username ? '@' + config.tiktok.username : 'non configuré (TIKTOK_USERNAME)') + '  |  IA : ' + (config.ai.enabled ? config.ai.model : 'locale') + '  |  Simulateur : ' + (simOn ? 'ON' : 'off') + '\n');
+  console.log('  TikTok : ' + (config.tiktok.username ? '@' + config.tiktok.username : 'non configuré (TIKTOK_USERNAME)') + '  |  IA : ' + (providerName === 'grok' ? 'Grok ' + config.ai.grok.model + ' (budget ' + config.ai.grok.budgetEUR + ' €)' : providerName === 'claude' ? 'Claude ' + config.ai.model : 'locale (gratuite)') + '  |  Simulateur : ' + (simOn ? 'ON' : 'off') + '\n');
 });
