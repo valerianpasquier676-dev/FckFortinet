@@ -79,6 +79,7 @@
     const qEl = $('bubble-quote');
     if (ev.quote && ev.user) { qEl.innerHTML = '<b>' + esc(ev.user.name) + '</b> : « ' + esc(ev.quote) + ' »'; qEl.classList.add('on'); } else qEl.classList.remove('on');
     bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop');
+    bub.classList.toggle('hype', !!ev.excited); orb.classList.toggle('excited', !!ev.excited);
     clearInterval(typeTimer);
     const el = $('bubble-text'), text = ev.text; let i = 0;
     el.textContent = '';
@@ -92,8 +93,9 @@
       try {
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ''));
-        u.voice = voice; u.lang = voice.lang; u.rate = cfg.tts.rate || 0.95; u.pitch = cfg.tts.pitch || 1.05;
-        u.onend = () => { speakEnd = 0; orb.classList.remove('talking'); };
+        u.voice = voice; u.lang = voice.lang; u.volume = 1;
+        u.rate = ev.excited ? Math.min(1.3, (cfg.tts.rate || 0.95) + 0.25) : (cfg.tts.rate || 0.95); u.pitch = ev.excited ? Math.min(2, (cfg.tts.pitch || 1.05) + 0.35) : (cfg.tts.pitch || 1.05);
+        u.onend = () => { speakEnd = 0; orb.classList.remove('talking'); if (!ev.excited) orb.classList.remove('excited'); };
         speechSynthesis.speak(u);
       } catch (e) { /* ignore */ }
     }

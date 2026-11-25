@@ -37,7 +37,7 @@
     follow(ev) { UI.simpleAlert('follow', ev.user, 'vient de s\'abonner 🎉', '💚'); LL.FX.run('confetti', { mult: 0.5 }); LL.Audio.sfx('ping'); },
     share(ev) { UI.simpleAlert('share', ev.user, 'a partagé le live ✨', '🔁'); LL.FX.run('confetti', { mult: 1 }); LL.Audio.sfx('ping'); },
     join(ev) { UI.toast('🌙 ' + ev.user.name + ' est arrivé(e)'); },
-    say(ev) { UI.say(ev); },
+    say(ev) { UI.say(ev); if (ev.excited) { LL.FX.shake(7, 0.7); LL.Audio.sfx('cheer'); } },
     top(ev) { UI.setTop(ev); },
     goal(ev) { UI.setGoal(ev); },
     viewers(ev) { UI.setViewers(ev.n); },

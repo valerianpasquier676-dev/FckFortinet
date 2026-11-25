@@ -2,6 +2,7 @@
   "_doc": [
     "Relie chaque cadeau TikTok à une animation et/ou à du code.",
     "Ordre de priorité : byId > byName (insensible à la casse) > tiers (selon la valeur en diamants).",
+    "hype:true = le bot CRIE de joie (plusieurs phrases, voix aiguë, bulle qui tremble). Par défaut actif dès 500 diamants ; mets hype:false pour le désactiver sur un cadeau.",
     "Champs d'une action : effect (string ou liste), banner ('small'|'big'|'mega'), say (texte lu par l'hôte, {user} {gift} {count}),",
     "  sound ('pop'|'chime'|'bell'|'epic'|'cosmic'), scene ({weather,aurora,fire}), hook ('nom' -> appelle hooks/*.js -> onAction), webhook (URL POST), points (bonus).",
     "Effets dispo : hearts petals fireworks lanterns stars aurora fireflies gold cosmos whale rainbow confetti",
@@ -22,7 +23,7 @@
   ],
 
   "byName": {
-    "Rose":          { "effect": "petals",   "banner": "small", "sound": "pop" },
+    "Rose":          { "effect": "petals",   "banner": "small", "sound": "pop", "hype": false },
     "TikTok":        { "effect": "hearts",   "banner": "small", "sound": "pop" },
     "GG":            { "effect": "confetti", "banner": "small", "sound": "pop" },
     "Heart Me":      { "effect": "hearts",   "banner": "small", "sound": "pop" },
@@ -33,9 +34,9 @@
     "Corgi":         { "effect": ["confetti", "rainbow"], "banner": "big", "sound": "bell" },
     "Swan":          { "effect": ["lanterns", "stars"],   "banner": "big", "sound": "epic" },
     "Galaxy":        { "effect": ["aurora", "stars", "cosmos"], "banner": "mega", "sound": "cosmic",
-                       "say": "{user} nous offre une Galaxie ! Levez les yeux, le ciel s'ouvre." },
-    "Lion":          { "effect": ["cosmos", "whale", "gold", "fireworks"], "banner": "mega", "sound": "cosmic" },
-    "Universe":      { "effect": ["cosmos", "aurora", "whale", "fireworks", "rainbow", "gold"], "banner": "mega", "sound": "cosmic" }
+                       "hype": true, "say": "AAAAH ! {user} NOUS OFFRE UNE GALAXIE !!! LEVEZ LES YEUX, LE CIEL S'OUVRE !" },
+    "Lion":          { "effect": ["cosmos", "whale", "gold", "fireworks"], "banner": "mega", "sound": "cosmic", "hype": true },
+    "Universe":      { "effect": ["cosmos", "aurora", "whale", "fireworks", "rainbow", "gold"], "banner": "mega", "sound": "cosmic", "hype": true }
   },
 
   "byId": {

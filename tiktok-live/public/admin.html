@@ -115,7 +115,7 @@ async function load() {
      <br><small>réponses : ${s.engine.stats.local || 0} locales (0 €) · ${s.engine.stats.llm || 0} par LLM</small></span>
    ${ai.budgetEUR ? `<b>Budget Grok</b><span>${ai.spentEUR} € dépensés / ${ai.budgetEUR} € · reste ${ai.remainingEUR} €<br><small>≈ ${ai.estRepliesLeft} réponses · aujourd'hui ${ai.spentTodayEUR} € (plafond ${ai.dailyCapEUR} €) · ${ai.calls} appels</small></span>` : ''}
    <b>Simulateur</b><span><span class="pill ${s.sim.on ? 'warn' : 'ok'}">${s.sim.on ? 'ACTIF ×' + s.sim.intensity : 'off'}</span></span>
-   <b>Interactions</b><span>${s.engine.stats.chats} msgs · ${s.engine.stats.likes} likes · ${s.engine.stats.gifts} cadeaux · ${s.engine.stats.blocked} bloqués</span>
+   <b>Interactions</b><span>${s.engine.stats.chats} msgs · ${s.engine.stats.likes} likes · ${s.engine.stats.gifts} cadeaux (${s.engine.stats.diamonds} 💎) · ${s.engine.stats.blocked} bloqués</span>
    <b>Jauge</b><span>${Math.round(s.engine.goal.energy)}/${s.engine.goal.target} (fête #${s.engine.goal.round})</span>
    <b>Joueurs</b><span>${s.engine.users} · overlays connectés : ${s.clients}</span>
    <b>Serveur</b><span>en ligne depuis ${fmtUp(s.uptimeSec)} · ${s.memMB} Mo · hooks : ${s.hooks.join(', ') || '—'}</span>`;

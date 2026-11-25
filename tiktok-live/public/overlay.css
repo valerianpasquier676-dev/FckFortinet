@@ -162,3 +162,13 @@ body.obs #soundhint,body.obs #demobar{display:none!important}
 #demobar button:active{transform:scale(.92)}
 
 #hud.has-alert #cta{opacity:0!important}
+
+/* ---------- hôte excitée (gros cadeaux) */
+#bubble.hype{background:linear-gradient(135deg,rgba(255,110,60,.78),rgba(185,50,150,.78));border-color:#ffd479;box-shadow:0 0 50px rgba(255,170,80,.7);animation:hypeShake .3s infinite}
+#bubble.hype #bubble-text{text-transform:uppercase;font-weight:900;font-size:40px;letter-spacing:.5px}
+#bubble.hype #bubble-name,#bubble.hype #bubble-name em{color:#fff}
+@keyframes hypeShake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(3px,-2px) rotate(.4deg)}50%{transform:translate(-3px,2px) rotate(-.4deg)}75%{transform:translate(2px,3px) rotate(.3deg)}}
+.orb.excited{animation:jump .32s infinite;filter:drop-shadow(0 0 40px rgba(255,170,80,.95))}
+.orb.excited .mouth{animation:talk .16s infinite alternate}
+@keyframes jump{50%{transform:translateY(-22px) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#bubble.hype,.orb.excited{animation:none}}

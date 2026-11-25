@@ -76,7 +76,8 @@
     let lastJoinToast = 0;
     let lastSceneApply = 0;
     const sceneVotes = [];
-    const giftThanks = [];
+    const smallGifts = new Map();
+    let lastHypeAt = 0;
     let king = { id: null, until: 0 };
     let rankCache = new Map();
     const t0 = now();
@@ -211,7 +212,8 @@
       if (!text) return;
       const m = moderate(text.slice(0, 400));
       if (!m.ok) return;
-      const item = { text: m.text, kind: o.kind || 'talk', user: o.user || null, quote: o.quote || null, prio: o.prio === undefined ? 1 : o.prio, at: now(), ttl: o.ttl || 45000 };
+      const item = { text: m.text, kind: o.kind || 'talk', user: o.user || null, quote: o.quote || null, prio: o.prio === undefined ? 1 : o.prio, at: now(), ttl: o.ttl || 45000, excited: !!o.excited };
+      if (o.interrupt) hostBusyUntil = 0;       // un gros moment coupe la parole en cours
       hostQ.push(item);
       hostQ.sort((a, b) => b.prio - a.prio || a.at - b.at);
       while (hostQ.length > 6) hostQ.pop();
@@ -223,9 +225,9 @@
       const it = hostQ.shift();
       if (!it) return;
       const words = it.text.split(/\s+/).length;
-      const dur = 1800 + words * 430;
+      const dur = it.excited ? 1500 + words * 340 : 1800 + words * 430;
       hostBusyUntil = t + dur + 700;
-      E('say', { text: it.text, kind: it.kind, user: it.user, quote: it.quote, dur, tts: !!(cfg.tts && cfg.tts.enabled), host: HOST });
+      E('say', { text: it.text, kind: it.kind, user: it.user, quote: it.quote, excited: it.excited, dur, tts: !!(cfg.tts && cfg.tts.enabled), host: HOST });
     }
 
     // ------------------------------------------------------------------ cerveau local + LLM
@@ -472,16 +474,37 @@
       const pu = pub(u);
       E('gift', { user: pu, gift: { name: g.name || 'Cadeau', diamonds: unit, image: g.image || '' }, count, total, tier: act.tier, effects: act.effects, banner: act.banner || 'small', sound: act.sound || 'pop', key: u.id + '|' + key });
       if (act.scene) applyScene(act.scene, 'gift');
-      const v = { user: u.name, gift: g.name || 'ce cadeau', count };
-      if (act.say) say(fill(act.say, v), { prio: 3, user: pu, kind: 'gift' });
+      const v = { user: u.name, USER: u.name.toUpperCase(), gift: g.name || 'ce cadeau', GIFT: String(g.name || 'ce cadeau').toUpperCase(), count };
+      const hype = act.hype !== undefined ? !!act.hype : act.tier >= 4;
+      if (hype) hypeGift(pu, v, act);
+      else if (act.say) say(fill(act.say, v), { prio: 3, user: pu, kind: 'gift' });
       else if (act.tier >= 2) say(localReply('gift', u, '', { gift: v.gift }), { prio: 2, user: pu, kind: 'gift' });
-      else giftThanks.push(u.name);
+      else queueSmallGift(pu, v);
       if (opts.onAction) opts.onAction({ kind: 'gift', user: pu, gift: { id: g.id, name: g.name, diamonds: unit }, count, total, action: act });
     }
-    function flushThanks() {
-      if (!giftThanks.length) return;
-      const names = [...new Set(giftThanks.splice(0))].slice(0, 3);
-      say('Merci ' + (names.length > 1 ? names.slice(0, -1).join(', ') + ' et ' + names[names.length - 1] : names[0]) + ' pour vos cadeaux, ça fait briller le lac !', { prio: 1, kind: 'thanks', ttl: 25000 });
+    // Gros cadeau : le bot "crie de joie" (3 phrases d'affilée, voix excitée, coupe la parole en cours)
+    function hypeGift(pu, v, act) {
+      const t = now(), H = content.hype || { open: ['{user} ! {gift} !'], mid: [], end: [] };
+      if (t - lastHypeAt < 6000 && act.tier < 6) { say(fill(pick(H.open), v), { prio: 4, user: pu, kind: 'gift', excited: true, ttl: 30000 }); return; }   // rafale du même cadeau : une seule phrase
+      lastHypeAt = t;
+      const lines = [fill(act.say || pick(H.open), v)];
+      if (H.mid && H.mid.length) lines.push(fill(pick(H.mid), v));
+      if (H.end && H.end.length) lines.push(fill(pick(H.end), v));
+      lines.forEach((l, i) => say(l, { prio: 4, user: pu, kind: 'gift', excited: i < 2, interrupt: i === 0, ttl: 60000 }));
+    }
+    // Petits cadeaux (rose...) : on attend 3,5 s sans nouveau cadeau du même spectateur, puis une réaction personnalisée (avec le total du combo)
+    function queueSmallGift(pu, v) {
+      const e = smallGifts.get(pu.id) || { user: pu, gift: v.gift, count: 0, at: 0 };
+      e.count += v.count; e.gift = v.gift; e.at = now(); smallGifts.set(pu.id, e);
+    }
+    function flushSmallGifts() {
+      if (!smallGifts.size) return;
+      const t = now(), due = [];
+      for (const [k, e] of smallGifts) if (t - e.at >= 3500) { due.push(e); smallGifts.delete(k); }
+      if (!due.length) return;
+      const S = (content.local && content.local.smallGift) || { single: ['Merci {user} pour {gift} !'], multi: ['Merci {user} pour {count} {gift} !'] };
+      if (due.length === 1) { const e = due[0]; say(fill(pick(e.count > 1 ? S.multi : S.single), { user: e.user.name, gift: e.gift, count: e.count }), { prio: 2, user: e.user, kind: 'gift', ttl: 25000 }); }
+      else { const names = due.slice(0, 3).map((e) => e.user.name); say('Merci ' + names.slice(0, -1).join(', ') + ' et ' + names[names.length - 1] + ' pour vos cadeaux, ça fait briller le lac !', { prio: 2, kind: 'gift', ttl: 25000 }); }
     }
 
     // ------------------------------------------------------------------ événements d'entrée
@@ -618,7 +641,7 @@
             if (t - lastChatAt > 90000 && hostQ.length === 0 && !quiz) say(pickFresh(content.idle, 8), { prio: 0, kind: 'idle', ttl: 15000 });
           }
         }
-        if (t >= nextAt.thanks) { nextAt.thanks = t + 15000; flushThanks(); }
+        flushSmallGifts();
         pumpHost();
         recomputeTop();
         emitGoal();

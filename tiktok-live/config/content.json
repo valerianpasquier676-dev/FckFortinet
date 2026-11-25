@@ -175,7 +175,21 @@
    "{user} écrit : « {text} ». Merci du message, ça fait vivre le lac ✨",
    "Merci {user} ! Continue d'écrire, j'adore vous lire.",
    "On t'entend {user} 🌙 Raconte-nous la suite !"
-  ]
+  ],
+  "smallGift": {
+   "single": [
+    "Une {gift} pour moi ? Merci {user} 💖",
+    "{user} m'offre {gift} ! Trop mignon, merci ✨",
+    "Oh, {gift} ! Merci {user}, ça me touche vraiment.",
+    "Merci {user} pour {gift} ! Le lac scintille un peu plus fort."
+   ],
+   "multi": [
+    "{count} {gift} d'un coup ! Merci {user}, tu es en feu 🔥",
+    "{user} envoie {count} {gift} : le lac pétille, merci !",
+    "Waouh {user}, {count} {gift} ! Tu nous gâtes 💫",
+    "{count} {gift} de {user} ! Une vraie pluie de lumière, merci !"
+   ]
+  }
  },
  "quiz": [
   {
@@ -416,5 +430,22 @@
   "je m'endors doucement",
   "hello from Canada 🇨🇦",
   "c'est quoi la musique ?"
- ]
+ ],
+ "hype": {
+  "open": [
+   "AAAAH ! {user} VIENT D'ENVOYER {gift} !!! C'EST ÉNORME !",
+   "OH MON DIEU ! {gift} !!! {user}, TU ES INCROYABLE !",
+   "WAOUH WAOUH WAOUH ! {user} OFFRE {gift} !!!"
+  ],
+  "mid": [
+   "REGARDEZ LE CIEL, TOUT S'ILLUMINE !",
+   "LE LAC TREMBLE DE LUMIÈRE !",
+   "JE N'EN REVIENS PAS, MERCI MERCI MERCI {user} !"
+  ],
+  "end": [
+   "Tout le monde, applaudissez {user} dans le chat ! 👏",
+   "{user}, tu viens de faire briller le lac pour tout le monde !",
+   "Un énorme merci {user}, on t'adore !"
+  ]
+ }
 }
