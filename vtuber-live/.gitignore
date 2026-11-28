@@ -7,3 +7,5 @@ config/local.json
 dist-demo/
 data/budget.json
 data/budget.json.tmp
+public/models/*.vrm
+public/models/*.glb

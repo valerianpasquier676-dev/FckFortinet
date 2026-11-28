@@ -225,8 +225,8 @@ function mirrorPose(P) { const sw = (a, b) => { const t = P[a]; P[a] = [t[0], -t
 
 // ------------------------------------------------------------------ la scène
 class Stage {
-  constructor(canvas, cfgGirls, q) {
-    this.q = q; this.girlsCfg = cfgGirls; this.t0 = performance.now(); this.bpm = 118; this.beatMs = 60000 / 118; this.clock = 0; this.debug = null;
+  constructor(canvas, cfgGirls, q, modelOverride) {
+    this.modelOverride = modelOverride; this.q = q; this.girlsCfg = cfgGirls; this.t0 = performance.now(); this.bpm = 118; this.beatMs = 60000 / 118; this.clock = 0; this.debug = null;
     this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, premultipliedAlpha: true });
     this.renderer.setPixelRatio(1); this.renderer.setSize(Math.round(W * q), Math.round(H * q), false); this.renderer.setClearColor(0x000000, 0); this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
@@ -243,6 +243,15 @@ class Stage {
       this.girls[cfg.id] = st; this.order.push(cfg.id);
     });
     this.setIdleLayout(this.defaultLayout(), true);
+    // modèles .vrm optionnels (girls.json -> "model": "models/mika.vrm") : remplacent le personnage fait maison une fois chargés
+    cfgGirls.forEach((cfg) => { const url = (this.modelOverride || cfg.model); if (url) this.loadModel(cfg.id, url); });
+  }
+  async loadModel(id, url) {
+    try {
+      const { loadVRM } = await import('./vrm-avatar.js'); const st = this.girls[id]; if (!st) return;
+      const av = await loadVRM(url, Object.assign({ look: st.cfg.look }, st.cfg), this.camera);
+      this.scene.remove(st.g.root); this.scene.add(av.root); st.g = av; st.lastFace = ''; console.info('modèle VRM chargé :', id, url);
+    } catch (err) { console.warn('VRM non chargé (' + id + ') : ' + err.message + ' -> personnage intégré conservé'); }
   }
   defaultLayout() { const s = [{ x: -1, z: 0.12 }, { x: -0.5, z: 0.32 }, { x: 0, z: 0.55 }, { x: 0.5, z: 0.32 }, { x: 1, z: 0.12 }], o = {}; this.order.forEach((id, i) => (o[id] = s[i])); return o; }
   setIdleLayout(lay, instant) { for (const id of this.order) { const g = this.girls[id]; if (lay[id]) { g.pos = lay[id]; if (instant) g.curPos = { x: lay[id].x * 2.0, z: lay[id].z * 2.4 - 0.7 }; } } }
@@ -293,19 +302,20 @@ class Stage {
       // application
       const r = g.g, b = r.b;
       r.root.position.set(g.curPos.x + C0.x, 0, g.curPos.z); r.body.position.y = Math.max(0, C0.y); r.body.rotation.y = C0.yaw + (g.curPos.x * -0.03);
-      b.hips.position.y = r.hipY + Math.min(0, C0.y);
-      for (const key of BONES) b[key].rotation.set(C0[key][0], C0[key][1], C0[key][2]);
+      if (r.isVRM) r.applyPose(C0);
+      else { b.hips.position.y = r.hipY + Math.min(0, C0.y); for (const key of BONES) b[key].rotation.set(C0[key][0], C0[key][1], C0[key][2]); }
       const sc = 1 + clamp((g.curPos.z + 0.7) / 2.4, 0, 1.2) * 0.04; const wantS = 1 + (g.role === 'lead' ? 0.3 : g.role === 'support' ? 0.14 : 0); g.sc = g.sc === undefined ? wantS : lerp(g.sc, wantS, 1 - Math.exp(-dt * 5)); r.root.scale.setScalar(g.sc);
       g.sh.position.set(g.curPos.x + C0.x, 0.01, g.curPos.z); const sh = 1 - clamp(C0.y * 1.2, 0, 0.5); g.sh.scale.set(sh * r.root.scale.x, sh * r.root.scale.x, 1);
       // cheveux "ressort"
-      const wp = new THREE.Vector3(); b.head.getWorldPosition(wp); const vx = (wp.x - g.headPrev.x) / Math.max(dt, 0.001), vy = (wp.y - g.headPrev.y) / Math.max(dt, 0.001); g.headPrev.copy(wp);
+      if (!r.isVRM) { const wp = new THREE.Vector3(); b.head.getWorldPosition(wp); const vx = (wp.x - g.headPrev.x) / Math.max(dt, 0.001), vy = (wp.y - g.headPrev.y) / Math.max(dt, 0.001); g.headPrev.copy(wp);
       g.lag[0] = lerp(g.lag[0], clamp(-vx * 0.05, -0.5, 0.5), 1 - Math.exp(-dt * 7)); g.lag[1] = lerp(g.lag[1], clamp(vy * 0.04, -0.4, 0.4), 1 - Math.exp(-dt * 7));
-      r.tails.forEach((t, i) => { t.rotation.z = (t.userData.rz === undefined ? (t.userData.rz = t.rotation.z) : t.userData.rz) + g.lag[0] * 0.8 + Math.sin(nowMs / 420 + i) * 0.03; const rx0 = t.userData.rx === undefined ? (t.userData.rx = t.rotation.x) : t.userData.rx; t.rotation.x = rx0 + g.lag[1] * 0.6; });
+      r.tails.forEach((t, i) => { t.rotation.z = (t.userData.rz === undefined ? (t.userData.rz = t.rotation.z) : t.userData.rz) + g.lag[0] * 0.8 + Math.sin(nowMs / 420 + i) * 0.03; const rx0 = t.userData.rx === undefined ? (t.userData.rx = t.rotation.x) : t.userData.rx; t.rotation.x = rx0 + g.lag[1] * 0.6; }); }
       // visage : expression, clignement, bouche qui parle
       const speaking = nowMs < g.speakUntil, mouth = speaking && Math.floor(nowMs / 140) % 2 === 0;
       if (nowMs > g.nextBlink) { g.blinkUntil = nowMs + 130; g.nextBlink = nowMs + 2200 + Math.random() * 3200; }
       const blink = nowMs < g.blinkUntil && expr !== 'star' && expr !== 'surprised';
       const wantExpr = move === 'rest' ? 'surprised' : (g.role === 'lead' || g.role === 'show' || g.role === 'support') ? expr : (g.cfg.personality === 'shy' && move === 'idle' ? 'shy' : 'happy');
+      if (r.isVRM) { r.setFace(wantExpr, mouth, blink); r.update(dt); continue; }
       const fk = wantExpr + mouth + blink; if (fk !== g.lastFace) { g.lastFace = fk; g.g.face.material.map = faceTex(g.look || g.cfg.look, wantExpr, mouth, blink); g.g.face.material.needsUpdate = true; }
     }
   }
@@ -316,7 +326,7 @@ class Stage {
 let stage = null, pending = [];
 LL.Stage = {
   ready: false,
-  init(canvas, girls, q) { stage = new Stage(canvas, girls, q); this.ready = true; pending.forEach((f) => f()); pending = []; this.stage = stage; },
+  init(canvas, girls, q, modelOverride) { stage = new Stage(canvas, girls, q, modelOverride); this.ready = true; pending.forEach((f) => f()); pending = []; this.stage = stage; },
   call(fn) { if (stage) fn(stage); else pending.push(() => fn(stage)); },
   onStage(ev) { this.call((s) => s.onStage(ev)); }, onExtend(ev) { this.call((s) => s.onExtend(ev)); },
   speak(id, ms) { this.call((s) => s.speak(id, ms)); },

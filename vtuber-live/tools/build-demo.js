@@ -14,7 +14,7 @@ html = html.replace('<script src="js/util.js"></script>', '<script>window.LL_DEM
   .replace('<title>Lac de Lumière</title>', '<title>Starlight Stage · démo</title>');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
-for (const f of ['overlay.css', 'js/util.js', 'js/studio.js', 'js/fx.js', 'js/audio.js', 'js/ui.js', 'js/stage3d.js', 'js/main.js', 'vendor/three/three.module.min.js', 'vendor/three/LICENSE']) cp('public/' + f, f);
+for (const f of ['overlay.css', 'js/util.js', 'js/studio.js', 'js/fx.js', 'js/audio.js', 'js/ui.js', 'js/stage3d.js', 'js/vrm-avatar.js', 'js/main.js', 'vendor/three/three.module.min.js', 'vendor/three/LICENSE', 'vendor/three/jsm/loaders/GLTFLoader.js', 'vendor/three/jsm/utils/BufferGeometryUtils.js', 'vendor/three-vrm/three-vrm.module.min.js', 'vendor/three-vrm/LICENSE']) cp('public/' + f, f);
 cp('core/brain.js', 'core/brain.js'); cp('core/roster.js', 'core/roster.js'); cp('config/girls.json', 'config/girls.json'); cp('config/dances.json', 'config/dances.json'); cp('core/engine.js', 'core/engine.js'); cp('config/gifts.json', 'config/gifts.json'); cp('config/content.json', 'config/content.json');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'config.json'), 'utf8'));
 delete cfg.tiktok; delete cfg.server; delete cfg.outputs;

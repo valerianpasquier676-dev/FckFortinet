@@ -1,0 +1,6 @@
+Dépose ici tes modèles .vrm (un par fille), par exemple mika.vrm, rin.vrm, hana.vrm, sora.vrm, yuzu.vrm.
+Puis dans config/girls.json, ajoute à chaque fille :   "model": "models/mika.vrm"
+Options : "modelHeight": 2.9 (hauteur à l'écran), "modelYaw": 0 (rotation si le modèle regarde de côté).
+Test rapide d'un seul fichier pour les 5 filles : http://localhost:4747/stage-test.html?vrm=models/mika.vrm&moves=cheer,wave,heart,point,swan&freeze=2
+Si un fichier est absent ou invalide, la fille garde son personnage intégré (aucun plantage).
+Ces fichiers ne sont PAS versionnés par git (voir .gitignore) : vérifie la licence de chaque modèle avant de l'utiliser en live.

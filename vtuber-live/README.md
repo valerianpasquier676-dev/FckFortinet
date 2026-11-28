@@ -51,8 +51,22 @@ Réglages : `config/dances.json → rules` (`maxQueue`, `duoAfter`, `restAfter`,
 * **Un show** : entrée dans `shows` (star, mouvements du refrain, formation `v` / `line` / `arc`).
 * **Une fille** : entrée dans `girls.json` (+ une danse mini `mini_xxx` pour le round-robin).
 
-## 5. Honnêteté
-* **Modèles « gratuits trouvés sur Internet »** : je n'ai pas trouvé de pack de danses libres à la licence claire, et la page des modèles VRoid CC0 m'a refusé l'accès. Plutôt que de risquer un problème de droits, les personnages et les chorégraphies sont **faits maison**. Le rendu est du **3D low-poly stylisé** : plus proche d'une figurine anime que d'une illustration. Pour atteindre la finesse d'un vrai modèle de VTubeuse, la voie réaliste est de **créer tes propres personnages dans VRoid Studio** (gratuit, export `.vrm`) ou d'utiliser des modèles dont tu as vérifié la licence ; l'import `.vrm` n'est pas encore fait (les mouvements sont écrits sur des os génériques, donc c'est faisable). Les tenues sont des tenues de scène, pas des uniformes scolaires.
+## 5. Brancher de vrais modèles (qualité « jeu gacha / VTubeuse pro »)
+La finesse d'un personnage façon Honkai Star Rail ou d'une VTubeuse professionnelle vient d'un **vrai modèle 3D** fait par un artiste, pas de code. Le projet sait donc charger des modèles **`.vrm`** (le format standard des VTubeuses) :
+1. Mets les fichiers dans `public/models/` (voir `LISEZ-MOI.txt` sur place) et ajoute `"model": "models/mika.vrm"` à la fille dans `config/girls.json`.
+2. Ma bibliothèque de mouvements s'applique telle quelle : les chorégraphies sont écrites sur des os génériques et converties pour le VRM. Les cheveux, jupes et accessoires bougent avec la **physique du modèle** (spring bones), les expressions (heureuse, en colère, bouche qui parle, clignement) passent par les expressions VRM, et les yeux suivent la caméra.
+3. Si un modèle manque ou est invalide, la fille garde son personnage intégré.
+**Testé** avec un modèle VRM d'exemple (poses, cheveux, expressions) : ça fonctionne. Les modèles ne sont pas inclus.
+
+**Où trouver ou fabriquer des modèles** (vérifie toujours la licence : streaming et usage commercial doivent être autorisés) :
+* **VRoid Studio** (gratuit) : tu crées ton personnage anime (cheveux, yeux, tenue) et l'exportes en `.vrm`. D'après ses conditions, les modèles exportés peuvent servir en live (à relire).
+* **Booth.pm** (modèles VRM payants, quelques milliers de yens) et **VRoid Hub** : beaucoup de modèles détaillés ; chaque fiche indique ce qui est autorisé.
+* **Commande à un artiste** (Skeb, X, Fiverr…) : le moyen d'obtenir un look vraiment « gacha », avec droits clairs.
+* **Blender + extension VRM** pour modifier un modèle ; **images générées par IA** utiles comme concept art ou textures, mais une image IA ne donne pas un modèle 3D prêt à danser (il faut le modéliser et le « rigger »).
+* Ne reprends **pas** les modèles extraits de jeux (Honkai Star Rail, Summoners War…) ni ceux d'autres VTubeuses : ils sont protégés par le droit d'auteur, et c'est un risque de retrait du live.
+
+## 6. Honnêteté
+* **Modèles « gratuits trouvés sur Internet »** : je n'ai pas trouvé de pack de danses libres à la licence claire, et la page des modèles VRoid CC0 m'a refusé l'accès. Plutôt que de risquer un problème de droits, les personnages et les chorégraphies sont **faits maison**. Le rendu est du **3D low-poly stylisé** : plus proche d'une figurine anime que d'une illustration. Pour atteindre la finesse d'un vrai modèle de VTubeuse, la voie réaliste est de **créer tes propres personnages dans VRoid Studio** (gratuit, export `.vrm`) ou d'utiliser des modèles dont tu as vérifié la licence ; l'import `.vrm` est disponible (section 5). Les tenues sont des tenues de scène, pas des uniformes scolaires.
 * **Contenu** : tenues sobres, chorégraphies « mignonnes » (cœurs, sauts, pirouettes, arts martiaux). Rien de sexualisé : TikTok interdit ce contenu en live et c'est le meilleur moyen de se faire couper.
 * **Testé** : moteur, roulement (24 h simulées), rendu 3D dans Chromium (logiciel, sans GPU), démo mobile. **Non testé** : un vrai live TikTok, les performances sur ton PC/OBS (si ça rame : `?q=0.7` ou fermer d'autres applis), la synthèse vocale dans OBS (voir `../tiktok-live/README.md`).
 * L'overlay affiche « IA » dans la bulle quand une IA répond : active aussi l'étiquette de contenu généré par IA de TikTok si elle existe pour ton compte.
