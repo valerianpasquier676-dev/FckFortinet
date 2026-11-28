@@ -216,9 +216,9 @@ body.obs #soundhint,body.obs #demobar{display:none!important}
 #cta{top:772px;left:30px;right:110px}
 #quiz{top:772px;left:30px;right:110px}
 #alerts{top:772px;left:30px;right:110px}
-#strip{top:1040px;left:30px;right:110px}
+#strip{top:960px;left:30px;right:110px}
 /* nom de la danse en cours */
-#danceName{position:absolute;left:50%;top:1086px;transform:translate(-50%,10px);display:flex;align-items:center;gap:14px;padding:10px 26px 10px 16px;border-radius:40px;background:linear-gradient(90deg,rgba(255,90,200,.82),rgba(110,90,255,.82));border:2px solid rgba(255,255,255,.7);box-shadow:0 0 36px rgba(255,120,220,.7);opacity:0;transition:all .4s;white-space:nowrap}
+#danceName{position:absolute;left:50%;top:1010px;transform:translate(-50%,10px);display:flex;align-items:center;gap:14px;padding:10px 26px 10px 16px;border-radius:40px;background:linear-gradient(90deg,rgba(255,90,200,.82),rgba(110,90,255,.82));border:2px solid rgba(255,255,255,.7);box-shadow:0 0 36px rgba(255,120,220,.7);opacity:0;transition:all .4s;white-space:nowrap}
 #danceName.on{opacity:1;transform:translate(-50%,0)}
 #danceName .dn-icon{font-size:50px}
 #danceName b{display:block;font-size:34px;font-weight:900;letter-spacing:.5px}

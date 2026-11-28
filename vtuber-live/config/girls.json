@@ -11,15 +11,16 @@
    "rate": 0.92
   },
   "look": {
-   "hair": "#f6a8d4",
-   "hairDark": "#d77fb3",
+   "hair": "#ff9fcf",
+   "hairDark": "#d3699f",
    "style": "twintails",
-   "eyes": "#ff6fa8",
+   "eyes": "#4aa8ff",
    "skin": "#ffe3d3",
-   "outfit": "#ffd1e6",
-   "outfit2": "#ffffff",
+   "outfit": "#fff4fa",
+   "outfit2": "#ffb6d6",
    "shoes": "#c06b9c",
-   "accessory": "ribbon"
+   "accessory": "ribbon",
+   "outfitStyle": "idol_bow"
   },
   "lines": {
    "thanks": [
@@ -57,10 +58,11 @@
    "style": "ponytail",
    "eyes": "#ffb020",
    "skin": "#ffe0cc",
-   "outfit": "#f2f2f2",
+   "outfit": "#2a2a34",
    "outfit2": "#d93a32",
    "shoes": "#2b2b2b",
-   "accessory": "headband"
+   "accessory": "headband",
+   "outfitStyle": "jacket_scarf"
   },
   "lines": {
    "thanks": [
@@ -98,10 +100,11 @@
    "style": "long",
    "eyes": "#35b27a",
    "skin": "#ffe6d6",
-   "outfit": "#cfffe0",
-   "outfit2": "#ffffff",
+   "outfit": "#bff5d4",
+   "outfit2": "#8fe3b0",
    "shoes": "#e8d9a8",
-   "accessory": "flower"
+   "accessory": "flower",
+   "outfitStyle": "sundress"
   },
   "lines": {
    "thanks": [
@@ -142,7 +145,8 @@
    "outfit": "#e9f2ff",
    "outfit2": "#2b6fd6",
    "shoes": "#2a3a63",
-   "accessory": "glasses"
+   "accessory": "glasses",
+   "outfitStyle": "tech_coat"
   },
   "lines": {
    "thanks": [
@@ -183,7 +187,8 @@
    "outfit": "#fff2b8",
    "outfit2": "#ff8a3d",
    "shoes": "#ffffff",
-   "accessory": "star"
+   "accessory": "star",
+   "outfitStyle": "star_idol"
   },
   "lines": {
    "thanks": [
