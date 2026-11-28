@@ -1,0 +1,58 @@
+# ⭐ Starlight Stage — live TikTok 24/7 avec 5 VTubeuses qui dansent selon les cadeaux
+
+Chaque cadeau reçu fait danser une des filles. Les gros cadeaux déclenchent un **show de groupe chorégraphié**. Les spectateurs choisissent leur favorite (`!team`) et leur équipe se dispute le titre de l'heure. Tout tourne **tout seul 24h/24** : danses spontanées, quiz, classements, hôtes qui répondent au chat (cerveau local gratuit, Grok/Claude en option).
+
+Basé sur le moteur de `../tiktok-live` (points, classements, commandes, quiz, IA, cadeaux → code, supervision 24/7). Le README de ce dossier ne décrit que ce qui est **nouveau**.
+
+```
+ TikTok / simulateur ─► moteur (points, quiz, IA) ─► RÉALISATEUR (core/roster.js) ─► événements "stage"
+                                                                                      │
+                                   overlay 1080×1920 : décor studio 2D + 5 danseuses 3D (three.js) + panneau cadeau→danse
+```
+
+## 1. Lancer
+```bash
+npm install                     # optionnel (chat TikTok réel, IA)
+node server.js --sim            # public simulé : tout est visible sans être en live
+# overlay : http://localhost:4747/overlay.html     admin (téléphone OK) : http://localhost:4747/admin
+# galerie des mouvements : http://localhost:4747/stage-test.html?moves=heart,wave,cheer,point,swan&freeze=2
+node tools/build-demo.js        # démo statique sans serveur -> dist-demo/
+npm test                        # 6 suites : moteur, cerveau, IA/budget, cadeaux, roulement, danse
+```
+En vrai live : `TIKTOK_USERNAME=... node supervisor.js` (voir `../tiktok-live/README.md` pour OBS, 24/7, Grok `XAI_API_KEY`, hooks, webhooks). L'overlay se met dans OBS en source navigateur **1080×1920**. Ne pas retourner l'image (pas de miroir), sinon tous les textes sont inversés.
+
+## 2. Les 5 filles (personnalité visible dans le look, les gestes, la voix et les répliques)
+| | Style | Gestes signature | Voix / répliques |
+|---|---|---|---|
+| 🌸 **Mika** — la timide | rubans roses, joues rouges | mains jointes, petits pas, cœur des mains | aiguë, hésite : « M-merci… c'est trop gentil… » |
+| 🔥 **Rin** — la combattante | queue de cheval rouge, bandeau, pansement | uppercuts, poses de force | rapide, tsundere : « Hmph ! c'est pas comme si… » |
+| 🌼 **Hana** — la douce | cheveux longs verts, fleur | ports de bras, révérence, cœurs | posée, bienveillante |
+| 📘 **Sora** — l'intello | cheveux bleus, lunettes | danse robot, doigt « eurêka » | pince-sans-rire : « statistiquement… » |
+| ⭐ **Yuzu** — l'énergique | chignons jaunes, étoiles | sauts, claps, pirouettes | très rapide, cris de joie |
+
+Tout est dans `config/girls.json` (couleurs, coiffure, accessoire, voix, répliques). Les modèles 3D sont **originaux, construits en code** (`public/js/stage3d.js`) : aucun fichier externe, donc **aucun droit à gérer**.
+
+## 3. Comment fonctionne le roulement (qui danse, quand)
+1. **Un cadeau = une danse**, et chaque danse a une **propriétaire** dont la personnalité colle (Rose → Mika, GG → Rin, Doughnut → Sora, TikTok → Yuzu…). Elle passe devant ; les 4 autres font le fond, synchronisées sur le tempo. Mapping dans `config/gifts.json` (`"dance": "rose"`), danses dans `config/dances.json`.
+2. **Combo** : un cadeau de même type reçu pendant sa danse la **prolonge** au lieu de la relancer (jusqu'à 48 temps), le compteur ×N monte.
+3. **File d'attente bornée (4)**, triée par valeur du cadeau ; le surplus de petits cadeaux est compté (panneau) mais pas dansé.
+4. **Anti-fatigue** : après 3 danses d'affilée la propriétaire est **rejointe par une partenaire** (duo), après 6 elle **se repose** et une remplaçante danse à sa place (« Rin souffle, Sora prend le relais »).
+5. **Cadeaux sans danse dédiée** (nouveaux noms…) : **round-robin** sur les 5 mini-danses : toutes les filles tournent.
+6. **Gros cadeaux** (≥ 500 💎, ou `"show": "lion"`) : **SHOW de groupe** qui passe devant la file et coupe la danse en cours à la fin de sa phrase. Durée ≈ 21 s :
+   intro (chacune son tour au centre, la star en dernier) → refrain synchronisé → **effet de vague** (canon) → **moment de la star** (solo + pirouette) → finale (confettis, feu d'artifice). La star dépend du cadeau (Galaxy → Sora, Lion → Rin, Universe → Yuzu, Swan → Hana). Les filles crient de joie chacune avec sa voix.
+7. **Popularité** : chaque cadeau/partage donne des points d'amour à la fille concernée ; la n°1 prend le **centre de la scène** au repos. Les spectateurs rejoignent une **team** (`!team rin`) ; à l'heure pile l'équipe gagnante donne **+40 points à tous ses fans**.
+8. **Autopilote 24/7** : sans cadeau, mini-danses spontanées toutes les ~1 min et show complet toutes les ~10 min.
+
+Réglages : `config/dances.json → rules` (`maxQueue`, `duoAfter`, `restAfter`, `idleMiniEverySec`, `idleShowEverySec`, `groupMinDiamonds`).
+
+## 4. Ajouter / modifier
+* **Une danse** : dans `dances.json`, une liste de mouvements de 4 temps (`"moves": ["shy","heart","sway","wave"]`) + propriétaire (+ `partners` pour un duo). Puis `"dance": "<id>"` sur le cadeau dans `gifts.json`.
+* **Un mouvement** : fonction dans `MOVES` (`stage3d.js`), 5-10 lignes (angles des os + oscillations sur le tempo). Mouvements : `idle sway bounce wave heart spin clap point cheer punch flex shy think curtsy wiggle robot swan rest`. Teste-le dans la galerie (`/stage-test.html?moves=...`).
+* **Un show** : entrée dans `shows` (star, mouvements du refrain, formation `v` / `line` / `arc`).
+* **Une fille** : entrée dans `girls.json` (+ une danse mini `mini_xxx` pour le round-robin).
+
+## 5. Honnêteté
+* **Modèles « gratuits trouvés sur Internet »** : je n'ai pas trouvé de pack de danses libres à la licence claire, et la page des modèles VRoid CC0 m'a refusé l'accès. Plutôt que de risquer un problème de droits, les personnages et les chorégraphies sont **faits maison**. Style **chibi stylisé** (têtes grosses, yeux manga), pas réaliste : c'est volontaire, plus lisible à petite taille et plus sûr côté règles de TikTok. Importer un modèle `.vrm` de ton choix est possible plus tard (les mouvements sont écrits sur des os génériques), à condition d'en vérifier la licence.
+* **Contenu** : tenues sobres, chorégraphies « mignonnes » (cœurs, sauts, pirouettes, arts martiaux). Rien de sexualisé : TikTok interdit ce contenu en live et c'est le meilleur moyen de se faire couper.
+* **Testé** : moteur, roulement (24 h simulées), rendu 3D dans Chromium (logiciel, sans GPU), démo mobile. **Non testé** : un vrai live TikTok, les performances sur ton PC/OBS (si ça rame : `?q=0.7` ou fermer d'autres applis), la synthèse vocale dans OBS (voir `../tiktok-live/README.md`).
+* L'overlay affiche « IA » dans la bulle quand une IA répond : active aussi l'étiquette de contenu généré par IA de TikTok si elle existe pour ton compte.

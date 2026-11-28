@@ -1,0 +1,19 @@
+{
+  "name": "vtuber-live-dance-stage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live TikTok 24/7 : danseuses VTubeuses 3D qui dansent selon les cadeaux.",
+  "scripts": {
+    "start": "node supervisor.js",
+    "server": "node server.js",
+    "sim": "node server.js --sim",
+    "test": "node test/engine.test.js && node test/brain.test.js && node test/ai.test.js && node test/gifts.test.js && node test/roster.test.js && node test/dance.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "tiktok-live-connector": "^2.5.0"
+  }
+}

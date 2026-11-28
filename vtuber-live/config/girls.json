@@ -1,0 +1,207 @@
+[
+ {
+  "id": "mika",
+  "name": "Mika",
+  "title": "La timide",
+  "emoji": "🌸",
+  "color": "#ff9ecb",
+  "personality": "shy",
+  "voice": {
+   "pitch": 1.55,
+   "rate": 0.92
+  },
+  "look": {
+   "hair": "#f6a8d4",
+   "hairDark": "#d77fb3",
+   "style": "twintails",
+   "eyes": "#ff6fa8",
+   "skin": "#ffe3d3",
+   "outfit": "#ffd1e6",
+   "outfit2": "#ffffff",
+   "shoes": "#c06b9c",
+   "accessory": "ribbon"
+  },
+  "lines": {
+   "thanks": [
+    "M-merci {user}… c'est trop gentil…",
+    "Oh… {user}, tu as pensé à moi ? Je… je vais danser pour toi !",
+    "{user}… j'ai le cœur qui bat si fort… merci !"
+   ],
+   "hype": [
+    "E-est-ce que c'est vrai ?! {user}, merci merci merci !",
+    "Je… je n'y crois pas ! Merci {user} !"
+   ],
+   "idle": [
+    "Je… je suis contente que vous soyez là…",
+    "Vous pouvez écrire dans le chat… je ne mords pas… enfin je crois."
+   ],
+   "fan": [
+    "Tu rejoins mon équipe ? {user}… merci, je ne te décevrai pas !"
+   ]
+  }
+ },
+ {
+  "id": "rin",
+  "name": "Rin",
+  "title": "La combattante",
+  "emoji": "🔥",
+  "color": "#ff5a4f",
+  "personality": "fierce",
+  "voice": {
+   "pitch": 1.15,
+   "rate": 1.12
+  },
+  "look": {
+   "hair": "#e8453c",
+   "hairDark": "#b02a25",
+   "style": "ponytail",
+   "eyes": "#ffb020",
+   "skin": "#ffe0cc",
+   "outfit": "#f2f2f2",
+   "outfit2": "#d93a32",
+   "shoes": "#2b2b2b",
+   "accessory": "headband"
+  },
+  "lines": {
+   "thanks": [
+    "Hmph ! {user}, c'est pas comme si j'avais besoin de ça… mais merci !",
+    "Tu veux me voir me battre ? {user}, regarde bien !",
+    "Bien joué {user} ! Je danse, mais je garde mes poings prêts !"
+   ],
+   "hype": [
+    "QUOI ?! {user} ! TU VEUX VRAIMENT ME VOIR EXPLOSER LA SCÈNE ?! ALLONS-Y !",
+    "{user} ! C'EST UN DÉFI ?! JE LE RELÈVE !"
+   ],
+   "idle": [
+    "Qui veut un duel de danse ? Écrivez !team rin !",
+    "Je m'entraîne toute la nuit, vous pouvez me suivre."
+   ],
+   "fan": [
+    "Bienvenue dans ma team {user}. Tu vas devoir suivre mon rythme !"
+   ]
+  }
+ },
+ {
+  "id": "hana",
+  "name": "Hana",
+  "title": "La douce",
+  "emoji": "🌼",
+  "color": "#7ee0a0",
+  "personality": "kind",
+  "voice": {
+   "pitch": 1.3,
+   "rate": 0.9
+  },
+  "look": {
+   "hair": "#8fe3b0",
+   "hairDark": "#56b783",
+   "style": "long",
+   "eyes": "#35b27a",
+   "skin": "#ffe6d6",
+   "outfit": "#cfffe0",
+   "outfit2": "#ffffff",
+   "shoes": "#e8d9a8",
+   "accessory": "flower"
+  },
+  "lines": {
+   "thanks": [
+    "Oh {user}, merci du fond du cœur ! Tu es adorable.",
+    "Quel beau geste {user} ! Je danse pour toi avec le sourire.",
+    "Merci {user}, tu illumines la soirée !"
+   ],
+   "hype": [
+    "Oh mon dieu {user}, quel cadeau magnifique ! Merci infiniment !",
+    "{user}, tu es incroyable ! Venez, dansons toutes ensemble !"
+   ],
+   "idle": [
+    "Prenez soin de vous ce soir, d'accord ?",
+    "Un petit câlin virtuel pour tous ceux qui sont fatigués."
+   ],
+   "fan": [
+    "Bienvenue dans ma team {user}, tu es le/la bienvenu(e) !"
+   ]
+  }
+ },
+ {
+  "id": "sora",
+  "name": "Sora",
+  "title": "L'intello",
+  "emoji": "📘",
+  "color": "#6ab7ff",
+  "personality": "smart",
+  "voice": {
+   "pitch": 1.1,
+   "rate": 1.05
+  },
+  "look": {
+   "hair": "#5aa7f2",
+   "hairDark": "#3a78c0",
+   "style": "bob",
+   "eyes": "#2b6fd6",
+   "skin": "#ffe4d4",
+   "outfit": "#e9f2ff",
+   "outfit2": "#2b6fd6",
+   "shoes": "#2a3a63",
+   "accessory": "glasses"
+  },
+  "lines": {
+   "thanks": [
+    "Intéressant, {user}. Statistiquement, ce cadeau augmente mon enthousiasme de 87 %.",
+    "Merci {user}. J'ai calculé la chorégraphie optimale pour toi.",
+    "{user}, ta générosité vient d'être consignée dans mes notes."
+   ],
+   "hype": [
+    "Fascinant ! {user}, tu viens de battre mon pronostic ! Merci !",
+    "Je recalcule... non, c'est bien vrai ! Merci {user} !"
+   ],
+   "idle": [
+    "Le saviez-vous ? Taper !fait dans le chat, c'est apprendre quelque chose.",
+    "Question du jour : quel est ton cadeau préféré, et pourquoi ?"
+   ],
+   "fan": [
+    "Excellente décision {user}. Bienvenue dans la team Sora."
+   ]
+  }
+ },
+ {
+  "id": "yuzu",
+  "name": "Yuzu",
+  "title": "L'énergique",
+  "emoji": "⭐",
+  "color": "#ffd24a",
+  "personality": "cheer",
+  "voice": {
+   "pitch": 1.45,
+   "rate": 1.18
+  },
+  "look": {
+   "hair": "#ffd24a",
+   "hairDark": "#e3a91a",
+   "style": "buns",
+   "eyes": "#ff8a3d",
+   "skin": "#ffe1cf",
+   "outfit": "#fff2b8",
+   "outfit2": "#ff8a3d",
+   "shoes": "#ffffff",
+   "accessory": "star"
+  },
+  "lines": {
+   "thanks": [
+    "YAHOO ! Merci {user} ! On met le feu !",
+    "{user} ! Tu es le meilleur ! Allez, on danse !",
+    "Wouhouuu ! Merci {user}, la fête continue !"
+   ],
+   "hype": [
+    "AAAAH ! {user} ! C'EST FOU ! ON FAIT EXPLOSER LA SCÈNE !",
+    "INCROYABLE {user} ! TOUT LE MONDE SAUTE !"
+   ],
+   "idle": [
+    "Qui est là ? Faites du bruit dans le chat !",
+    "Allez, on se réveille, un petit like pour Yuzu !"
+   ],
+   "fan": [
+    "Team Yuzu ! Bienvenue {user}, on va s'amuser comme des fous !"
+   ]
+  }
+ }
+]

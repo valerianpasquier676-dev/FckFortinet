@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Starlight Stage</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="bg"></canvas>
+    <canvas id="stage3d"></canvas>
+    <div id="vignette"></div>
+
+    <div id="hud">
+      <div id="topbar">
+        <div id="live"><i></i><span>LIVE</span></div>
+        <div id="title"><b id="show-title">Starlight Stage</b><small id="show-tag">danse 24/7</small></div>
+        <div id="viewers">👀 <b id="viewers-n">0</b></div>
+      </div>
+
+      <div id="dancepanel"></div>
+
+      <div id="goal">
+        <div class="goal-head"><span id="goal-title">🏮 Fête</span><span id="goal-pct">0%</span></div>
+        <div class="bar"><div id="goal-fill"></div><div class="bar-shine"></div></div>
+      </div>
+
+      <div id="podium"><div id="podium-label">🏆 TOP</div><div id="podium-cards"></div></div>
+
+      <div id="bubble">
+        <div id="host"><div id="spk-av">✨</div></div>
+        <div class="b-body">
+          <div id="bubble-name"><b id="host-name">Starlight</b> <em id="spk-title"></em></div>
+          <div id="bubble-quote"></div>
+          <div id="bubble-text">Bienvenue sur la scène ! Lancez un cadeau pour nous faire danser.</div>
+        </div>
+      </div>
+
+      <div id="cta"></div>
+      <div id="quiz"></div>
+      <div id="strip"><span id="strip-text"></span></div>
+      <div id="danceName"><div class="dn-icon" id="dn-icon"></div><div class="dn-txt"><b id="dn-name"></b><span id="dn-sub"></span></div></div>
+      <div id="teams"></div>
+    </div>
+
+    <canvas id="fx"></canvas>
+    <div id="alerts"></div>
+    <div id="mega"></div>
+    <div id="flash"></div>
+  </div>
+
+  <button id="soundhint" type="button">🔊 Touche pour activer le son</button>
+  <div id="demobar" hidden>
+    <button data-d="gift:Rose:1">🌹</button>
+    <button data-d="gift:TikTok:1">🎵</button>
+    <button data-d="gift:Hand Hearts:100">🫶</button>
+    <button data-d="gift:Doughnut:30">🍩</button>
+    <button data-d="gift:Galaxy:1000">🌌</button>
+    <button data-d="gift:Lion:29999">🦁</button>
+    <button data-d="gift:Universe:34999">🪐</button>
+    <button data-d="team">⭐</button>
+    <button data-d="crown">👑</button>
+    <button data-d="sound">🔊</button>
+  </div>
+</div>
+<script src="js/util.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="core/brain.js"></script>
+<script src="core/roster.js"></script>
+<script src="core/engine.js"></script>
+<script type="module" src="js/stage3d.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

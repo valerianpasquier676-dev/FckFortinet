@@ -1,0 +1,203 @@
+{
+  "_doc": [
+    "Relie chaque cadeau TikTok à une animation et/ou à du code.",
+    "Ordre de priorité : byId > byName (insensible à la casse) > tiers (selon la valeur en diamants).",
+    "hype:true = le bot CRIE de joie (plusieurs phrases, voix aiguë, bulle qui tremble). Par défaut actif dès 500 diamants ; mets hype:false pour le désactiver sur un cadeau.",
+    "Champs d'une action : effect (string ou liste), banner ('small'|'big'|'mega'), say (texte lu par l'hôte, {user} {gift} {count}),",
+    "  sound ('pop'|'chime'|'bell'|'epic'|'cosmic'), scene ({weather,aurora,fire}), hook ('nom' -> appelle hooks/*.js -> onAction), webhook (URL POST), points (bonus).",
+    "Effets dispo : hearts petals fireworks lanterns stars aurora fireflies gold cosmos whale rainbow confetti",
+    "Les cadeaux inconnus apparaissent dans l'admin (onglet Cadeaux vus) pour que tu les ajoutes ici.",
+    "dance = danse solo/duo (config/dances.json -> dances) · show = chorégraphie de groupe (-> shows). Les cadeaux >= groupMinDiamonds déclenchent un show même sans mapping."
+  ],
+  "tiers": [
+    {
+      "min": 1,
+      "tier": 1,
+      "effect": "hearts",
+      "banner": "small",
+      "sound": "pop"
+    },
+    {
+      "min": 10,
+      "tier": 2,
+      "effect": [
+        "petals",
+        "fireflies"
+      ],
+      "banner": "small",
+      "sound": "chime"
+    },
+    {
+      "min": 100,
+      "tier": 3,
+      "effect": [
+        "fireworks",
+        "stars"
+      ],
+      "banner": "big",
+      "sound": "bell",
+      "say": "Merci {user} pour {gift} ! Regardez comme le lac s'illumine."
+    },
+    {
+      "min": 500,
+      "tier": 4,
+      "effect": [
+        "aurora",
+        "stars",
+        "whale"
+      ],
+      "banner": "big",
+      "sound": "epic",
+      "say": "{user}, tu viens d'allumer le ciel entier. Merci du fond du coeur !"
+    },
+    {
+      "min": 2000,
+      "tier": 5,
+      "effect": [
+        "cosmos",
+        "fireworks",
+        "gold"
+      ],
+      "banner": "mega",
+      "sound": "cosmic",
+      "say": "Incroyable ! {user} offre {gift} : tout le lac vibre. Merci, merci, merci !"
+    },
+    {
+      "min": 10000,
+      "tier": 6,
+      "effect": [
+        "cosmos",
+        "aurora",
+        "whale",
+        "fireworks",
+        "rainbow",
+        "gold"
+      ],
+      "banner": "mega",
+      "sound": "cosmic",
+      "say": "{user}... {gift}. C'est un moment historique pour ce lac. Merci infiniment !"
+    }
+  ],
+  "byName": {
+    "Rose": {
+      "effect": "petals",
+      "banner": "small",
+      "sound": "pop",
+      "hype": false,
+      "dance": "rose"
+    },
+    "TikTok": {
+      "effect": "hearts",
+      "banner": "small",
+      "sound": "pop",
+      "dance": "pop"
+    },
+    "GG": {
+      "effect": "confetti",
+      "banner": "small",
+      "sound": "pop",
+      "dance": "victory"
+    },
+    "Heart Me": {
+      "effect": "hearts",
+      "banner": "small",
+      "sound": "pop"
+    },
+    "Finger Heart": {
+      "effect": [
+        "hearts",
+        "fireflies"
+      ],
+      "banner": "small",
+      "sound": "chime",
+      "dance": "fheart"
+    },
+    "Doughnut": {
+      "effect": [
+        "confetti",
+        "fireflies"
+      ],
+      "banner": "small",
+      "sound": "chime",
+      "dance": "donut"
+    },
+    "Perfume": {
+      "effect": "petals",
+      "banner": "small",
+      "sound": "chime"
+    },
+    "Hand Hearts": {
+      "effect": [
+        "hearts",
+        "stars"
+      ],
+      "banner": "big",
+      "sound": "bell",
+      "dance": "hearts"
+    },
+    "Corgi": {
+      "effect": [
+        "confetti",
+        "rainbow"
+      ],
+      "banner": "big",
+      "sound": "bell",
+      "dance": "corgi"
+    },
+    "Swan": {
+      "effect": [
+        "stars",
+        "stars"
+      ],
+      "banner": "big",
+      "sound": "epic",
+      "dance": "swan",
+      "show": "swan"
+    },
+    "Galaxy": {
+      "effect": [
+        "aurora",
+        "stars",
+        "cosmos"
+      ],
+      "banner": "mega",
+      "sound": "cosmic",
+      "hype": true,
+      "say": "AAAAH ! {user} NOUS OFFRE UNE GALAXIE !!! LEVEZ LES YEUX, LE CIEL S'OUVRE !",
+      "show": "galaxy"
+    },
+    "Lion": {
+      "effect": [
+        "cosmos",
+        "whale",
+        "gold",
+        "fireworks"
+      ],
+      "banner": "mega",
+      "sound": "cosmic",
+      "hype": true,
+      "show": "lion"
+    },
+    "Universe": {
+      "effect": [
+        "cosmos",
+        "aurora",
+        "whale",
+        "fireworks",
+        "rainbow",
+        "gold"
+      ],
+      "banner": "mega",
+      "sound": "cosmic",
+      "hype": true,
+      "show": "universe"
+    }
+  },
+  "byId": {
+    "_exemple": {
+      "effect": "fireworks",
+      "banner": "big",
+      "say": "Exemple d'action par identifiant de cadeau"
+    }
+  }
+}

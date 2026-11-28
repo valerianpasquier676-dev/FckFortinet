@@ -1,0 +1,260 @@
+{
+ "bpm": 118,
+ "dances": {
+  "rose": {
+   "name": "Rose-Dance",
+   "icon": "🌹",
+   "owner": "mika",
+   "moves": [
+    "shy",
+    "heart",
+    "sway",
+    "wave"
+   ],
+   "expr": "shy"
+  },
+  "pop": {
+   "name": "Pop-Dance",
+   "icon": "🎵",
+   "owner": "yuzu",
+   "moves": [
+    "bounce",
+    "point",
+    "clap",
+    "wiggle"
+   ],
+   "expr": "happy"
+  },
+  "victory": {
+   "name": "Victory-Dance",
+   "icon": "🏆",
+   "owner": "rin",
+   "moves": [
+    "punch",
+    "flex",
+    "point",
+    "cheer"
+   ],
+   "expr": "angry"
+  },
+  "fheart": {
+   "name": "Finger-Heart",
+   "icon": "🫰",
+   "owner": "hana",
+   "moves": [
+    "sway",
+    "heart",
+    "curtsy",
+    "heart"
+   ],
+   "expr": "happy"
+  },
+  "donut": {
+   "name": "Donut-Dance",
+   "icon": "🍩",
+   "owner": "sora",
+   "moves": [
+    "robot",
+    "think",
+    "point",
+    "bounce"
+   ],
+   "expr": "smug"
+  },
+  "hearts": {
+   "name": "Love-Duo",
+   "icon": "🫶",
+   "owner": "hana",
+   "partners": [
+    "mika"
+   ],
+   "moves": [
+    "heart",
+    "sway",
+    "heart",
+    "wave"
+   ],
+   "expr": "happy"
+  },
+  "corgi": {
+   "name": "Corgi-Trot",
+   "icon": "🐶",
+   "owner": "yuzu",
+   "moves": [
+    "bounce",
+    "wiggle",
+    "spin",
+    "cheer"
+   ],
+   "expr": "happy"
+  },
+  "swan": {
+   "name": "Swan-Dance",
+   "icon": "🦢",
+   "owner": "hana",
+   "moves": [
+    "swan",
+    "spin",
+    "curtsy",
+    "swan"
+   ],
+   "expr": "happy"
+  },
+  "mini_mika": {
+   "name": "Mika-Mini",
+   "icon": "🌸",
+   "owner": "mika",
+   "moves": [
+    "shy",
+    "wave"
+   ],
+   "expr": "shy",
+   "generic": true
+  },
+  "mini_rin": {
+   "name": "Rin-Mini",
+   "icon": "🔥",
+   "owner": "rin",
+   "moves": [
+    "punch",
+    "flex"
+   ],
+   "expr": "angry",
+   "generic": true
+  },
+  "mini_hana": {
+   "name": "Hana-Mini",
+   "icon": "🌼",
+   "owner": "hana",
+   "moves": [
+    "sway",
+    "curtsy"
+   ],
+   "expr": "happy",
+   "generic": true
+  },
+  "mini_sora": {
+   "name": "Sora-Mini",
+   "icon": "📘",
+   "owner": "sora",
+   "moves": [
+    "think",
+    "robot"
+   ],
+   "expr": "smug",
+   "generic": true
+  },
+  "mini_yuzu": {
+   "name": "Yuzu-Mini",
+   "icon": "⭐",
+   "owner": "yuzu",
+   "moves": [
+    "bounce",
+    "cheer"
+   ],
+   "expr": "happy",
+   "generic": true
+  },
+  "follow": {
+   "name": "Welcome-Dance",
+   "icon": "💚",
+   "owner": "hana",
+   "moves": [
+    "wave",
+    "curtsy"
+   ],
+   "expr": "happy"
+  },
+  "share": {
+   "name": "Share-Dance",
+   "icon": "🔁",
+   "owner": "yuzu",
+   "moves": [
+    "cheer",
+    "spin"
+   ],
+   "expr": "happy"
+  }
+ },
+ "shows": {
+  "galaxy": {
+   "name": "Galaxy-Show",
+   "icon": "🌌",
+   "star": "sora",
+   "chorus": [
+    "bounce",
+    "clap"
+   ],
+   "formation": "v",
+   "expr": "star"
+  },
+  "lion": {
+   "name": "Lion-Show",
+   "icon": "🦁",
+   "star": "rin",
+   "chorus": [
+    "punch",
+    "flex"
+   ],
+   "formation": "line",
+   "expr": "angry"
+  },
+  "swan": {
+   "name": "Swan-Show",
+   "icon": "🦢",
+   "star": "hana",
+   "chorus": [
+    "swan",
+    "sway"
+   ],
+   "formation": "arc",
+   "expr": "happy"
+  },
+  "universe": {
+   "name": "Universe-Show",
+   "icon": "🪐",
+   "star": "yuzu",
+   "chorus": [
+    "cheer",
+    "spin"
+   ],
+   "formation": "v",
+   "expr": "star"
+  },
+  "starlight": {
+   "name": "Starlight-Show",
+   "icon": "✨",
+   "star": "mika",
+   "chorus": [
+    "sway",
+    "heart"
+   ],
+   "formation": "arc",
+   "expr": "happy"
+  }
+ },
+ "groupMinDiamonds": 500,
+ "panel": [
+  "Rose",
+  "TikTok",
+  "Finger Heart",
+  "Doughnut",
+  "Hand Hearts",
+  "Galaxy"
+ ],
+ "rules": {
+  "maxQueue": 4,
+  "maxExtendBeats": 24,
+  "duoAfter": 3,
+  "restAfter": 6,
+  "gapBeats": 1,
+  "idleMiniEverySec": [
+   50,
+   90
+  ],
+  "idleShowEverySec": [
+   420,
+   720
+  ]
+ }
+}

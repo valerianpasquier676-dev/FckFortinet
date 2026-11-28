@@ -1,0 +1,24 @@
+# Service systemd (Linux / Raspberry Pi) : démarre le live au boot et le relance en cas de problème.
+# Installation :
+#   sudo cp deploy/lac-de-lumiere.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/lac-de-lumiere.service    (adapte User, chemins, variables)
+#   sudo systemctl daemon-reload && sudo systemctl enable --now lac-de-lumiere
+#   journalctl -u lac-de-lumiere -f
+[Unit]
+Description=Live TikTok Lac de Lumiere
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/FckFortinet/tiktok-live
+Environment=TIKTOK_USERNAME=ton_pseudo
+Environment=ADMIN_TOKEN=change-moi
+Environment=ANTHROPIC_API_KEY=sk-ant-...
+ExecStart=/usr/bin/node supervisor.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

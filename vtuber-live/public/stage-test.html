@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Galerie des mouvements</title>
+<style>html,body{margin:0;background:#241a4a;overflow:hidden}canvas{display:block;margin:0 auto}#hud{position:fixed;left:8px;top:8px;color:#fff;font:14px system-ui}</style></head>
+<body><div id="hud"></div><canvas id="c"></canvas>
+<script src="js/util.js"></script>
+<script type="module">
+import './js/stage3d.js';
+const q = new URLSearchParams(location.search), move = q.get('move'), only = q.get('girl');
+const girls = await fetch('config/girls.json').then(r => r.json());
+const c = document.getElementById('c'); const LL = window.LL;
+LL.Stage.init(c, girls, 1);
+const s = LL.Stage.stage; c.style.width = '540px'; c.style.height = '625px';
+if (move) s.forceMove(move, only);
+if (q.get('moves')) { const m = q.get('moves').split(','); const map = {}; girls.forEach((g, i) => (map[g.id] = m[i % m.length])); s.forceMap(map); }
+if (q.get('freeze')) s.freeze = parseFloat(q.get('freeze'));
+s.setIdleLayout(s.defaultLayout(), true);
+document.getElementById('hud').textContent = 'moves: ' + LL.Stage.moves.join(' ');
+let last = performance.now(); (function loop(n) { requestAnimationFrame(loop); const dt = Math.min(0.05, (n - last) / 1000); last = n; LL.Stage.frame(dt); })(last);
+window.__ready = true;
+</script></body></html>
